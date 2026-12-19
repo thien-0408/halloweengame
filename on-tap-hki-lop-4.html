@@ -235,6 +235,12 @@
             <span id="speedLabel">1.0x</span>
           </button>
 
+          <!-- Teacher Mode Toggle (only answer-reveal control kept) -->
+          <button id="btnTeacherMode" onclick="toggleTeacherMode()" class="px-2.5 py-1 rounded-full text-xs font-bold bg-violet-50 border border-violet-200 text-violet-700 hover:bg-violet-100 transition flex items-center gap-1" title="Bật/tắt chế độ xem đáp án dành cho giáo viên (giữ nguyên bài làm học sinh)">
+            <span>👩‍🏫</span>
+            <span id="teacherModeLabel">Đáp án GV</span>
+          </button>
+
           <!-- Submit Button (always visible) -->
           <button id="btnHeaderSubmit" onclick="handleSubmitAll()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1 shadow-sm" title="Hoàn thành đủ 33/33 câu để nộp bài và xem điểm">
             <span>📨</span>
@@ -589,6 +595,8 @@
     let fontScale = 1;
     let speechRate = 1.0;
     let hasSubmitted = false;
+    let teacherMode = false;
+    let teacherBackup = null;
     let preferredEnVoice = null;
 
     const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0 };
@@ -955,6 +963,107 @@
       if (confirm('Em có chắc muốn xóa hết bài đã làm để làm lại từ đầu không?')) {
         if (fromModal) closeResultModal();
         resetAllExercises();
+      }
+    }
+
+    function setTeacherButtonUI(active) {
+      const btn = document.getElementById('btnTeacherMode');
+      const label = document.getElementById('teacherModeLabel');
+      if (!btn || !label) return;
+      if (active) {
+        btn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition flex items-center gap-1 shadow-sm';
+        label.textContent = 'Đang hiện GV';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-violet-50 border border-violet-200 text-violet-700 hover:bg-violet-100 transition flex items-center gap-1';
+        label.textContent = 'Đáp án GV';
+      }
+    }
+
+    function applyTeacherAnswers() {
+      revealAllPatternMasks(true);
+      ex1Matches = { ...EX1_KEY };
+      ex1Checked = true;
+      EX2_PASSAGES.forEach(p => {
+        p.questions.forEach((q, qi) => {
+          ex2Answers[`${p.id}-${qi}`] = q.ans;
+        });
+      });
+      ex2Checked = true;
+      EX3_ITEMS.forEach(i => {
+        ex3Inputs[i.id] = i.displayAns || i.ans[0];
+      });
+      ex3Checked = true;
+      EX4_SENTENCES.forEach(s => {
+        const tokens = getEx4Tokens(s);
+        const used = [];
+        const result = [];
+        let remaining = normalizeText(getEx4Answer(s));
+        while (remaining.length > 0) {
+          remaining = remaining.trim();
+          let matched = false;
+          for (let i = 0; i < tokens.length; i++) {
+            if (used.includes(i)) continue;
+            const tokNorm = normalizeText(tokens[i]);
+            if (remaining.startsWith(tokNorm)) {
+              used.push(i);
+              result.push(i);
+              remaining = remaining.slice(tokNorm.length);
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) break;
+        }
+        ex4Placed[s.id] = result;
+      });
+      ex4Checked = true;
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+    }
+
+    function toggleTeacherMode() {
+      teacherMode = !teacherMode;
+      setTeacherButtonUI(teacherMode);
+      if (teacherMode) {
+        teacherBackup = {
+          allPatternsRevealed,
+          hasSubmitted,
+          scores: { ...scores },
+          ex1Matches: { ...ex1Matches },
+          ex1Checked,
+          ex2Answers: { ...ex2Answers },
+          ex2Checked,
+          ex3Inputs: { ...ex3Inputs },
+          ex3Checked,
+          ex4Placed: JSON.parse(JSON.stringify(ex4Placed)),
+          ex4Checked,
+        };
+        applyTeacherAnswers();
+      } else if (teacherBackup) {
+        revealAllPatternMasks(teacherBackup.allPatternsRevealed);
+        hasSubmitted = teacherBackup.hasSubmitted;
+        scores.ex1 = teacherBackup.scores.ex1;
+        scores.ex2 = teacherBackup.scores.ex2;
+        scores.ex3 = teacherBackup.scores.ex3;
+        scores.ex4 = teacherBackup.scores.ex4;
+        ex1Matches = teacherBackup.ex1Matches;
+        ex1Checked = teacherBackup.ex1Checked;
+        ex2Answers = teacherBackup.ex2Answers;
+        ex2Checked = teacherBackup.ex2Checked;
+        ex3Inputs = teacherBackup.ex3Inputs;
+        ex3Checked = teacherBackup.ex3Checked;
+        ex4Placed = teacherBackup.ex4Placed;
+        ex4Checked = teacherBackup.ex4Checked;
+        teacherBackup = null;
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        renderEx4();
+        updateTotalScore();
+      } else {
+        revealAllPatternMasks(false);
       }
     }
 
@@ -2009,14 +2118,14 @@
     // TAB 5: BÀI 3 — FILL IN THE BLANKS
     // =========================================================================
     const EX3_ITEMS = [
-      { id: 1, prefix: 'Today is', suffix: '.', auto: true, ans: ['monday'], svg: svgMondayCalendar() },
-      { id: 2, prefix: 'I like', suffix: '.', auto: true, ans: ['chips', 'french fries', 'fries'], svg: svgChipsCarton() },
-      { id: 3, prefix: 'My favourite subject is', suffix: '.', auto: true, ans: ['english'], svg: svgEnglishBook() },
-      { id: 4, prefix: 'Tony can', suffix: '.', auto: true, ans: ['ride a bike', 'ride a bicycle'], svg: svgTonyRideBike() },
-      { id: 5, prefix: 'Akiko is from', suffix: '.', auto: true, ans: ['japan'], svg: svgAkikoJapan() },
-      { id: 6, prefix: 'I like', suffix: '.', auto: true, ans: ['maths', 'math'], svg: svgToan4Book() },
-      { id: 7, prefix: 'My birthday is in', suffix: '.', auto: true, ans: ['december'], svg: svgDecemberCalendar() },
-      { id: 8, prefix: 'My school is in the', suffix: '.', auto: true, ans: ['village'], svg: svgVillageSchool() },
+      { id: 1, prefix: 'Today is', suffix: '.', auto: true, ans: ['monday'], displayAns: 'Monday', svg: svgMondayCalendar() },
+      { id: 2, prefix: 'I like', suffix: '.', auto: true, ans: ['chips', 'french fries', 'fries'], displayAns: 'chips', svg: svgChipsCarton() },
+      { id: 3, prefix: 'My favourite subject is', suffix: '.', auto: true, ans: ['english'], displayAns: 'English', svg: svgEnglishBook() },
+      { id: 4, prefix: 'Tony can', suffix: '.', auto: true, ans: ['ride a bike', 'ride a bicycle'], displayAns: 'ride a bike', svg: svgTonyRideBike() },
+      { id: 5, prefix: 'Akiko is from', suffix: '.', auto: true, ans: ['japan'], displayAns: 'Japan', svg: svgAkikoJapan() },
+      { id: 6, prefix: 'I like', suffix: '.', auto: true, ans: ['maths', 'math'], displayAns: 'Maths', svg: svgToan4Book() },
+      { id: 7, prefix: 'My birthday is in', suffix: '.', auto: true, ans: ['december'], displayAns: 'December', svg: svgDecemberCalendar() },
+      { id: 8, prefix: 'My school is in the', suffix: '.', auto: true, ans: ['village'], displayAns: 'village', svg: svgVillageSchool() },
     ];
 
     let ex3Inputs = {};
@@ -2218,6 +2327,9 @@
 
     function resetAllExercises() {
       hasSubmitted = false;
+      teacherMode = false;
+      teacherBackup = null;
+      setTeacherButtonUI(false);
       resetEx1();
       resetEx2();
       resetEx3();
