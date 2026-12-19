@@ -208,7 +208,7 @@
               ĐỀ CƯƠNG ÔN TẬP TIẾNG ANH LỚP 4 — HKI
             </h1>
             <p class="text-[11px] sm:text-xs font-semibold text-sky-600">
-              Ôn tập &amp; Làm bài • 37 từ vựng • 17 mẫu câu • 4 bài tập (29 câu)
+              Ôn tập &amp; Làm bài • 37 từ vựng • 17 mẫu câu • 4 bài tập (33 câu)
             </p>
           </div>
         </div>
@@ -219,7 +219,7 @@
           <div id="scoreBadge" class="flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm">
             <span id="scoreBadgeIcon">📝</span>
             <span id="totalScoreText">0</span>
-            <span id="totalScoreSuffix" class="text-amber-700/80 text-xs font-semibold">/ 29 câu</span>
+            <span id="totalScoreSuffix" class="text-amber-700/80 text-xs font-semibold">/ 33 câu</span>
           </div>
 
           <!-- Font Size Toggle -->
@@ -236,9 +236,9 @@
           </button>
 
           <!-- Submit Button (always visible) -->
-          <button id="btnHeaderSubmit" onclick="handleSubmitAll()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1 shadow-sm" title="Hoàn thành đủ 29/29 câu để nộp bài và xem điểm">
+          <button id="btnHeaderSubmit" onclick="handleSubmitAll()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1 shadow-sm" title="Hoàn thành đủ 33/33 câu để nộp bài và xem điểm">
             <span>📨</span>
-            <span id="headerSubmitLabel">Nộp bài (0/29)</span>
+            <span id="headerSubmitLabel">Nộp bài (0/33)</span>
           </button>
 
           <!-- Fullscreen Presentation Button -->
@@ -269,7 +269,7 @@
           <span>✅</span> Bài 2: True / False <span id="badge-ex2" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/9</span>
         </button>
         <button data-tab="ex3" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          <span>✏️</span> Bài 3: Điền từ <span id="badge-ex3" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/4</span>
+          <span>✏️</span> Bài 3: Điền từ <span id="badge-ex3" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/8</span>
         </button>
         <button data-tab="ex4" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>🧩</span> Bài 4: Sắp xếp <span id="badge-ex4" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/8</span>
@@ -464,7 +464,7 @@
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
               <span>✏️</span> Bài 3: Fill in the blanks
             </h2>
-            <p class="text-sm text-slate-500 font-semibold mt-0.5">Quan sát hình minh họa và điền từ còn thiếu (câu 5–8 tính điểm; câu 1–4 là câu mở tự luyện, không bắt buộc khi nộp)</p>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Quan sát hình minh họa và điền từ còn thiếu (8 câu tính điểm)</p>
           </div>
           <div class="no-print flex flex-wrap gap-2">
             <button onclick="toggleWordBank()" id="btnWordBank" class="px-3.5 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 transition">🧺 Ẩn/Hiện kho từ gợi ý</button>
@@ -472,13 +472,17 @@
           </div>
         </div>
 
-        <!-- Word Bank -->
+        <!-- Word Bank (shuffled order) -->
         <div id="ex3WordBank" class="mb-5 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-3 flex flex-wrap items-center gap-2">
-          <span class="text-xs sm:text-sm font-extrabold text-amber-800 mr-1">Kho từ gợi ý (nhấn để điền nhanh câu 5–8):</span>
+          <span class="text-xs sm:text-sm font-extrabold text-amber-800 mr-1">Kho từ gợi ý (nhấn để điền nhanh):</span>
           <button type="button" onclick="insertWordBank('Japan')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">Japan</button>
+          <button type="button" onclick="insertWordBank('ride a bike')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">ride a bike</button>
           <button type="button" onclick="insertWordBank('Maths')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">Maths</button>
+          <button type="button" onclick="insertWordBank('Monday')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">Monday</button>
           <button type="button" onclick="insertWordBank('December')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">December</button>
+          <button type="button" onclick="insertWordBank('chips')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">chips</button>
           <button type="button" onclick="insertWordBank('village')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">village</button>
+          <button type="button" onclick="insertWordBank('English')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">English</button>
         </div>
 
         <div id="ex3Feedback" class="mb-4 hidden rounded-2xl p-3 font-bold text-sm sm:text-base"></div>
@@ -521,14 +525,14 @@
         <div class="space-y-2">
           <div class="font-display font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
             <span>📋</span> Tiến độ hoàn thành bài tập:
-            <span id="submitDoneText" class="text-sky-700">0 / 29 câu</span>
+            <span id="submitDoneText" class="text-sky-700">0 / 33 câu</span>
           </div>
           <div class="flex flex-wrap gap-2" id="submitProgressChips"></div>
           <p id="submitMissingMsg" class="hidden text-xs sm:text-sm font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2"></p>
         </div>
         <button id="btnSubmitAll" onclick="handleSubmitAll()" class="shrink-0 px-6 py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-sm bg-slate-200 text-slate-500 hover:bg-slate-300 flex items-center justify-center gap-2">
           <span>📨</span>
-          <span id="btnSubmitAllLabel">Hoàn thành đủ 29 câu để nộp bài</span>
+          <span id="btnSubmitAllLabel">Hoàn thành đủ 33 câu để nộp bài</span>
         </button>
       </div>
     </section>
@@ -536,7 +540,7 @@
     <!-- FOOTER & GLOBAL RESET -->
     <footer class="no-print bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 font-semibold">
-        <span>✨ Font tiếng Việt: Baloo 2 &amp; Be Vietnam Pro • Hoàn thành đủ 4 bài (29 câu tính điểm) để nộp bài và xem điểm.</span>
+        <span>✨ Font tiếng Việt: Baloo 2 &amp; Be Vietnam Pro • Hoàn thành đủ 4 bài (33 câu tính điểm) để nộp bài và xem điểm.</span>
         <button onclick="confirmResetAll()" class="px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition font-bold">
           🗑️ Làm lại toàn bộ bài tập
         </button>
@@ -557,7 +561,7 @@
 
       <div class="bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
         <div class="font-display font-extrabold text-4xl sm:text-5xl text-slate-800">
-          <span id="resPoints">0</span><span class="text-2xl text-slate-400"> / 29</span>
+          <span id="resPoints">0</span><span class="text-2xl text-slate-400"> / 33</span>
         </div>
         <div class="mt-1 text-sm sm:text-base font-bold text-sky-700">
           Quy đổi thang 10: <span id="resScale10" class="text-lg">0.0 / 10</span> điểm
@@ -588,11 +592,11 @@
     let preferredEnVoice = null;
 
     const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0 };
-    const MAX_SCORES = { ex1: 8, ex2: 9, ex3: 4, ex4: 8 }; // Total = 29
+    const MAX_SCORES = { ex1: 8, ex2: 9, ex3: 8, ex4: 8 }; // Total = 33
     const EX_LABELS = {
       ex1: 'Bài 1: Match',
       ex2: 'Bài 2: True/False',
-      ex3: 'Bài 3: Điền từ (5–8)',
+      ex3: 'Bài 3: Điền từ',
       ex4: 'Bài 4: Sắp xếp',
     };
 
@@ -738,13 +742,13 @@
       if (hasSubmitted) {
         if (badgeIcon) badgeIcon.textContent = '⭐';
         if (scoreText) scoreText.textContent = totalScore;
-        if (scoreSuffix) scoreSuffix.textContent = '/ 29 điểm';
+        if (scoreSuffix) scoreSuffix.textContent = '/ 33 điểm';
         if (badgeBox) badgeBox.className = 'flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm';
         if (bar) bar.style.width = Math.min(100, Math.round((totalScore / stats.totalMax) * 100)) + '%';
       } else {
         if (badgeIcon) badgeIcon.textContent = '📝';
         if (scoreText) scoreText.textContent = stats.totalDone;
-        if (scoreSuffix) scoreSuffix.textContent = '/ 29 câu';
+        if (scoreSuffix) scoreSuffix.textContent = '/ 33 câu';
         if (badgeBox) badgeBox.className = stats.allDone
           ? 'flex items-center gap-1 bg-emerald-50 border border-emerald-300 text-emerald-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm'
           : 'flex items-center gap-1 bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm';
@@ -776,10 +780,10 @@
       if (hBtn && hLbl) {
         if (stats.allDone) {
           hBtn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1 shadow-sm';
-          hLbl.textContent = hasSubmitted ? 'Nộp lại bài' : 'Nộp bài (29/29)';
+          hLbl.textContent = hasSubmitted ? 'Nộp lại bài' : 'Nộp bài (33/33)';
         } else {
           hBtn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1';
-          hLbl.textContent = `Nộp bài (${stats.totalDone}/29)`;
+          hLbl.textContent = `Nộp bài (${stats.totalDone}/33)`;
         }
       }
 
@@ -807,7 +811,7 @@
           if (msg) msg.classList.add('hidden');
         } else {
           bBtn.className = 'shrink-0 px-6 py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-sm bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center gap-2';
-          bLbl.textContent = `Nộp bài (${stats.totalDone}/29 câu)`;
+          bLbl.textContent = `Nộp bài (${stats.totalDone}/33 câu)`;
         }
       }
     }
@@ -879,7 +883,7 @@
       const configs = [
         { id: 'ex1Feedback', score: scores.ex1, max: MAX_SCORES.ex1, name: 'Bài 1' },
         { id: 'ex2Feedback', score: scores.ex2, max: MAX_SCORES.ex2, name: 'Bài 2' },
-        { id: 'ex3Feedback', score: scores.ex3, max: MAX_SCORES.ex3, name: 'Bài 3 (câu 5–8)' },
+        { id: 'ex3Feedback', score: scores.ex3, max: MAX_SCORES.ex3, name: 'Bài 3' },
         { id: 'ex4Feedback', score: scores.ex4, max: MAX_SCORES.ex4, name: 'Bài 4' },
       ];
       configs.forEach(c => {
@@ -898,7 +902,8 @@
 
     function openResultModal() {
       const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4;
-      const scale10 = (total / 29 * 10).toFixed(1);
+      const totalMax = MAX_SCORES.ex1 + MAX_SCORES.ex2 + MAX_SCORES.ex3 + MAX_SCORES.ex4;
+      const scale10 = (total / totalMax * 10).toFixed(1);
       const modal = document.getElementById('submitResultModal');
       if (!modal) return;
 
@@ -907,15 +912,15 @@
 
       const emoji = document.getElementById('resEmoji');
       const msg = document.getElementById('resMessage');
-      if (total === 29) {
+      if (total === totalMax) {
         emoji.textContent = '🏆';
-        msg.textContent = 'Xuất sắc tuyệt đối! Em làm đúng cả 29/29 câu!';
+        msg.textContent = `Xuất sắc tuyệt đối! Em làm đúng cả ${totalMax}/${totalMax} câu!`;
         launchConfetti();
-      } else if (total >= 24) {
+      } else if (total >= Math.round(totalMax * 0.85)) {
         emoji.textContent = '🎉';
         msg.textContent = 'Giỏi lắm! Chỉ còn vài câu cần xem lại thôi!';
         launchConfetti();
-      } else if (total >= 17) {
+      } else if (total >= Math.round(totalMax * 0.6)) {
         emoji.textContent = '👏';
         msg.textContent = 'Khá tốt! Hãy kiểm tra các câu báo Sai và thử lại nhé!';
       } else {
@@ -1054,6 +1059,167 @@
         <div class="w-full h-3.5 bg-black/15 text-[8px] text-white font-bold flex items-center justify-center tracking-wider">DAY</div>
         <div class="flex-1 flex items-center justify-center font-display font-bold text-sm text-white">${shortDay}</div>
       </div>`;
+    }
+
+    // Exercise 3 Custom SVGs (Items 1-4 added for full interactive grading)
+    function svgMondayCalendar() {
+      return `<svg viewBox="0 0 210 150" class="w-full max-w-[210px] h-36 mx-auto rounded-2xl shadow-md overflow-hidden border border-sky-200 bg-white">
+        <!-- Soft sky backdrop -->
+        <rect width="210" height="150" fill="#e0f2fe"/>
+        <!-- Desk calendar shadow -->
+        <rect x="44" y="24" width="128" height="114" rx="14" fill="#cbd5e1" opacity="0.55"/>
+        <!-- Calendar body -->
+        <rect x="39" y="18" width="128" height="114" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+        <!-- Top red-blue header -->
+        <path d="M39,32 Q39,18 53,18 L153,18 Q167,18 167,32 L167,56 L39,56 Z" fill="#0284c7"/>
+        <!-- Spiral binder rings -->
+        <rect x="64" y="10" width="9" height="18" rx="4.5" fill="#475569"/>
+        <rect x="98" y="10" width="9" height="18" rx="4.5" fill="#475569"/>
+        <rect x="132" y="10" width="9" height="18" rx="4.5" fill="#475569"/>
+        <!-- Header text -->
+        <text x="103" y="45" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="11.5" fill="#e0f2fe" letter-spacing="0.8">HÔM NAY LÀ</text>
+        <!-- Big Vietnamese Day -->
+        <text x="103" y="92" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="30" fill="#0369a1">Thứ 2</text>
+        <!-- Highlight star badge -->
+        <rect x="61" y="103" width="84" height="18" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="103" y="115.5" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="9.5" fill="#b45309">ĐẦU TUẦN</text>
+        <!-- Decorative sun -->
+        <circle cx="182" cy="28" r="10" fill="#facc15"/>
+        <g stroke="#f59e0b" stroke-width="2" stroke-linecap="round">
+          <line x1="182" y1="12" x2="182" y2="15"/><line x1="182" y1="41" x2="182" y2="44"/>
+          <line x1="169" y1="28" x2="171" y2="28"/><line x1="194" y1="28" x2="197" y2="28"/>
+        </g>
+        <!-- Cute corner sparkles -->
+        <circle cx="22" cy="40" r="4" fill="#38bdf8" opacity="0.6"/>
+        <circle cx="26" cy="112" r="5" fill="#f472b6" opacity="0.45"/>
+        <circle cx="188" cy="110" r="4.5" fill="#34d399" opacity="0.55"/>
+      </svg>`;
+    }
+
+    function svgChipsCarton() {
+      return `<svg viewBox="0 0 210 150" class="w-full max-w-[210px] h-36 mx-auto rounded-2xl shadow-md overflow-hidden border border-amber-200 bg-amber-50">
+        <!-- Warm backdrop circle -->
+        <circle cx="105" cy="78" r="58" fill="#fef08a" opacity="0.6"/>
+        <!-- Ground shadow -->
+        <ellipse cx="105" cy="134" rx="44" ry="7" fill="#d97706" opacity="0.22"/>
+        <!-- Fries sticking out -->
+        <g stroke="#d97706" stroke-width="1.5">
+          <rect x="70" y="34" width="11" height="58" rx="4" fill="#fde047" transform="rotate(-18 75 63)"/>
+          <rect x="82" y="24" width="11" height="66" rx="4" fill="#facc15" transform="rotate(-9 87 57)"/>
+          <rect x="94" y="18" width="12" height="70" rx="4" fill="#fde047" transform="rotate(-2 100 53)"/>
+          <rect x="107" y="22" width="11" height="66" rx="4" fill="#fbbf24" transform="rotate(6 112 55)"/>
+          <rect x="119" y="28" width="11" height="62" rx="4" fill="#facc15" transform="rotate(14 124 59)"/>
+          <rect x="129" y="38" width="10" height="54" rx="4" fill="#fde047" transform="rotate(22 134 65)"/>
+          <rect x="76" y="42" width="10" height="50" rx="4" fill="#fbbf24" transform="rotate(-12 81 67)"/>
+          <rect x="100" y="29" width="10" height="56" rx="4" fill="#facc15" transform="rotate(1 105 57)"/>
+          <rect x="114" y="36" width="10" height="52" rx="4" fill="#fde047" transform="rotate(10 119 62)"/>
+        </g>
+        <!-- Red carton -->
+        <path d="M62,72 Q105,86 148,72 L139,130 Q105,138 71,130 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+        <!-- White stripes on carton -->
+        <path d="M84,78 L87,132" stroke="#ffffff" stroke-width="3.5" opacity="0.28"/>
+        <path d="M126,78 L123,132" stroke="#ffffff" stroke-width="3.5" opacity="0.28"/>
+        <!-- Carton rim shadow -->
+        <path d="M63,72 Q105,88 147,72" fill="none" stroke="#991b1b" stroke-width="3"/>
+        <!-- Cute smiling face -->
+        <circle cx="94" cy="103" r="3" fill="#7f1d1d"/>
+        <circle cx="116" cy="103" r="3" fill="#7f1d1d"/>
+        <circle cx="88" cy="109" r="3.5" fill="#fca5a5" opacity="0.8"/>
+        <circle cx="122" cy="109" r="3.5" fill="#fca5a5" opacity="0.8"/>
+        <path d="M98,110 Q105,117 112,110" fill="none" stroke="#7f1d1d" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Ketchup dip cup -->
+        <ellipse cx="164" cy="126" rx="16" ry="5" fill="#fca5a5"/>
+        <path d="M150,115 L178,115 L174,129 L154,129 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <ellipse cx="164" cy="115" rx="14" ry="4.5" fill="#dc2626"/>
+        <!-- Sparkles -->
+        <path d="M44,44 L47,36 L50,44 L58,47 L50,50 L47,58 L44,50 L36,47 Z" fill="#f59e0b"/>
+        <circle cx="164" cy="40" r="4" fill="#fb7185" opacity="0.7"/>
+        <circle cx="174" cy="64" r="3" fill="#f59e0b" opacity="0.7"/>
+      </svg>`;
+    }
+
+    function svgEnglishBook() {
+      return `<svg viewBox="0 0 180 150" class="w-full max-w-[180px] h-36 mx-auto rounded-2xl shadow-md border border-sky-300 overflow-hidden bg-sky-100">
+        <!-- Cover blue -->
+        <rect x="20" y="6" width="140" height="138" rx="8" fill="#0284c7"/>
+        <rect x="20" y="6" width="12" height="138" rx="4" fill="#075985"/>
+        <!-- Bright wave lower area -->
+        <path d="M32,80 Q95,62 160,82 L160,144 L32,144 Z" fill="#e0f2fe"/>
+        <path d="M32,102 Q100,90 160,108 L160,144 L32,144 Z" fill="#bae6fd"/>
+        <!-- Title TIẾNG ANH 4 -->
+        <text x="95" y="42" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="18.5" fill="#ffffff">TIẾNG ANH</text>
+        <text x="95" y="63" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="22" fill="#fde047">4</text>
+        <!-- Badge TAP MOT -->
+        <rect x="100" y="68" width="52" height="15" rx="7.5" fill="#fef08a"/>
+        <text x="126" y="78.5" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="7.2" fill="#0c4a6e">TẬP MỘT</text>
+        <!-- Speech bubble with ABC -->
+        <rect x="44" y="88" width="52" height="32" rx="10" fill="#f43f5e"/>
+        <polygon points="56,119 66,119 52,130" fill="#f43f5e"/>
+        <text x="70" y="109" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="15" fill="#ffffff">ABC</text>
+        <!-- Mini globe icon -->
+        <circle cx="128" cy="112" r="18" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+        <ellipse cx="128" cy="112" rx="8" ry="18" fill="none" stroke="#e0f2fe" stroke-width="1.6"/>
+        <line x1="110" y1="112" x2="146" y2="112" stroke="#e0f2fe" stroke-width="1.6"/>
+        <circle cx="122" cy="104" r="3" fill="#4ade80"/>
+        <circle cx="136" cy="118" r="3.5" fill="#4ade80"/>
+      </svg>`;
+    }
+
+    function svgTonyRideBike() {
+      return `<svg viewBox="0 0 240 150" class="w-full max-w-[240px] h-36 mx-auto rounded-2xl shadow-sm border border-emerald-200 overflow-hidden bg-sky-100">
+        <!-- Sky & Sun -->
+        <rect width="240" height="106" fill="#e0f2fe"/>
+        <circle cx="204" cy="28" r="15" fill="#fde047"/>
+        <!-- Soft clouds -->
+        <g fill="#ffffff" opacity="0.9">
+          <circle cx="48" cy="30" r="10"/><circle cx="60" cy="27" r="13"/><circle cx="74" cy="30" r="9"/>
+          <circle cx="144" cy="24" r="8"/><circle cx="154" cy="22" r="10"/><circle cx="164" cy="24" r="7"/>
+        </g>
+        <!-- Park trees -->
+        <rect x="26" y="76" width="9" height="32" fill="#78350f"/>
+        <circle cx="30" cy="64" r="18" fill="#22c55e"/>
+        <rect x="196" y="78" width="9" height="30" fill="#78350f"/>
+        <circle cx="200" cy="66" r="16" fill="#16a34a"/>
+        <!-- Grass & Path -->
+        <rect y="106" width="240" height="44" fill="#86efac"/>
+        <rect y="122" width="240" height="18" fill="#fde68a"/>
+        <!-- Motion lines -->
+        <line x1="46" y1="74" x2="72" y2="74" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="36" y1="86" x2="66" y2="86" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="98" x2="70" y2="98" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Bicycle wheels -->
+        <circle cx="94" cy="112" r="20" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+        <circle cx="94" cy="112" r="4" fill="#475569"/>
+        <circle cx="158" cy="112" r="20" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+        <circle cx="158" cy="112" r="4" fill="#475569"/>
+        <!-- Bike frame (red) -->
+        <g stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polyline points="94,112 118,112 138,84 106,84 94,112"/>
+          <line x1="118" y1="112" x2="104" y2="78"/>
+          <line x1="158" y1="112" x2="142" y2="74"/>
+        </g>
+        <!-- Seat & Handlebar -->
+        <rect x="94" y="74" width="19" height="5" rx="2.5" fill="#1e293b"/>
+        <path d="M135,73 L149,73 Q153,73 153,77" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Boy (Tony) -->
+        <!-- Legs -->
+        <polyline points="104,76 116,96 118,111" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Shirt -->
+        <path d="M98,74 L112,52 L126,56 L112,78 Z" fill="#f97316"/>
+        <!-- Arm reaching handlebar -->
+        <line x1="120" y1="58" x2="142" y2="72" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="122" cy="40" r="13" fill="#fde68a"/>
+        <!-- Helmet (sky blue) -->
+        <path d="M108,38 Q112,22 126,24 Q138,26 137,38 Z" fill="#0284c7"/>
+        <rect x="107" y="36" width="32" height="4" rx="2" fill="#0369a1"/>
+        <!-- Eye & happy smile -->
+        <circle cx="128" cy="41" r="2" fill="#0f172a"/>
+        <path d="M124,47 Q129,50 132,46" stroke="#b91c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- Tony name tag -->
+        <rect x="10" y="10" width="46" height="19" rx="9.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="33" y="23" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="10" fill="#0369a1">Tony</text>
+      </svg>`;
     }
 
     // Exercise 3 Custom SVGs (Items 5-8)
@@ -1843,18 +2009,17 @@
     // TAB 5: BÀI 3 — FILL IN THE BLANKS
     // =========================================================================
     const EX3_ITEMS = [
-      { id: 1, prefix: 'Today is', suffix: '.', auto: false, presets: ['Monday', 'Tuesday', 'Friday'] },
-      { id: 2, prefix: 'I like', suffix: '.', auto: false, presets: ['chips', 'juice', 'milk'] },
-      { id: 3, prefix: 'My favourite subject is', suffix: '.', auto: false, presets: ['English', 'Maths'] },
-      { id: 4, prefix: 'Tony can', suffix: '.', auto: false, presets: ['swim', 'ride a bike', 'play football'] },
-      { id: 5, prefix: 'Akiko is from', suffix: '.', auto: true, ans: ['japan'], displayAns: 'Japan', svg: svgAkikoJapan() },
-      { id: 6, prefix: 'I like', suffix: '.', auto: true, ans: ['maths', 'math'], displayAns: 'Maths', svg: svgToan4Book() },
-      { id: 7, prefix: 'My birthday is in', suffix: '.', auto: true, ans: ['december'], displayAns: 'December', svg: svgDecemberCalendar() },
-      { id: 8, prefix: 'My school is in the', suffix: '.', auto: true, ans: ['village'], displayAns: 'village', svg: svgVillageSchool() },
+      { id: 1, prefix: 'Today is', suffix: '.', auto: true, ans: ['monday'], svg: svgMondayCalendar() },
+      { id: 2, prefix: 'I like', suffix: '.', auto: true, ans: ['chips', 'french fries', 'fries'], svg: svgChipsCarton() },
+      { id: 3, prefix: 'My favourite subject is', suffix: '.', auto: true, ans: ['english'], svg: svgEnglishBook() },
+      { id: 4, prefix: 'Tony can', suffix: '.', auto: true, ans: ['ride a bike', 'ride a bicycle'], svg: svgTonyRideBike() },
+      { id: 5, prefix: 'Akiko is from', suffix: '.', auto: true, ans: ['japan'], svg: svgAkikoJapan() },
+      { id: 6, prefix: 'I like', suffix: '.', auto: true, ans: ['maths', 'math'], svg: svgToan4Book() },
+      { id: 7, prefix: 'My birthday is in', suffix: '.', auto: true, ans: ['december'], svg: svgDecemberCalendar() },
+      { id: 8, prefix: 'My school is in the', suffix: '.', auto: true, ans: ['village'], svg: svgVillageSchool() },
     ];
 
     let ex3Inputs = {};
-    let ex3UploadedImgs = {};
     let ex3Checked = false;
     let focusedEx3Id = null;
 
@@ -1876,22 +2041,6 @@
       updateTotalScore();
     }
 
-    function handleEx3Upload(id, input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        ex3UploadedImgs[id] = e.target.result;
-        renderEx3();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyEx3Preset(id, word) {
-      ex3Inputs[id] = word;
-      renderEx3();
-    }
-
     function renderEx3() {
       const container = document.getElementById('ex3Container');
       container.innerHTML = EX3_ITEMS.map(item => {
@@ -1909,22 +2058,7 @@
           <div class="rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between gap-3">
             <!-- Image area -->
             <div class="min-h-[144px] flex items-center justify-center">
-              ${item.auto ? item.svg : (
-                ex3UploadedImgs[item.id]
-                  ? `<img src="${ex3UploadedImgs[item.id]}" alt="Hình minh họa" class="max-h-36 rounded-xl shadow-sm border border-slate-200 mx-auto"/>`
-                  : `<div class="w-full h-36 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/70 p-3 flex flex-col items-center justify-center text-center gap-2">
-                      <span class="text-xs font-extrabold text-amber-800">⚠️ Chưa có hình trong đề gốc</span>
-                      <div class="flex flex-wrap justify-center gap-1.5 no-print">
-                        <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-800 hover:bg-amber-100">
-                          📁 Tải hình lên
-                          <input type="file" accept="image/*" class="hidden" onchange="handleEx3Upload(${item.id}, this)"/>
-                        </label>
-                      </div>
-                      <div class="flex flex-wrap justify-center gap-1 no-print">
-                        ${item.presets.map(pr => `<button onclick="applyEx3Preset(${item.id}, '${pr}')" class="px-2 py-0.5 rounded-full bg-white/80 border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700">+ ${pr}</button>`).join('')}
-                      </div>
-                    </div>`
-              )}
+              ${item.svg}
             </div>
 
             <!-- Sentence & input -->
@@ -1941,7 +2075,7 @@
                 <span>${item.suffix}</span>
               </div>
               <div class="flex items-center justify-between">
-                ${badge || `<span class="text-[11px] font-bold text-slate-400">${item.auto ? 'Câu tính điểm' : 'Câu mở tự luyện (không bắt buộc)'}</span>`}
+                ${badge || `<span class="text-[11px] font-bold text-slate-400">Câu tính điểm</span>`}
               </div>
             </div>
           </div>
