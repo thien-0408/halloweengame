@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐỀ CƯƠNG ÔN TẬP TIẾNG ANH LỚP 4 — HKI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Baloo 2 (Display, rounded & Vietnamese-ready) & Be Vietnam Pro (Body, crisp Vietnamese diacritics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --base-scale: 1;
+      --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --font-display: 'Baloo 2', 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+    }
+    html {
+      font-size: calc(16px * var(--base-scale));
+      scroll-behavior: smooth;
+      scroll-padding-top: 8rem;
+    }
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(186, 230, 253, 0.55), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(254, 215, 170, 0.45), transparent 35%),
+        radial-gradient(circle at 50% 95%, rgba(209, 250, 229, 0.5), transparent 40%),
+        #f8fafc;
+      min-height: 100vh;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    h1, h2, h3, button, input, select {
+      font-family: inherit;
+    }
+    .tab-section {
+      scroll-margin-top: 8rem;
+    }
+
+    /* 3D Flip Flashcard Styles */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Confetti Animation */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Custom Scrollbar for horizontal pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Highlighted evidence in Reading Passage */
+    .ev-true {
+      background-color: #bbf7d0;
+      border-bottom: 3px solid #16a34a;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .ev-false {
+      background-color: #fecaca;
+      border-bottom: 3px solid #dc2626;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Word Tile Pop */
+    .word-tile {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      user-select: none;
+    }
+    .word-tile:hover {
+      transform: translateY(-2px);
+    }
+    .word-tile:active {
+      transform: scale(0.95);
+    }
+
+    /* Keyboard Focus Ring */
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .tab-section {
+        display: block !important;
+        margin-bottom: 24px !important;
+      }
+      .flip-card, tr, .break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      .flip-card {
+        height: auto !important;
+        min-height: 0 !important;
+        perspective: none !important;
+      }
+      .flip-card-inner {
+        transform: none !important;
+      }
+      .flip-card-back {
+        display: none !important;
+      }
+      .flip-card-front {
+        position: relative !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .answer-mask-content {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+      .answer-mask-overlay {
+        display: none !important;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- PRINT HEADER -->
+  <div class="print-only p-4 border-b-2 border-slate-800 mb-6 text-center">
+    <h1 class="text-2xl font-bold uppercase">ĐỀ CƯƠNG ÔN TẬP TIẾNG ANH LỚP 4 — HỌC KÌ I</h1>
+    <p class="text-sm mt-2">Họ và tên: .............................................................. &nbsp;&nbsp; Lớp: 4/.... &nbsp;&nbsp; Ngày: ....../....../202...</p>
+  </div>
+
+  <!-- STICKY TOP BAR -->
+  <header id="stickyHeader" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="./" class="no-print shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-700 text-xs font-bold transition flex items-center gap-1" title="Về trang chủ Lâu đài ma">
+            <span>←</span>
+            <span class="hidden sm:inline">Trang chủ</span>
+          </a>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center text-white shadow-sm shrink-0">
+            <span class="text-lg">📘</span>
+          </div>
+          <div class="leading-tight min-w-0">
+            <h1 class="font-display font-bold text-base sm:text-lg text-slate-800 truncate">
+              ĐỀ CƯƠNG ÔN TẬP TIẾNG ANH LỚP 4 — HKI
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-sky-600">
+              Ôn tập &amp; Làm bài • 37 từ vựng • 17 mẫu câu • 4 bài tập (29 câu)
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Live Score / Progress Tracker -->
+          <div id="scoreBadge" class="flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm">
+            <span id="scoreBadgeIcon">📝</span>
+            <span id="totalScoreText">0</span>
+            <span id="totalScoreSuffix" class="text-amber-700/80 text-xs font-semibold">/ 29 câu</span>
+          </div>
+
+          <!-- Font Size Toggle -->
+          <div class="flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200" title="Chỉnh cỡ chữ">
+            <button id="btnFontDec" onclick="adjustFontSize(-0.1)" class="px-2 py-0.5 rounded-full text-xs font-bold text-slate-700 hover:bg-white transition">A-</button>
+            <button id="btnFontReset" onclick="adjustFontSize(0, true)" class="px-1.5 py-0.5 text-[11px] font-bold text-slate-500 hover:text-slate-800" title="Cỡ chữ mặc định">100%</button>
+            <button id="btnFontInc" onclick="adjustFontSize(0.1)" class="px-2 py-0.5 rounded-full text-xs font-bold text-slate-700 hover:bg-white transition">A+</button>
+          </div>
+
+          <!-- Audio Speed Toggle -->
+          <button id="btnSpeedToggle" onclick="toggleAudioSpeed()" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 transition flex items-center gap-1" title="Chuyển tốc độ đọc tiếng Anh">
+            <span>🔊</span>
+            <span id="speedLabel">1.0x</span>
+          </button>
+
+          <!-- Submit Button (always visible) -->
+          <button id="btnHeaderSubmit" onclick="handleSubmitAll()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1 shadow-sm" title="Hoàn thành đủ 29/29 câu để nộp bài và xem điểm">
+            <span>📨</span>
+            <span id="headerSubmitLabel">Nộp bài (0/29)</span>
+          </button>
+
+          <!-- Fullscreen Presentation Button -->
+          <button id="btnFullscreen" onclick="toggleFullscreen()" class="hidden sm:flex px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition items-center gap-1" title="Toàn màn hình">
+            <span id="fsIcon">⛶</span>
+          </button>
+
+          <!-- Print Button -->
+          <button onclick="window.print()" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition flex items-center gap-1 shadow-sm" title="In phiếu bài tập">
+            <span>🖨️</span>
+            <span class="hidden md:inline">In phiếu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Navigation Pills (wrap cleanly on desktop so no tab is clipped) -->
+      <nav class="mt-2 flex flex-nowrap md:flex-wrap items-center gap-1.5 overflow-x-auto md:overflow-visible no-scrollbar pb-0.5" id="mainNav">
+        <button data-tab="vocab" class="nav-pill active shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-sky-600 text-white shadow-sm">
+          <span>📚</span> 1. Từ vựng <span class="bg-white/25 px-1.5 py-0.5 rounded-full text-[10px]">37</span>
+        </button>
+        <button data-tab="patterns" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>💬</span> 2. Mẫu câu <span class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">17</span>
+        </button>
+        <button data-tab="ex1" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>🔗</span> Bài 1: Match <span id="badge-ex1" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/8</span>
+        </button>
+        <button data-tab="ex2" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>✅</span> Bài 2: True / False <span id="badge-ex2" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/9</span>
+        </button>
+        <button data-tab="ex3" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>✏️</span> Bài 3: Điền từ <span id="badge-ex3" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/4</span>
+        </button>
+        <button data-tab="ex4" class="nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>🧩</span> Bài 4: Sắp xếp <span id="badge-ex4" class="bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]">0/8</span>
+        </button>
+      </nav>
+    </div>
+    <!-- Thin overall progress bar -->
+    <div class="w-full h-1 bg-slate-100 overflow-hidden">
+      <div id="overallProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: TỪ VỰNG (37 TỪ)                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-vocab" class="tab-section space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>📚</span> Từ vựng trọng tâm <span class="text-sky-600">(37 từ)</span>
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Nhấn vào thẻ để lật xem nghĩa tiếng Việt • Nhấn nút 🔊 để nghe phát âm tiếng Anh chuẩn</p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <!-- View Toggle -->
+            <div class="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+              <button id="btnViewCards" onclick="setVocabView('cards')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-700 shadow-sm transition">
+                🃏 Thẻ lật
+              </button>
+              <button id="btnViewTable" onclick="setVocabView('table')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                📋 Bảng
+              </button>
+            </div>
+            <!-- Direction Mode (EN->VI or VI->EN for quick oral quiz) -->
+            <button id="btnVocabDir" onclick="toggleVocabDirection()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition" title="Đổi mặt trước/sau của thẻ để kiểm tra ngược">
+              🔁 EN → VI
+            </button>
+            <!-- Shuffle -->
+            <button id="btnVocabShuffle" onclick="toggleVocabShuffle()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition" title="Xáo trộn ngẫu nhiên thứ tự thẻ">
+              🔀 Xáo trộn
+            </button>
+            <!-- Flip All / Unflip All -->
+            <button onclick="flipAllVocab(true)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+              🔄 Lật hết
+            </button>
+            <button onclick="flipAllVocab(false)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+              ↩️ Úp hết
+            </button>
+          </div>
+        </div>
+
+        <!-- Topic Filter Pills -->
+        <div id="vocabFilterBar" class="no-print flex flex-wrap gap-2 pb-4 border-b border-slate-100"></div>
+
+        <!-- Cards Container -->
+        <div id="vocabCardsGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Table Container -->
+        <div id="vocabTableWrap" class="mt-5 hidden overflow-x-auto"></div>
+      </div>
+      <div class="no-print flex justify-end">
+        <button onclick="switchTab('patterns')" class="px-4 py-2 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Tiếp theo: 2. Mẫu câu →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: MẪU CÂU (17 MẪU)                                    -->
+    <!-- ========================================================= -->
+    <section id="tab-patterns" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>💬</span> Mẫu câu giao tiếp <span class="text-indigo-600">(17 mẫu)</span>
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Nhấn vào khung câu trả lời để mở đáp án khi kiểm tra học sinh trên lớp</p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button id="btnToggleAllAnswers" onclick="toggleAllPatternMasks()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+              👁️ Hiện tất cả câu trả lời
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Clock Widget for Time Pattern -->
+        <div class="mb-6 bg-gradient-to-r from-amber-50 via-orange-50 to-sky-50 border-2 border-amber-200 rounded-3xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="interactiveClockSvg" class="w-24 h-24 shrink-0 bg-white rounded-full shadow-md border-4 border-amber-300 flex items-center justify-center"></div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-amber-900">Đồng hồ tương tác (What time is it?)</h3>
+              <p class="text-sm text-slate-700 font-semibold mt-0.5">
+                Đang hiển thị: <span id="clockReadout" class="text-sky-700 font-bold text-base">It’s six o’clock.</span>
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-2 no-print">
+                <button onclick="stepInteractiveClock(-30)" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100" title="Lùi 30 phút">−30p</button>
+                <button onclick="setInteractiveClock(6, 0)" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">6:00</button>
+                <button onclick="setInteractiveClock(6, 30)" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">6:30</button>
+                <button onclick="setInteractiveClock(7, 0)" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">7:00</button>
+                <button onclick="setInteractiveClock(12, 0)" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100">12:00</button>
+                <button onclick="stepInteractiveClock(30)" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100" title="Tăng 30 phút">+30p</button>
+                <button onclick="speakText(document.getElementById('clockReadout').textContent)" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-600 text-white hover:bg-sky-700">🔊 Nghe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="patternsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+      <div class="no-print flex items-center justify-between gap-2">
+        <button onclick="switchTab('vocab')" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 shadow-sm transition">← 1. Từ vựng</button>
+        <button onclick="switchTab('ex1')" class="px-4 py-2 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Tiếp theo: Bài 1 (Match) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: BÀI 1 — READ AND MATCH                              -->
+    <!-- ========================================================= -->
+    <section id="tab-ex1" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🔗</span> Bài 1: Read and match
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Chọn 1 câu ở cột trái (1–8), sau đó chọn câu trả lời phù hợp ở cột phải (A–H). Nhấn lại cặp đã nối để hủy.</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button onclick="resetEx1()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">🔄 Làm lại bài 1</button>
+          </div>
+        </div>
+
+        <div id="ex1Feedback" class="mb-4 hidden rounded-2xl p-3 font-bold text-sm sm:text-base"></div>
+
+        <!-- Two-column matching board with SVG lines overlay -->
+        <div id="matchBoard" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-2 items-start">
+          <div id="matchLeftCol" class="md:col-span-5 space-y-3 z-10"></div>
+          <div class="hidden md:block md:col-span-2 relative h-full min-h-[420px]">
+            <svg id="matchLinesSvg" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="matchRightCol" class="md:col-span-5 space-y-3 z-10"></div>
+        </div>
+
+        <!-- Answer Summary Strip -->
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Phiếu ghi đáp án nối cặp:</h3>
+          <div id="matchSummaryStrip" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="no-print flex items-center justify-between gap-2">
+        <button onclick="switchTab('patterns')" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 shadow-sm transition">← 2. Mẫu câu</button>
+        <button onclick="switchTab('ex2')" class="px-4 py-2 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Tiếp theo: Bài 2 (True/False) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: BÀI 2 — READ AND TICK TRUE (T) OR FALSE (F)         -->
+    <!-- ========================================================= -->
+    <section id="tab-ex2" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>✅</span> Bài 2: Read and tick True (T) or False (F)
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Đọc kĩ hai đoạn văn về Mary và Annie, sau đó chọn True (T) hoặc False (F)</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button onclick="resetEx2()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">🔄 Làm lại bài 2</button>
+          </div>
+        </div>
+
+        <div id="ex2Feedback" class="mb-5 hidden rounded-2xl p-3 font-bold text-sm sm:text-base"></div>
+        <div id="ex2Container" class="space-y-8"></div>
+      </div>
+      <div class="no-print flex items-center justify-between gap-2">
+        <button onclick="switchTab('ex1')" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 shadow-sm transition">← Bài 1: Match</button>
+        <button onclick="switchTab('ex3')" class="px-4 py-2 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Tiếp theo: Bài 3 (Điền từ) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: BÀI 3 — FILL IN THE BLANKS                          -->
+    <!-- ========================================================= -->
+    <section id="tab-ex3" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>✏️</span> Bài 3: Fill in the blanks
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Quan sát hình minh họa và điền từ còn thiếu (câu 5–8 tính điểm; câu 1–4 là câu mở tự luyện, không bắt buộc khi nộp)</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button onclick="toggleWordBank()" id="btnWordBank" class="px-3.5 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 transition">🧺 Ẩn/Hiện kho từ gợi ý</button>
+            <button onclick="resetEx3()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">🔄 Làm lại bài 3</button>
+          </div>
+        </div>
+
+        <!-- Word Bank -->
+        <div id="ex3WordBank" class="mb-5 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-3 flex flex-wrap items-center gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-amber-800 mr-1">Kho từ gợi ý (nhấn để điền nhanh câu 5–8):</span>
+          <button type="button" onclick="insertWordBank('Japan')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">Japan</button>
+          <button type="button" onclick="insertWordBank('Maths')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">Maths</button>
+          <button type="button" onclick="insertWordBank('December')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">December</button>
+          <button type="button" onclick="insertWordBank('village')" class="word-tile px-3.5 py-1 rounded-full bg-white border border-amber-300 font-display font-bold text-slate-800 shadow-sm hover:bg-amber-100">village</button>
+        </div>
+
+        <div id="ex3Feedback" class="mb-4 hidden rounded-2xl p-3 font-bold text-sm sm:text-base"></div>
+        <div id="ex3Container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+      <div class="no-print flex items-center justify-between gap-2">
+        <button onclick="switchTab('ex2')" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 shadow-sm transition">← Bài 2: True / False</button>
+        <button onclick="switchTab('ex4')" class="px-4 py-2 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Tiếp theo: Bài 4 (Sắp xếp) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: BÀI 4 — REORDER THE WORDS                           -->
+    <!-- ========================================================= -->
+    <section id="tab-ex4" class="tab-section hidden space-y-5">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🧩</span> Bài 4: Reorder the words to make correct sentences
+            </h2>
+            <p class="text-sm text-slate-500 font-semibold mt-0.5">Nhấn vào từng thẻ từ để xếp vào ô câu trả lời • Nhấn lại thẻ trên ô để trả về kho từ</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button onclick="resetEx4()" class="px-4 py-2 rounded-2xl text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">🔄 Làm lại bài 4</button>
+          </div>
+        </div>
+
+        <div id="ex4Feedback" class="mb-4 hidden rounded-2xl p-3 font-bold text-sm sm:text-base"></div>
+        <div id="ex4Container" class="space-y-4"></div>
+      </div>
+      <div class="no-print flex items-center justify-start gap-2">
+        <button onclick="switchTab('ex3')" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 shadow-sm transition">← Bài 3: Điền từ</button>
+      </div>
+    </section>
+
+    <!-- GLOBAL SUBMIT BAR (VISIBLE ON EXERCISE TABS) -->
+    <section id="globalSubmitBar" class="hidden no-print bg-white rounded-3xl p-4 sm:p-5 border-2 border-sky-200 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-2">
+          <div class="font-display font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+            <span>📋</span> Tiến độ hoàn thành bài tập:
+            <span id="submitDoneText" class="text-sky-700">0 / 29 câu</span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="submitProgressChips"></div>
+          <p id="submitMissingMsg" class="hidden text-xs sm:text-sm font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2"></p>
+        </div>
+        <button id="btnSubmitAll" onclick="handleSubmitAll()" class="shrink-0 px-6 py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-sm bg-slate-200 text-slate-500 hover:bg-slate-300 flex items-center justify-center gap-2">
+          <span>📨</span>
+          <span id="btnSubmitAllLabel">Hoàn thành đủ 29 câu để nộp bài</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER & GLOBAL RESET -->
+    <footer class="no-print bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 font-semibold">
+        <span>✨ Font tiếng Việt: Baloo 2 &amp; Be Vietnam Pro • Hoàn thành đủ 4 bài (29 câu tính điểm) để nộp bài và xem điểm.</span>
+        <button onclick="confirmResetAll()" class="px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition font-bold">
+          🗑️ Làm lại toàn bộ bài tập
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- RESULT MODAL -->
+  <div id="submitResultModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="if(event.target===this) closeResultModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 relative">
+      <button onclick="closeResultModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center" aria-label="Đóng">✕</button>
+
+      <div class="text-center space-y-1.5">
+        <div id="resEmoji" class="text-5xl">🎉</div>
+        <h2 class="font-display font-bold text-2xl text-slate-800">Kết quả bài làm</h2>
+        <p id="resMessage" class="text-sm font-semibold text-slate-600"></p>
+      </div>
+
+      <div class="bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-200 rounded-2xl p-4 text-center">
+        <div class="font-display font-extrabold text-4xl sm:text-5xl text-slate-800">
+          <span id="resPoints">0</span><span class="text-2xl text-slate-400"> / 29</span>
+        </div>
+        <div class="mt-1 text-sm sm:text-base font-bold text-sky-700">
+          Quy đổi thang 10: <span id="resScale10" class="text-lg">0.0 / 10</span> điểm
+        </div>
+      </div>
+
+      <div id="resBreakdown" class="grid grid-cols-2 gap-2.5"></div>
+
+      <div class="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-rose-800">
+        Các câu chưa đúng được đánh dấu màu đỏ (hệ thống chỉ báo <strong>Sai</strong>, không hiển thị đáp án). Em hãy kiểm tra lại rồi bấm <strong>Nộp lại bài</strong> nhé!
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 justify-end">
+        <button onclick="confirmResetAll(true)" class="px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-700 border border-slate-200 font-bold text-sm hover:bg-slate-200 transition">🔄 Làm lại từ đầu</button>
+        <button onclick="closeResultModal()" class="px-5 py-2.5 rounded-2xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 shadow-sm transition">Xem lại bài làm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & UTILITIES
+    // =========================================================================
+    let currentTab = 'vocab';
+    let fontScale = 1;
+    let speechRate = 1.0;
+    let hasSubmitted = false;
+    let preferredEnVoice = null;
+
+    const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0 };
+    const MAX_SCORES = { ex1: 8, ex2: 9, ex3: 4, ex4: 8 }; // Total = 29
+    const EX_LABELS = {
+      ex1: 'Bài 1: Match',
+      ex2: 'Bài 2: True/False',
+      ex3: 'Bài 3: Điền từ (5–8)',
+      ex4: 'Bài 4: Sắp xếp',
+    };
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Keep scroll offset synced with actual sticky header height
+    function syncHeaderOffset() {
+      const h = document.getElementById('stickyHeader');
+      if (!h) return;
+      const px = Math.ceil(h.getBoundingClientRect().height) + 12;
+      document.documentElement.style.scrollPaddingTop = px + 'px';
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.style.scrollMarginTop = px + 'px';
+      });
+    }
+
+    // Normalize apostrophes, spacing, case for smart checking
+    function normalizeText(str) {
+      return (str || '')
+        .trim()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function pickEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const enVoices = voices.filter(v => /^en[-_]/i.test(v.lang));
+      if (!enVoices.length) return null;
+      return (
+        enVoices.find(v => /google us english|aria|jenny|samantha|natural/i.test(v.name)) ||
+        enVoices.find(v => /^en[-_]US/i.test(v.lang)) ||
+        enVoices[0]
+      );
+    }
+
+    if ('speechSynthesis' in window) {
+      preferredEnVoice = pickEnglishVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = () => {
+          preferredEnVoice = pickEnglishVoice();
+        };
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/_+/g, '...');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        if (preferredEnVoice) u.voice = preferredEnVoice;
+        u.rate = speechRate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    }
+
+    function toggleAudioSpeed() {
+      speechRate = speechRate === 1.0 ? 0.8 : 1.0;
+      document.getElementById('speedLabel').textContent =
+        speechRate === 1.0 ? '1.0x' : '0.8x';
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      } catch (e) {
+        console.warn('Fullscreen unavailable:', e);
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const icon = document.getElementById('fsIcon');
+      if (icon) icon.textContent = document.fullscreenElement ? '🗗' : '⛶';
+    });
+
+    function adjustFontSize(delta, reset = false) {
+      if (reset) {
+        fontScale = 1;
+      } else {
+        fontScale = Math.min(1.3, Math.max(0.85, Math.round((fontScale + delta) * 10) / 10));
+      }
+      document.documentElement.style.setProperty('--base-scale', fontScale);
+      const resetBtn = document.getElementById('btnFontReset');
+      if (resetBtn) resetBtn.textContent = Math.round(fontScale * 100) + '%';
+      setTimeout(() => {
+        syncHeaderOffset();
+        drawMatchLines();
+      }, 120);
+    }
+
+    function getCompletionStats() {
+      const ex1Done = typeof EX1_LEFT !== 'undefined'
+        ? EX1_LEFT.filter(i => !!ex1Matches[i.id]).length
+        : 0;
+      const ex2Done = typeof EX2_PASSAGES !== 'undefined'
+        ? EX2_PASSAGES.reduce((acc, p) => acc + p.questions.filter((_, qi) => ex2Answers[`${p.id}-${qi}`] !== undefined).length, 0)
+        : 0;
+      const ex3Done = typeof EX3_ITEMS !== 'undefined'
+        ? EX3_ITEMS.filter(i => i.auto && (ex3Inputs[i.id] || '').trim().length > 0).length
+        : 0;
+      const ex4Done = typeof EX4_SENTENCES !== 'undefined'
+        ? EX4_SENTENCES.filter(s => (ex4Placed[s.id] || []).length === getEx4Tokens(s).length).length
+        : 0;
+      const totalDone = ex1Done + ex2Done + ex3Done + ex4Done;
+      const totalMax = MAX_SCORES.ex1 + MAX_SCORES.ex2 + MAX_SCORES.ex3 + MAX_SCORES.ex4;
+      return {
+        ex1: ex1Done,
+        ex2: ex2Done,
+        ex3: ex3Done,
+        ex4: ex4Done,
+        totalDone,
+        totalMax,
+        allDone: totalDone === totalMax,
+      };
+    }
+
+    function updateTotalScore() {
+      const stats = getCompletionStats();
+      const totalScore = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4;
+
+      const badgeIcon = document.getElementById('scoreBadgeIcon');
+      const scoreText = document.getElementById('totalScoreText');
+      const scoreSuffix = document.getElementById('totalScoreSuffix');
+      const badgeBox = document.getElementById('scoreBadge');
+      const bar = document.getElementById('overallProgressBar');
+
+      if (hasSubmitted) {
+        if (badgeIcon) badgeIcon.textContent = '⭐';
+        if (scoreText) scoreText.textContent = totalScore;
+        if (scoreSuffix) scoreSuffix.textContent = '/ 29 điểm';
+        if (badgeBox) badgeBox.className = 'flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm';
+        if (bar) bar.style.width = Math.min(100, Math.round((totalScore / stats.totalMax) * 100)) + '%';
+      } else {
+        if (badgeIcon) badgeIcon.textContent = '📝';
+        if (scoreText) scoreText.textContent = stats.totalDone;
+        if (scoreSuffix) scoreSuffix.textContent = '/ 29 câu';
+        if (badgeBox) badgeBox.className = stats.allDone
+          ? 'flex items-center gap-1 bg-emerald-50 border border-emerald-300 text-emerald-800 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm'
+          : 'flex items-center gap-1 bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-full font-display font-bold text-sm shadow-sm';
+        if (bar) bar.style.width = Math.min(100, Math.round((stats.totalDone / stats.totalMax) * 100)) + '%';
+      }
+
+      // Header & Nav pill badges
+      ['ex1', 'ex2', 'ex3', 'ex4'].forEach(k => {
+        const badge = document.getElementById('badge-' + k);
+        if (!badge) return;
+        const val = hasSubmitted ? scores[k] : stats[k];
+        badge.textContent = `${val}/${MAX_SCORES[k]}`;
+        if (hasSubmitted) {
+          if (scores[k] === MAX_SCORES[k]) {
+            badge.className = 'bg-emerald-500 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold';
+          } else {
+            badge.className = 'bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded-full text-[10px] font-bold';
+          }
+        } else if (stats[k] === MAX_SCORES[k]) {
+          badge.className = 'bg-sky-500 text-white px-1.5 py-0.5 rounded-full text-[10px] font-bold';
+        } else {
+          badge.className = 'bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-full text-[10px]';
+        }
+      });
+
+      // Header submit button
+      const hBtn = document.getElementById('btnHeaderSubmit');
+      const hLbl = document.getElementById('headerSubmitLabel');
+      if (hBtn && hLbl) {
+        if (stats.allDone) {
+          hBtn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1 shadow-sm';
+          hLbl.textContent = hasSubmitted ? 'Nộp lại bài' : 'Nộp bài (29/29)';
+        } else {
+          hBtn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition flex items-center gap-1';
+          hLbl.textContent = `Nộp bài (${stats.totalDone}/29)`;
+        }
+      }
+
+      // Global submit bar
+      const doneText = document.getElementById('submitDoneText');
+      if (doneText) doneText.textContent = `${stats.totalDone} / ${stats.totalMax} câu`;
+
+      const chips = document.getElementById('submitProgressChips');
+      if (chips) {
+        chips.innerHTML = ['ex1', 'ex2', 'ex3', 'ex4'].map(k => {
+          const done = stats[k];
+          const max = MAX_SCORES[k];
+          const full = done === max;
+          return `<button type="button" onclick="switchTab('${k}')" class="px-3 py-1 rounded-full text-xs font-bold border transition ${full ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">${full ? '✓ ' : ''}${EX_LABELS[k]}: ${done}/${max}</button>`;
+        }).join('');
+      }
+
+      const bBtn = document.getElementById('btnSubmitAll');
+      const bLbl = document.getElementById('btnSubmitAllLabel');
+      if (bBtn && bLbl) {
+        if (stats.allDone) {
+          bBtn.className = 'shrink-0 px-6 py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-md bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center gap-2';
+          bLbl.textContent = hasSubmitted ? 'Nộp lại & Xem điểm mới' : 'Nộp bài & Xem điểm';
+          const msg = document.getElementById('submitMissingMsg');
+          if (msg) msg.classList.add('hidden');
+        } else {
+          bBtn.className = 'shrink-0 px-6 py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-sm bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center gap-2';
+          bLbl.textContent = `Nộp bài (${stats.totalDone}/29 câu)`;
+        }
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#fb7185'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        el.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function handleSubmitAll() {
+      const stats = getCompletionStats();
+      if (!stats.allDone) {
+        const missing = ['ex1', 'ex2', 'ex3', 'ex4']
+          .filter(k => stats[k] < MAX_SCORES[k])
+          .map(k => `${EX_LABELS[k]} (còn thiếu ${MAX_SCORES[k] - stats[k]} câu)`);
+        if (!['ex1', 'ex2', 'ex3', 'ex4'].includes(currentTab)) {
+          const firstMissing = ['ex1', 'ex2', 'ex3', 'ex4'].find(k => stats[k] < MAX_SCORES[k]);
+          if (firstMissing) switchTab(firstMissing);
+        }
+        const msg = document.getElementById('submitMissingMsg');
+        if (msg) {
+          msg.classList.remove('hidden');
+          msg.textContent = `Em cần làm xong tất cả 4 bài trước khi nộp! Chưa xong: ${missing.join(' • ')}.`;
+        }
+        const bar = document.getElementById('globalSubmitBar');
+        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Grade all 4 exercises (NO answers shown anywhere for wrong items!)
+      scores.ex1 = Object.entries(EX1_KEY).filter(([l, r]) => ex1Matches[l] === r).length;
+      scores.ex2 = EX2_PASSAGES.reduce(
+        (acc, p) => acc + p.questions.filter((q, qi) => ex2Answers[`${p.id}-${qi}`] === q.ans).length,
+        0
+      );
+      scores.ex3 = EX3_ITEMS.filter(i => i.auto && i.ans.includes(normalizeText(ex3Inputs[i.id]))).length;
+      scores.ex4 = EX4_SENTENCES.filter(s => {
+        const tokens = getEx4Tokens(s);
+        const placed = ex4Placed[s.id] || [];
+        const built = placed.map(i => tokens[i]).join(' ').replace(/\s+([.?])/g, '$1');
+        return normalizeText(built) === normalizeText(getEx4Answer(s));
+      }).length;
+
+      hasSubmitted = true;
+      ex1Checked = true;
+      ex2Checked = true;
+      ex3Checked = true;
+      ex4Checked = true;
+
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+      showExerciseFeedbackBanners();
+      updateTotalScore();
+      openResultModal();
+    }
+
+    function showExerciseFeedbackBanners() {
+      const configs = [
+        { id: 'ex1Feedback', score: scores.ex1, max: MAX_SCORES.ex1, name: 'Bài 1' },
+        { id: 'ex2Feedback', score: scores.ex2, max: MAX_SCORES.ex2, name: 'Bài 2' },
+        { id: 'ex3Feedback', score: scores.ex3, max: MAX_SCORES.ex3, name: 'Bài 3 (câu 5–8)' },
+        { id: 'ex4Feedback', score: scores.ex4, max: MAX_SCORES.ex4, name: 'Bài 4' },
+      ];
+      configs.forEach(c => {
+        const fb = document.getElementById(c.id);
+        if (!fb) return;
+        fb.classList.remove('hidden');
+        if (c.score === c.max) {
+          fb.className = 'mb-4 rounded-2xl p-3 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-800 border border-emerald-300';
+          fb.textContent = `🎉 ${c.name}: Đúng tuyệt đối ${c.score}/${c.max} câu!`;
+        } else {
+          fb.className = 'mb-4 rounded-2xl p-3 font-bold text-sm sm:text-base bg-rose-50 text-rose-800 border border-rose-300';
+          fb.textContent = `${c.name}: Đúng ${c.score}/${c.max} câu. Các câu màu đỏ là chưa đúng — em tự sửa lại rồi nộp lại bài nhé!`;
+        }
+      });
+    }
+
+    function openResultModal() {
+      const total = scores.ex1 + scores.ex2 + scores.ex3 + scores.ex4;
+      const scale10 = (total / 29 * 10).toFixed(1);
+      const modal = document.getElementById('submitResultModal');
+      if (!modal) return;
+
+      document.getElementById('resPoints').textContent = total;
+      document.getElementById('resScale10').textContent = `${scale10} / 10`;
+
+      const emoji = document.getElementById('resEmoji');
+      const msg = document.getElementById('resMessage');
+      if (total === 29) {
+        emoji.textContent = '🏆';
+        msg.textContent = 'Xuất sắc tuyệt đối! Em làm đúng cả 29/29 câu!';
+        launchConfetti();
+      } else if (total >= 24) {
+        emoji.textContent = '🎉';
+        msg.textContent = 'Giỏi lắm! Chỉ còn vài câu cần xem lại thôi!';
+        launchConfetti();
+      } else if (total >= 17) {
+        emoji.textContent = '👏';
+        msg.textContent = 'Khá tốt! Hãy kiểm tra các câu báo Sai và thử lại nhé!';
+      } else {
+        emoji.textContent = '💪';
+        msg.textContent = 'Cố gắng lên! Em có thể ôn lại Từ vựng & Mẫu câu rồi nộp lại nhé!';
+      }
+
+      document.getElementById('resBreakdown').innerHTML = ['ex1', 'ex2', 'ex3', 'ex4'].map(k => {
+        const ok = scores[k] === MAX_SCORES[k];
+        return `
+          <button type="button" onclick="jumpFromModal('${k}')" class="p-3 rounded-2xl border-2 text-left transition ${ok ? 'bg-emerald-50 border-emerald-300 hover:bg-emerald-100' : 'bg-rose-50 border-rose-200 hover:bg-rose-100'}">
+            <div class="text-xs font-bold text-slate-600">${EX_LABELS[k]}</div>
+            <div class="font-display font-bold text-lg ${ok ? 'text-emerald-700' : 'text-rose-700'}">${scores[k]} / ${MAX_SCORES[k]} ${ok ? '✓' : '→'}</div>
+          </button>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById('submitResultModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function jumpFromModal(tabId) {
+      closeResultModal();
+      switchTab(tabId);
+    }
+
+    function confirmResetAll(fromModal = false) {
+      if (confirm('Em có chắc muốn xóa hết bài đã làm để làm lại từ đầu không?')) {
+        if (fromModal) closeResultModal();
+        resetAllExercises();
+      }
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        switchTab(target);
+      });
+    });
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + tabId);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = 'nav-pill active shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-sky-600 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-pill shrink-0 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+
+      if (tabId === 'ex1') {
+        setTimeout(drawMatchLines, 60);
+      }
+      const submitBar = document.getElementById('globalSubmitBar');
+      if (submitBar) {
+        submitBar.classList.toggle('hidden', !['ex1', 'ex2', 'ex3', 'ex4'].includes(tabId));
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CUSTOM INLINE SVGs (Flags, Clocks, Calendar, Textbook, School, Girl)
+    // =========================================================================
+    function svgFlagVN() {
+      return `<svg viewBox="0 0 90 60" class="w-16 h-11 rounded-md shadow-sm border border-slate-200">
+        <rect width="90" height="60" fill="#da251d"/>
+        <polygon points="45,12 50,28 67,28 53,38 58,54 45,44 32,54 37,38 23,28 40,28" fill="#ffff00"/>
+      </svg>`;
+    }
+    function svgFlagUS() {
+      return `<svg viewBox="0 0 90 60" class="w-16 h-11 rounded-md shadow-sm border border-slate-200">
+        <rect width="90" height="60" fill="#ffffff"/>
+        ${[0,1,2,3,4,5,6].map(i => `<rect y="${i*8.6}" width="90" height="4.6" fill="#b22234"/>`).join('')}
+        <rect width="38" height="32" fill="#3c3b6e"/>
+        <g fill="#fff">
+          <circle cx="8" cy="7" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="30" cy="7" r="1.6"/>
+          <circle cx="13" cy="15" r="1.6"/><circle cx="24" cy="15" r="1.6"/>
+          <circle cx="8" cy="23" r="1.6"/><circle cx="19" cy="23" r="1.6"/><circle cx="30" cy="23" r="1.6"/>
+        </g>
+      </svg>`;
+    }
+    function svgFlagJP() {
+      return `<svg viewBox="0 0 90 60" class="w-16 h-11 rounded-md shadow-sm border border-slate-200">
+        <rect width="90" height="60" fill="#ffffff"/>
+        <circle cx="45" cy="30" r="16" fill="#bc002d"/>
+      </svg>`;
+    }
+    function svgFlagUK() {
+      return `<svg viewBox="0 0 90 60" class="w-16 h-11 rounded-md shadow-sm border border-slate-200">
+        <rect width="90" height="60" fill="#012169"/>
+        <path d="M0,0 L90,60 M90,0 L0,60" stroke="#fff" stroke-width="10"/>
+        <path d="M0,0 L90,60 M90,0 L0,60" stroke="#c8102e" stroke-width="5"/>
+        <path d="M45,0 V60 M0,30 H90" stroke="#fff" stroke-width="16"/>
+        <path d="M45,0 V60 M0,30 H90" stroke="#c8102e" stroke-width="9"/>
+      </svg>`;
+    }
+    function svgFlagTH() {
+      return `<svg viewBox="0 0 90 60" class="w-16 h-11 rounded-md shadow-sm border border-slate-200">
+        <rect width="90" height="10" y="0" fill="#a51931"/>
+        <rect width="90" height="10" y="10" fill="#ffffff"/>
+        <rect width="90" height="20" y="20" fill="#2d2a4a"/>
+        <rect width="90" height="10" y="40" fill="#ffffff"/>
+        <rect width="90" height="10" y="50" fill="#a51931"/>
+      </svg>`;
+    }
+
+    function svgClock(hour, minute, sizeClass = 'w-14 h-14') {
+      const mAngle = minute * 6;
+      const hAngle = (hour % 12) * 30 + minute * 0.5;
+      return `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <circle cx="50" cy="50" r="46" fill="#fff" stroke="#f59e0b" stroke-width="5"/>
+        ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a =>
+          `<line x1="50" y1="10" x2="50" y2="${a % 90 === 0 ? 18 : 14}" stroke="#94a3b8" stroke-width="${a % 90 === 0 ? 3 : 2}" transform="rotate(${a} 50 50)"/>`
+        ).join('')}
+        <text x="50" y="27" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">12</text>
+        <text x="77" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">3</text>
+        <text x="50" y="81" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">6</text>
+        <text x="23" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">9</text>
+        <line x1="50" y1="50" x2="50" y2="27" stroke="#0f172a" stroke-width="5" stroke-linecap="round" transform="rotate(${hAngle} 50 50)"/>
+        <line x1="50" y1="50" x2="50" y2="17" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" transform="rotate(${mAngle} 50 50)"/>
+        <circle cx="50" cy="50" r="4" fill="#ef4444"/>
+      </svg>`;
+    }
+
+    function svgDayBadge(shortDay, colorBg) {
+      return `<div class="w-14 h-14 rounded-2xl ${colorBg} border-2 border-white shadow-sm flex flex-col items-center justify-center overflow-hidden">
+        <div class="w-full h-3.5 bg-black/15 text-[8px] text-white font-bold flex items-center justify-center tracking-wider">DAY</div>
+        <div class="flex-1 flex items-center justify-center font-display font-bold text-sm text-white">${shortDay}</div>
+      </div>`;
+    }
+
+    // Exercise 3 Custom SVGs (Items 5-8)
+    function svgAkikoJapan() {
+      return `<svg viewBox="0 0 220 150" class="w-full max-w-[220px] h-36 mx-auto rounded-2xl bg-sky-50 border border-sky-200">
+        <!-- Flag pole -->
+        <line x1="78" y1="20" x2="96" y2="115" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+        <!-- Waving Japan Flag -->
+        <path d="M78,22 Q115,12 152,24 Q175,31 192,22 L192,72 Q170,80 148,72 Q112,62 86,72 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="136" cy="47" r="14" fill="#dc2626"/>
+        <!-- Girl hair back -->
+        <ellipse cx="100" cy="96" rx="22" ry="18" fill="#1d4ed8"/>
+        <path d="M79,98 Q70,115 62,120" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <!-- Face -->
+        <circle cx="100" cy="96" r="15" fill="#fde68a"/>
+        <!-- Bangs -->
+        <path d="M84,92 Q92,80 100,82 Q108,80 116,92 Q106,88 100,90 Q92,88 84,92 Z" fill="#2563eb"/>
+        <!-- Eyes & smile -->
+        <circle cx="94" cy="96" r="2.2" fill="#0f172a"/>
+        <circle cx="106" cy="96" r="2.2" fill="#0f172a"/>
+        <path d="M96,104 Q100,108 104,104" stroke="#b91c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- Dress / arms -->
+        <path d="M86,112 L114,112 L120,145 L80,145 Z" fill="#ec4899"/>
+        <line x1="88" y1="118" x2="72" y2="105" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="112" y1="118" x2="128" y2="108" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function svgToan4Book() {
+      return `<svg viewBox="0 0 180 150" class="w-full max-w-[180px] h-36 mx-auto rounded-2xl shadow-md border border-lime-300 overflow-hidden bg-lime-100">
+        <!-- Cover top green -->
+        <rect x="20" y="6" width="140" height="138" rx="8" fill="#84cc16"/>
+        <rect x="20" y="6" width="12" height="138" rx="4" fill="#4d7c0f"/>
+        <!-- Cream lower area -->
+        <path d="M32,80 Q95,62 160,82 L160,144 L32,144 Z" fill="#fef08a"/>
+        <path d="M32,102 Q100,90 160,108 L160,144 L32,144 Z" fill="#bef264"/>
+        <!-- Title TOAN 4 -->
+        <text x="92" y="54" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="27" fill="#ffffff">TOÁN <tspan fill="#1d4ed8">4</tspan></text>
+        <!-- Badge TAP MOT -->
+        <rect x="98" y="64" width="54" height="16" rx="8" fill="#fef9c3"/>
+        <text x="125" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="7.5" fill="#3f6212">TẬP MỘT</text>
+        <!-- Triangle ruler icon -->
+        <polygon points="56,128 96,128 56,88" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+        <polygon points="62,122 82,122 62,102" fill="#fef08a"/>
+        <!-- Cute pencil -->
+        <rect x="108" y="96" width="28" height="7" rx="2" fill="#38bdf8" transform="rotate(-25 122 100)"/>
+      </svg>`;
+    }
+
+    function svgDecemberCalendar() {
+      const cells = [];
+      let day = 1;
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (r === 0 && c === 0) continue;
+          if (day > 31) break;
+          const x = 34 + c * 22;
+          const y = 66 + r * 16;
+          if (day === 30) {
+            cells.push(`<circle cx="${x}" cy="${y-3.5}" r="8.5" fill="#dc2626"/>`);
+            cells.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${day}</text>`);
+          } else {
+            cells.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc">${day}</text>`);
+          }
+          day++;
+        }
+      }
+      return `<svg viewBox="0 0 200 150" class="w-full max-w-[200px] h-36 mx-auto rounded-2xl shadow-md overflow-hidden">
+        <defs>
+          <linearGradient id="calGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="55%" stop-color="#a78bfa"/>
+            <stop offset="100%" stop-color="#f472b6"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="150" fill="url(#calGrad)"/>
+        <text x="100" y="30" text-anchor="middle" font-family="Baloo 2, Be Vietnam Pro, sans-serif" font-weight="800" font-size="21" fill="#ffffff">Tháng 12</text>
+        <text x="34" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">M</text>
+        <text x="56" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">T</text>
+        <text x="78" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">W</text>
+        <text x="100" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">T</text>
+        <text x="122" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">F</text>
+        <text x="144" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">S</text>
+        <text x="166" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#e0e7ff">S</text>
+        ${cells.join('')}
+      </svg>`;
+    }
+
+    function svgVillageSchool() {
+      return `<svg viewBox="0 0 260 150" class="w-full max-w-[260px] h-36 mx-auto rounded-2xl shadow-sm border border-emerald-200 overflow-hidden bg-sky-100">
+        <!-- Sky & hills -->
+        <rect width="260" height="92" fill="#e0f2fe"/>
+        <rect y="92" width="260" height="58" fill="#86efac"/>
+        <!-- Rice field patches -->
+        <polygon points="0,108 110,102 100,145 0,145" fill="#4ade80"/>
+        <line x1="0" y1="122" x2="105" y2="115" stroke="#bbf7d0" stroke-width="2"/>
+        <!-- Distant village houses -->
+        <rect x="42" y="88" width="24" height="16" fill="#fef3c7"/>
+        <polygon points="38,88 54,78 70,88" fill="#ea580c"/>
+        <rect x="74" y="92" width="20" height="13" fill="#fef3c7"/>
+        <polygon points="71,92 84,84 97,92" fill="#ea580c"/>
+        <!-- Big Banyan Tree -->
+        <rect x="26" y="72" width="12" height="36" fill="#78350f"/>
+        <circle cx="24" cy="58" r="22" fill="#15803d"/>
+        <circle cx="44" cy="60" r="18" fill="#16a34a"/>
+        <circle cx="32" cy="44" r="18" fill="#22c55e"/>
+        <!-- School Building -->
+        <rect x="122" y="54" width="126" height="66" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+        <!-- Red Roof -->
+        <polygon points="114,54 134,34 256,34 256,54" fill="#dc2626"/>
+        <!-- Sign -->
+        <rect x="126" y="47" width="118" height="12" rx="2" fill="#0f766e"/>
+        <text x="185" y="55.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#ffffff">DONG THANH PRIMARY SCHOOL</text>
+        <!-- Windows & doors -->
+        ${[136,162,188,214].map(x => `<rect x="${x}" y="66" width="16" height="18" fill="#166534" stroke="#f8fafc" stroke-width="1"/>`).join('')}
+        ${[136,162,188,214].map(x => `<rect x="${x}" y="92" width="16" height="22" fill="#15803d" stroke="#f8fafc" stroke-width="1"/>`).join('')}
+        <!-- Courtyard -->
+        <rect x="108" y="120" width="152" height="30" fill="#cbd5e1"/>
+        <!-- Flagpole & Vietnam Flag -->
+        <line x1="200" y1="20" x2="200" y2="132" stroke="#92400e" stroke-width="3"/>
+        <rect x="192" y="130" width="16" height="5" rx="2" fill="#64748b"/>
+        <rect x="200" y="20" width="30" height="20" fill="#da251d"/>
+        <polygon points="215,24 217,29 222,29 218,32 219.5,37 215,34 210.5,37 212,32 208,29 213,29" fill="#ffff00"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // TAB 1: VOCABULARY DATA (37 WORDS) & RENDER
+    // =========================================================================
+    const VOCAB_CATEGORIES = [
+      { id: 1, title: '1. Countries (Đất nước)', color: 'sky', badge: 'bg-sky-100 text-sky-800 border-sky-200', cardFront: 'from-sky-50 to-white border-sky-200', cardBack: 'bg-sky-600 text-white' },
+      { id: 2, title: '2. Time & Daily routine (Giờ giấc & Thói quen)', color: 'amber', badge: 'bg-amber-100 text-amber-800 border-amber-200', cardFront: 'from-amber-50 to-white border-amber-200', cardBack: 'bg-amber-500 text-white' },
+      { id: 3, title: '3. Days of the week (Các ngày trong tuần)', color: 'emerald', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', cardFront: 'from-emerald-50 to-white border-emerald-200', cardBack: 'bg-emerald-600 text-white' },
+      { id: 4, title: '4. Months & Food/Drinks (Tháng & Đồ ăn, thức uống)', color: 'rose', badge: 'bg-rose-100 text-rose-800 border-rose-200', cardFront: 'from-rose-50 to-white border-rose-200', cardBack: 'bg-rose-500 text-white' },
+      { id: 5, title: '5. Abilities & Activities (Khả năng & Hoạt động)', color: 'violet', badge: 'bg-violet-100 text-violet-800 border-violet-200', cardFront: 'from-violet-50 to-white border-violet-200', cardBack: 'bg-violet-600 text-white' },
+      { id: 6, title: '6. School & Subjects (Trường học & Môn học)', color: 'teal', badge: 'bg-teal-100 text-teal-800 border-teal-200', cardFront: 'from-teal-50 to-white border-teal-200', cardBack: 'bg-teal-600 text-white' },
+      { id: 7, title: '7. Events & Past places (Sự kiện & Địa điểm đã qua)', color: 'orange', badge: 'bg-orange-100 text-orange-800 border-orange-200', cardFront: 'from-orange-50 to-white border-orange-200', cardBack: 'bg-orange-500 text-white' },
+    ];
+
+    const VOCAB_ITEMS = [
+      // 1. Countries
+      { cat: 1, en: 'Viet Nam', vi: 'Việt Nam', icon: svgFlagVN() },
+      { cat: 1, en: 'America', vi: 'nước Mỹ', icon: svgFlagUS() },
+      { cat: 1, en: 'Japan', vi: 'nước Nhật Bản', icon: svgFlagJP() },
+      { cat: 1, en: 'Britain', vi: 'nước Anh', icon: svgFlagUK() },
+      { cat: 1, en: 'Thailand', vi: 'nước Thái Lan', icon: svgFlagTH() },
+      // 2. Time & Daily routine
+      { cat: 2, en: 'get up', vi: 'thức dậy', icon: '<span class="text-5xl">⏰</span>' },
+      { cat: 2, en: 'go to school', vi: 'đi học', icon: '<span class="text-5xl">🎒</span>' },
+      { cat: 2, en: 'clean the floor', vi: 'quét nhà', icon: '<span class="text-5xl">🧹</span>' },
+      { cat: 2, en: 'do housework', vi: 'làm việc nhà', icon: '<span class="text-5xl">🧽</span>' },
+      { cat: 2, en: 'six o’clock', vi: '6 giờ đúng', icon: svgClock(6, 0) },
+      { cat: 2, en: 'six thirty', vi: '6 giờ 30', icon: svgClock(6, 30) },
+      // 3. Days of the week
+      { cat: 3, en: 'Monday', vi: 'Thứ Hai', icon: svgDayBadge('MON', 'bg-sky-500') },
+      { cat: 3, en: 'Tuesday', vi: 'Thứ Ba', icon: svgDayBadge('TUE', 'bg-emerald-500') },
+      { cat: 3, en: 'Wednesday', vi: 'Thứ Tư', icon: svgDayBadge('WED', 'bg-amber-500') },
+      { cat: 3, en: 'Thursday', vi: 'Thứ Năm', icon: svgDayBadge('THU', 'bg-violet-500') },
+      { cat: 3, en: 'Friday', vi: 'Thứ Sáu', icon: svgDayBadge('FRI', 'bg-rose-500') },
+      // 4. Months & Food/Drinks
+      { cat: 4, en: 'November', vi: 'Tháng 11', icon: '<span class="text-5xl">🗓️</span>' },
+      { cat: 4, en: 'December', vi: 'Tháng 12', icon: '<span class="text-5xl">🎄</span>' },
+      { cat: 4, en: 'chips', vi: 'khoai tây chiên', icon: '<span class="text-5xl">🍟</span>' },
+      { cat: 4, en: 'juice', vi: 'nước ép', icon: '<span class="text-5xl">🧃</span>' },
+      { cat: 4, en: 'milk', vi: 'sữa', icon: '<span class="text-5xl">🥛</span>' },
+      // 5. Abilities & Activities
+      { cat: 5, en: 'swim', vi: 'bơi', icon: '<span class="text-5xl">🏊</span>' },
+      { cat: 5, en: 'roller skate', vi: 'trượt patin', icon: '<span class="text-5xl">🛼</span>' },
+      { cat: 5, en: 'ride a bike', vi: 'chạy xe đạp', icon: '<span class="text-5xl">🚴</span>' },
+      { cat: 5, en: 'ride a horse', vi: 'cưỡi ngựa', icon: '<span class="text-5xl">🐎</span>' },
+      { cat: 5, en: 'play football', vi: 'chơi bóng đá', icon: '<span class="text-5xl">⚽</span>' },
+      // 6. School & Subjects
+      { cat: 6, en: 'village', vi: 'ngôi làng', icon: '<span class="text-5xl">🏡</span>' },
+      { cat: 6, en: 'city', vi: 'thành phố', icon: '<span class="text-5xl">🏙️</span>' },
+      { cat: 6, en: 'building', vi: 'tòa nhà', icon: '<span class="text-5xl">🏢</span>' },
+      { cat: 6, en: 'computer room', vi: 'phòng tin học', icon: '<span class="text-5xl">💻</span>' },
+      { cat: 6, en: 'Maths', vi: 'Toán', icon: '<span class="text-5xl">📐</span>' },
+      { cat: 6, en: 'English', vi: 'Tiếng Anh', icon: '<span class="text-5xl">🇬🇧</span>' },
+      // 7. Events & Past places
+      { cat: 7, en: 'sports day', vi: 'ngày hội thể thao', icon: '<span class="text-5xl">🏅</span>' },
+      { cat: 7, en: 'campsite', vi: 'khu cắm trại', icon: '<span class="text-5xl">⛺</span>' },
+      { cat: 7, en: 'Bangkok', vi: 'Băng Cốc', icon: '<span class="text-5xl">🛕</span>' },
+      { cat: 7, en: 'London', vi: 'Luân Đôn', icon: '<span class="text-5xl">🎡</span>' },
+      { cat: 7, en: 'Ha Long Bay', vi: 'Vịnh Hạ Long', icon: '<span class="text-5xl">🏝️</span>' },
+    ];
+
+    let activeVocabCat = 'all';
+    let vocabView = 'cards';
+    let vocabViFirst = false;
+    let vocabShuffled = false;
+    let vocabShuffleOrder = [];
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function toggleVocabDirection() {
+      vocabViFirst = !vocabViFirst;
+      const btn = document.getElementById('btnVocabDir');
+      if (btn) btn.textContent = vocabViFirst ? '🔁 VI → EN' : '🔁 EN → VI';
+      renderVocabContent();
+    }
+
+    function toggleVocabShuffle() {
+      vocabShuffled = !vocabShuffled;
+      if (vocabShuffled) {
+        vocabShuffleOrder = shuffleArray(VOCAB_ITEMS.map((_, i) => i));
+      }
+      const btn = document.getElementById('btnVocabShuffle');
+      if (btn) {
+        btn.className = vocabShuffled
+          ? 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-white border border-amber-500 hover:bg-amber-600 transition shadow-sm'
+          : 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition';
+        btn.textContent = vocabShuffled ? '🔀 Đang xáo' : '🔀 Xáo trộn';
+      }
+      renderVocabContent();
+    }
+
+    function renderVocabFilterBar() {
+      const bar = document.getElementById('vocabFilterBar');
+      let html = `<button onclick="filterVocab('all')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition ${activeVocabCat === 'all' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">Tất cả (37)</button>`;
+      VOCAB_CATEGORIES.forEach(c => {
+        const isAct = activeVocabCat === c.id;
+        html += `<button onclick="filterVocab(${c.id})" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition ${isAct ? c.cardBack + ' border-transparent shadow-sm' : c.badge + ' hover:opacity-85'}">${c.title.split(' (')[0]}</button>`;
+      });
+      bar.innerHTML = html;
+    }
+
+    function filterVocab(cat) {
+      activeVocabCat = cat;
+      renderVocabFilterBar();
+      renderVocabContent();
+    }
+
+    function setVocabView(mode) {
+      vocabView = mode;
+      document.getElementById('btnViewCards').className = mode === 'cards'
+        ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-700 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btnViewTable').className = mode === 'table'
+        ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-700 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      renderVocabContent();
+    }
+
+    function renderVocabContent() {
+      const baseList = vocabShuffled && vocabShuffleOrder.length === VOCAB_ITEMS.length
+        ? vocabShuffleOrder.map(i => VOCAB_ITEMS[i])
+        : VOCAB_ITEMS;
+      const list = activeVocabCat === 'all'
+        ? baseList
+        : baseList.filter(i => i.cat === activeVocabCat);
+
+      const grid = document.getElementById('vocabCardsGrid');
+      const wrap = document.getElementById('vocabTableWrap');
+
+      if (vocabView === 'cards') {
+        grid.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        grid.innerHTML = list.map(item => {
+          const cat = VOCAB_CATEGORIES.find(c => c.id === item.cat);
+          const shortCat = cat.title.split(' (')[0];
+          const safeEn = item.en.replace(/'/g, "\\'");
+          const frontWord = vocabViFirst ? item.vi : item.en;
+          const backWord = vocabViFirst ? item.en : item.vi;
+          const backSub = vocabViFirst ? item.vi : item.en;
+          const hint = vocabViFirst ? 'Nhấn để xem từ tiếng Anh' : 'Nhấn để lật xem nghĩa';
+          return `
+            <div class="flip-card h-52" onclick="this.classList.toggle('is-flipped')">
+              <div class="flip-card-inner">
+                <!-- Front -->
+                <div class="flip-card-front bg-gradient-to-b ${cat.cardFront} border-2 p-3.5 flex flex-col items-center justify-between shadow-sm hover:shadow-md transition">
+                  <div class="w-full flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cat.badge} border truncate">${shortCat}</span>
+                    <button onclick="event.stopPropagation(); speakText('${safeEn}')" class="no-print shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center hover:bg-sky-50 active:scale-95 transition" title="Nghe phát âm">🔊</button>
+                  </div>
+                  <div class="flex items-center justify-center my-1">${item.icon}</div>
+                  <div class="text-center w-full px-1">
+                    <div class="font-display font-bold text-xl text-slate-800 leading-snug break-words">${frontWord}</div>
+                    <div class="text-[11px] text-slate-400 font-semibold mt-0.5 no-print">${hint}</div>
+                  </div>
+                </div>
+                <!-- Back -->
+                <div class="flip-card-back ${cat.cardBack} p-3.5 flex flex-col items-center justify-center text-center shadow-md">
+                  <div class="text-[11px] font-bold uppercase tracking-wider opacity-85 mb-1.5">${shortCat}</div>
+                  <div class="font-display font-bold text-2xl leading-snug break-words">${backWord}</div>
+                  <div class="mt-1.5 px-3 py-0.5 rounded-full bg-white/20 text-sm font-semibold">${backSub}</div>
+                  <button onclick="event.stopPropagation(); speakText('${safeEn}')" class="mt-2.5 px-3 py-1 rounded-full bg-white text-slate-800 text-xs font-bold shadow hover:bg-slate-50 transition">🔊 Nghe lại</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        grid.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = `
+          <table class="w-full text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+            <thead class="bg-slate-100 text-slate-700 font-display">
+              <tr>
+                <th class="p-3 text-sm w-12">#</th>
+                <th class="p-3 text-sm">Chủ đề</th>
+                <th class="p-3 text-sm text-center w-20">Hình</th>
+                <th class="p-3 text-sm">Tiếng Anh</th>
+                <th class="p-3 text-sm">Nghĩa tiếng Việt</th>
+                <th class="p-3 text-sm text-center no-print w-28">Phát âm</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map((item, i) => {
+                const cat = VOCAB_CATEGORIES.find(c => c.id === item.cat);
+                return `
+                  <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-2.5 font-bold text-slate-400 text-sm">${i + 1}</td>
+                    <td class="p-2.5"><span class="text-xs font-bold px-2 py-1 rounded-full ${cat.badge} border whitespace-nowrap">${cat.title.split(' (')[0]}</span></td>
+                    <td class="p-2"><div class="w-16 h-11 mx-auto flex items-center justify-center scale-[0.78]">${item.icon}</div></td>
+                    <td class="p-2.5 font-display font-bold text-lg text-slate-800">${item.en}</td>
+                    <td class="p-2.5 font-semibold text-slate-600">${item.vi}</td>
+                    <td class="p-2.5 text-center no-print">
+                      <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-bold text-xs hover:bg-sky-100">🔊 Nghe</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function flipAllVocab(flipped) {
+      document.querySelectorAll('#vocabCardsGrid .flip-card').forEach(c => {
+        if (flipped) c.classList.add('is-flipped');
+        else c.classList.remove('is-flipped');
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: SENTENCE PATTERNS (17)
+    // =========================================================================
+    const PATTERNS = [
+      { color: 'sky', q: 'What’s your name?', qVi: 'Tên bạn là gì?', a: 'My name’s ______________.', aVi: 'Tên mình là...' },
+      { color: 'sky', q: 'How old are you?', qVi: 'Bạn bao nhiêu tuổi?', a: 'I’m nine years old.', aVi: 'Mình 9 tuổi.' },
+      { color: 'sky', q: 'Where are you from?', qVi: 'Bạn đến từ đâu?', a: 'I’m from Viet Nam.', aVi: 'Mình đến từ Việt Nam.' },
+      { color: 'sky', q: 'Where’s he / she from?', qVi: 'Cậu ấy / Cô ấy đến từ đâu?', a: 'He’s / She’s from America / Japan.', aVi: 'Cậu ấy / Cô ấy đến từ nước Mỹ / Nhật Bản.' },
+      { color: 'amber', q: 'What time is it?', qVi: 'Mấy giờ rồi?', a: 'It’s six o’clock / six thirty.', aVi: 'Bây giờ là 6 giờ đúng / 6 giờ 30.' },
+      { color: 'amber', q: 'What time do you get up / go to school?', qVi: 'Mấy giờ bạn thức dậy / đi học?', a: 'I get up at six o’clock.', aVi: 'Mình thức dậy lúc 6 giờ đúng.' },
+      { color: 'emerald', q: 'What day is it today?', qVi: 'Hôm nay là thứ mấy?', a: 'It’s Monday.', aVi: 'Hôm nay là thứ Hai.' },
+      { color: 'rose', q: 'When’s your birthday?', qVi: 'Sinh nhật bạn khi nào?', a: 'It’s in December.', aVi: 'Vào tháng 12.' },
+      { color: 'rose', q: 'What do you want to eat / drink?', qVi: 'Bạn muốn ăn / uống gì?', a: 'I want some chips / juice.', aVi: 'Mình muốn một ít khoai tây chiên / nước ép.' },
+      { color: 'violet', q: 'Can you ride a bike?', qVi: 'Bạn có biết chạy xe đạp không?', a: 'Yes, I can. / No, I can’t.', aVi: 'Có, mình biết. / Không, mình không biết.' },
+      { color: 'violet', q: 'Can he / she ride a horse?', qVi: 'Cậu ấy / Cô ấy có biết cưỡi ngựa không?', a: 'Yes, he/she can. / No, he/she can’t.', aVi: 'Có, cậu ấy/cô ấy biết. / Không, cậu ấy/cô ấy không biết.' },
+      { color: 'teal', q: 'Where is your school?', qVi: 'Trường của bạn ở đâu?', a: 'It’s in the village.', aVi: 'Nó ở trong làng.' },
+      { color: 'teal', q: 'How many buildings / computer rooms are there in your school?', qVi: 'Có bao nhiêu tòa nhà / phòng tin học ở trường bạn?', a: 'There is one. / There are two.', aVi: 'Có một cái. / Có hai phòng.' },
+      { color: 'teal', q: 'What subjects do you have today?', qVi: 'Hôm nay bạn học môn gì?', a: 'I have English and Maths.', aVi: 'Mình học tiếng Anh và Toán.' },
+      { color: 'teal', q: 'When do you have English?', qVi: 'Khi nào bạn học tiếng Anh?', a: 'I have it on Tuesdays and Thursdays.', aVi: 'Mình học vào các ngày thứ Ba và thứ Năm.' },
+      { color: 'orange', q: 'When’s your sports day?', qVi: 'Ngày hội thể thao của bạn khi nào?', a: 'It’s in November.', aVi: 'Vào tháng 11.' },
+      { color: 'orange', q: 'Where were you last summer / last weekend?', qVi: 'Mùa hè trước / Cuối tuần trước bạn đã ở đâu?', a: 'I was in Bangkok / at the campsite.', aVi: 'Mình đã ở Băng Cốc / khu cắm trại.' },
+    ];
+
+    const COLOR_MAP = {
+      sky: 'border-sky-200 bg-sky-50/60',
+      amber: 'border-amber-200 bg-amber-50/60',
+      emerald: 'border-emerald-200 bg-emerald-50/60',
+      rose: 'border-rose-200 bg-rose-50/60',
+      violet: 'border-violet-200 bg-violet-50/60',
+      teal: 'border-teal-200 bg-teal-50/60',
+      orange: 'border-orange-200 bg-orange-50/60',
+    };
+
+    let allPatternsRevealed = false;
+    let clockHour = 6;
+    let clockMinute = 0;
+
+    function formatEnglishTime(h, m) {
+      const hourWords = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      const h12 = ((h - 1 + 12) % 12) + 1;
+      if (m === 0) return `It’s ${hourWords[h12]} o’clock.`;
+      if (m === 30) return `It’s ${hourWords[h12]} thirty.`;
+      return `It’s ${hourWords[h12]} ${m < 10 ? 'oh ' + m : m}.`;
+    }
+
+    function setInteractiveClock(h, m, label) {
+      clockHour = ((h - 1 + 12) % 12) + 1;
+      clockMinute = ((m % 60) + 60) % 60;
+      const text = label || formatEnglishTime(clockHour, clockMinute);
+      document.getElementById('interactiveClockSvg').innerHTML = svgClock(clockHour, clockMinute, 'w-20 h-20');
+      document.getElementById('clockReadout').textContent = text;
+    }
+
+    function stepInteractiveClock(deltaMinutes) {
+      let total = clockHour * 60 + clockMinute + deltaMinutes;
+      total = ((total % 720) + 720) % 720;
+      const h = Math.floor(total / 60) || 12;
+      const m = total % 60;
+      setInteractiveClock(h, m);
+    }
+
+    function renderPatterns() {
+      const container = document.getElementById('patternsContainer');
+      container.innerHTML = PATTERNS.map((p, idx) => `
+        <div class="rounded-2xl border-2 ${COLOR_MAP[p.color]} p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-white border border-slate-200 font-display font-bold text-sm text-slate-700 flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                <div>
+                  <div class="font-display font-bold text-lg text-slate-800 leading-snug">${p.q}</div>
+                  <div class="text-xs sm:text-sm text-slate-500 font-semibold">${p.qVi}</div>
+                </div>
+              </div>
+              <button onclick="speakText('${p.q.replace(/'/g, "\\'")}')" class="no-print shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-sky-700 hover:bg-sky-50" title="Nghe câu hỏi">🔊 Hỏi</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl bg-white border border-slate-200 p-3 cursor-pointer overflow-hidden" onclick="togglePatternMask(${idx})">
+            <div id="pat-ans-${idx}" class="answer-mask-content transition duration-200 ${allPatternsRevealed ? '' : 'blur-sm select-none opacity-35'}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-indigo-700">→ ${p.a}</div>
+                  <div class="text-xs sm:text-sm text-slate-500 font-semibold">${p.aVi}</div>
+                </div>
+                <button onclick="event.stopPropagation(); speakText('${p.a.replace(/'/g, "\\'")}')" class="no-print shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700 hover:bg-indigo-100" title="Nghe câu trả lời">🔊 Đáp</button>
+              </div>
+            </div>
+            <div id="pat-mask-${idx}" class="answer-mask-overlay no-print absolute inset-0 flex items-center justify-center bg-slate-900/5 text-slate-600 font-bold text-xs sm:text-sm ${allPatternsRevealed ? 'hidden' : ''}">
+              <span>👆 Nhấn để hiện câu trả lời</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePatternMask(idx) {
+      const ans = document.getElementById(`pat-ans-${idx}`);
+      const mask = document.getElementById(`pat-mask-${idx}`);
+      const isHidden = !mask.classList.contains('hidden');
+      if (isHidden) {
+        ans.classList.remove('blur-sm', 'select-none', 'opacity-35');
+        mask.classList.add('hidden');
+      } else {
+        ans.classList.add('blur-sm', 'select-none', 'opacity-35');
+        mask.classList.remove('hidden');
+      }
+    }
+
+    function revealAllPatternMasks(show) {
+      allPatternsRevealed = show;
+      document.getElementById('btnToggleAllAnswers').textContent = show
+        ? '🙈 Ẩn tất cả câu trả lời'
+        : '👁️ Hiện tất cả câu trả lời';
+      PATTERNS.forEach((_, idx) => {
+        const ans = document.getElementById(`pat-ans-${idx}`);
+        const mask = document.getElementById(`pat-mask-${idx}`);
+        if (!ans || !mask) return;
+        if (show) {
+          ans.classList.remove('blur-sm', 'select-none', 'opacity-35');
+          mask.classList.add('hidden');
+        } else {
+          ans.classList.add('blur-sm', 'select-none', 'opacity-35');
+          mask.classList.remove('hidden');
+        }
+      });
+    }
+
+    function toggleAllPatternMasks() {
+      revealAllPatternMasks(!allPatternsRevealed);
+    }
+
+    // =========================================================================
+    // TAB 3: BÀI 1 — READ AND MATCH
+    // =========================================================================
+    const EX1_LEFT = [
+      { id: 1, text: 'What time is it?' },
+      { id: 2, text: 'Where’s she from?' },
+      { id: 3, text: 'When’s your birthday?' },
+      { id: 4, text: 'What day is it today?' },
+      { id: 5, text: 'What do you want to eat?' },
+      { id: 6, text: 'What do you want to drink?' },
+      { id: 7, text: 'What subjects do you have today?' },
+      { id: 8, text: 'Is your sports day in June?' },
+    ];
+    const EX1_RIGHT = [
+      { id: 'A', text: 'It’s Tuesday.' },
+      { id: 'B', text: 'I want some grapes.' },
+      { id: 'C', text: 'She’s from Malaysia.' },
+      { id: 'D', text: 'It’s twelve o’clock.' },
+      { id: 'E', text: 'I want some lemonade.' },
+      { id: 'F', text: 'It’s in April.' },
+      { id: 'G', text: 'Yes, it is.' },
+      { id: 'H', text: 'I have English and Maths.' },
+    ];
+    const EX1_KEY = { 1: 'D', 2: 'C', 3: 'F', 4: 'A', 5: 'B', 6: 'E', 7: 'H', 8: 'G' };
+    const PAIR_COLORS = ['#0284c7', '#16a34a', '#d97706', '#7c3aed', '#e11d48', '#0d9488', '#ea580c', '#4f46e5'];
+
+    let ex1SelectedLeft = null;
+    let ex1Matches = {}; // leftId -> rightId
+    let ex1Checked = false;
+
+    function renderEx1() {
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      leftCol.innerHTML = EX1_LEFT.map(item => {
+        const pairedRight = ex1Matches[item.id];
+        const color = PAIR_COLORS[(item.id - 1) % PAIR_COLORS.length];
+        const isSelected = ex1SelectedLeft === item.id;
+        let statusBorder = 'border-slate-200 bg-white';
+        let ex1Tag = '';
+        if (ex1Checked && pairedRight) {
+          const ok = EX1_KEY[item.id] === pairedRight;
+          statusBorder = ok
+            ? 'border-emerald-500 bg-emerald-50'
+            : 'border-rose-500 bg-rose-50';
+          ex1Tag = ok ? ' ✓ Đúng' : ' ✗ Sai';
+        } else if (isSelected) {
+          statusBorder = 'border-sky-500 bg-sky-50 ring-2 ring-sky-200';
+        }
+        return `
+          <button id="mleft-${item.id}" onclick="selectMatchLeft(${item.id})"
+            class="w-full text-left p-3.5 rounded-2xl border-2 ${statusBorder} shadow-sm hover:shadow transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full text-white font-display font-bold text-sm flex items-center justify-center shrink-0" style="background:${color}">${item.id}</span>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">${item.text}</span>
+            </div>
+            ${pairedRight ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full text-white shrink-0" style="background:${ex1Checked ? (EX1_KEY[item.id] === pairedRight ? '#16a34a' : '#dc2626') : color}">${item.id}-${pairedRight}${ex1Tag}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = EX1_RIGHT.map(item => {
+        const matchedLeft = Object.keys(ex1Matches).find(k => ex1Matches[k] === item.id);
+        const color = matchedLeft ? PAIR_COLORS[(Number(matchedLeft) - 1) % PAIR_COLORS.length] : '#64748b';
+        let statusBorder = 'border-slate-200 bg-white';
+        let ex1TagR = '';
+        if (ex1Checked && matchedLeft) {
+          const ok = EX1_KEY[matchedLeft] === item.id;
+          statusBorder = ok
+            ? 'border-emerald-500 bg-emerald-50'
+            : 'border-rose-500 bg-rose-50';
+          ex1TagR = ok ? ' ✓' : ' ✗';
+        }
+        return `
+          <button id="mright-${item.id}" onclick="selectMatchRight('${item.id}')"
+            class="w-full text-left p-3.5 rounded-2xl border-2 ${statusBorder} shadow-sm hover:shadow transition flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full text-white font-display font-bold text-sm flex items-center justify-center shrink-0" style="background:${matchedLeft ? (ex1Checked ? (EX1_KEY[matchedLeft] === item.id ? '#16a34a' : '#dc2626') : color) : '#94a3b8'}">${item.id}</span>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">${item.text}</span>
+            </div>
+            ${matchedLeft ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full text-white shrink-0" style="background:${ex1Checked ? (EX1_KEY[matchedLeft] === item.id ? '#16a34a' : '#dc2626') : color}">${matchedLeft}-${item.id}${ex1TagR}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Summary strip (color-coded Đúng/Sai only — never reveals expected answer)
+      document.getElementById('matchSummaryStrip').innerHTML = EX1_LEFT.map(item => {
+        const r = ex1Matches[item.id] || '___';
+        let chipClass = 'bg-slate-100 border-slate-200 text-slate-700';
+        let mark = '';
+        if (ex1Checked && ex1Matches[item.id]) {
+          const ok = EX1_KEY[item.id] === ex1Matches[item.id];
+          chipClass = ok
+            ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
+            : 'bg-rose-50 border-rose-400 text-rose-800';
+          mark = ok ? ' ✓' : ' ✗';
+        }
+        return `<span class="px-3 py-1 rounded-xl border font-bold text-sm ${chipClass}">${item.id} - <span>${r}</span>${mark}</span>`;
+      }).join('');
+
+      setTimeout(drawMatchLines, 20);
+    }
+
+    function drawMatchLines() {
+      const svg = document.getElementById('matchLinesSvg');
+      if (!svg) return;
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0) return;
+      let paths = '';
+      Object.entries(ex1Matches).forEach(([lId, rId]) => {
+        const elL = document.getElementById(`mleft-${lId}`);
+        const elR = document.getElementById(`mright-${rId}`);
+        if (!elL || !elR) return;
+        const rL = elL.getBoundingClientRect();
+        const rR = elR.getBoundingClientRect();
+        const x1 = 0;
+        const y1 = rL.top + rL.height / 2 - svgRect.top;
+        const x2 = svgRect.width;
+        const y2 = rR.top + rR.height / 2 - svgRect.top;
+        let stroke = PAIR_COLORS[(Number(lId) - 1) % PAIR_COLORS.length];
+        if (ex1Checked) {
+          stroke = EX1_KEY[lId] === rId ? '#16a34a' : '#dc2626';
+        }
+        const cx = svgRect.width / 2;
+        paths += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" stroke="${stroke}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+        paths += `<circle cx="${x1}" cy="${y1}" r="4.5" fill="${stroke}"/>`;
+        paths += `<circle cx="${x2}" cy="${y2}" r="4.5" fill="${stroke}"/>`;
+      });
+      svg.innerHTML = paths;
+    }
+
+    function selectMatchLeft(id) {
+      ex1Checked = false;
+      if (ex1SelectedLeft === id) {
+        ex1SelectedLeft = null;
+      } else {
+        ex1SelectedLeft = id;
+      }
+      renderEx1();
+      updateTotalScore();
+    }
+
+    function selectMatchRight(rId) {
+      ex1Checked = false;
+      if (ex1SelectedLeft === null) {
+        // Click matched right item to unmatch
+        const existingLeft = Object.keys(ex1Matches).find(k => ex1Matches[k] === rId);
+        if (existingLeft) delete ex1Matches[existingLeft];
+        renderEx1();
+        updateTotalScore();
+        return;
+      }
+      // Remove any previous match using this right id
+      const prevLeft = Object.keys(ex1Matches).find(k => ex1Matches[k] === rId);
+      if (prevLeft) delete ex1Matches[prevLeft];
+      ex1Matches[ex1SelectedLeft] = rId;
+      ex1SelectedLeft = null;
+      renderEx1();
+      updateTotalScore();
+    }
+
+    function resetEx1() {
+      ex1Matches = {};
+      ex1SelectedLeft = null;
+      ex1Checked = false;
+      hasSubmitted = false;
+      scores.ex1 = 0;
+      document.getElementById('ex1Feedback').classList.add('hidden');
+      renderEx1();
+      updateTotalScore();
+    }
+
+    // =========================================================================
+    // TAB 4: BÀI 2 — READ AND TICK TRUE / FALSE
+    // =========================================================================
+    const EX2_PASSAGES = [
+      {
+        id: 'mary',
+        title: 'Đoạn văn 1 — Mary',
+        color: 'sky',
+        text: 'My name is Mary. I’m nine years old. I live in a big city. I can swim but I can’t ride a bike. Every Mondays, I play football with my brother. Every Tuesdays, I sing English songs with my friends at school. On Wednesdays, I help my mum do housework. Every Thursdays, I roller skate in the park. Every Fridays, I go swimming.',
+        schedule: [
+          { day: 'Mon', act: '⚽ Play football' },
+          { day: 'Tue', act: '🎵 Sing English songs' },
+          { day: 'Wed', act: '🧹 Do housework' },
+          { day: 'Thu', act: '🛼 Roller skate' },
+          { day: 'Fri', act: '🏊 Go swimming' },
+        ],
+        questions: [
+          { q: 'Mary lives in a small city.', ans: false, ev: 'I live in a big city.', note: 'Đoạn văn nói "big city" (thành phố lớn), không phải "small city".' },
+          { q: 'She cannot ride a bike.', ans: true, ev: 'I can swim but I can’t ride a bike.', note: '"can’t ride a bike" = không thể chạy xe đạp.' },
+          { q: 'Every Mondays, she plays football with her sister.', ans: false, ev: 'Every Mondays, I play football with my brother.', note: 'Đoạn văn nói "brother" (anh/em trai), không phải "sister".' },
+          { q: 'She sings English songs with my friends at school on Tuesdays.', ans: true, ev: 'Every Tuesdays, I sing English songs with my friends at school.', note: 'Lưu ý GV: đề gốc dùng "my friends" thay vì "her friends".' },
+          { q: 'On Thursdays, she does housework.', ans: false, ev: 'Every Thursdays, I roller skate in the park.', note: 'Thứ Năm bạn đi trượt patin (việc nhà là Thứ Tư).' },
+        ]
+      },
+      {
+        id: 'annie',
+        title: 'Đoạn văn 2 — Annie',
+        color: 'rose',
+        text: 'My name is Annie. I’m nine years old. I live in a big city. I can ride a bike but I can’t swim. Every Monday, I play football with my brother. Every Tuesday, I sing English songs with my friends at school. On Wednesdays, I help my mum do housework. On Thursdays, I roller skate in the park. Every Friday, I ride a bike.',
+        schedule: [
+          { day: 'Mon', act: '⚽ Play football' },
+          { day: 'Tue', act: '🎵 Sing English songs' },
+          { day: 'Wed', act: '🧹 Do housework' },
+          { day: 'Thu', act: '🛼 Roller skate' },
+          { day: 'Fri', act: '🚴 Ride a bike' },
+        ],
+        questions: [
+          { q: '1. Annie lives in a village', ans: false, ev: 'I live in a big city.', note: 'Annie sống ở thành phố lớn (big city), không phải làng.' },
+          { q: '2. Annie sings English songs on Tuesday.', ans: true, ev: 'Every Tuesday, I sing English songs with my friends at school.', note: 'Đúng thông tin trong bài.' },
+          { q: '3. She can swim.', ans: false, ev: 'I can ride a bike but I can’t swim.', note: 'Đoạn văn nói "can’t swim" (không biết bơi).' },
+          { q: '4. She does housework with her mum every Thursday.', ans: false, ev: 'On Wednesdays, I help my mum do housework.', note: 'Annie làm việc nhà vào Thứ Tư (Wednesdays), không phải Thứ Năm.' },
+        ]
+      }
+    ];
+
+    let ex2Answers = {}; // "mary-0": true/false
+    let ex2Checked = false;
+
+    function renderEx2() {
+      const container = document.getElementById('ex2Container');
+      container.innerHTML = EX2_PASSAGES.map(p => {
+        const isSky = p.color === 'sky';
+        return `
+          <div class="rounded-3xl border-2 ${isSky ? 'border-sky-200 bg-sky-50/40' : 'border-rose-200 bg-rose-50/40'} p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-xl ${isSky ? 'text-sky-800' : 'text-rose-800'}">${p.title}</h3>
+              <button onclick="speakText('${p.text.replace(/'/g, "\\'")}')" class="no-print px-3.5 py-1.5 rounded-full bg-white border ${isSky ? 'border-sky-300 text-sky-700' : 'border-rose-300 text-rose-700'} text-xs sm:text-sm font-bold hover:shadow-sm transition">
+                🔊 Nghe đoạn văn
+              </button>
+            </div>
+
+            <!-- Passage text -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 text-base sm:text-lg leading-relaxed font-semibold text-slate-700 shadow-sm">
+              ${p.text}
+            </div>
+
+            <!-- Visual Weekly Timeline Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${p.schedule.map(s => `
+                <div class="bg-white/90 rounded-xl border border-slate-200 p-2 text-center">
+                  <div class="text-xs font-extrabold uppercase ${isSky ? 'text-sky-600' : 'text-rose-600'}">${s.day}</div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">${s.act}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Questions Table -->
+            <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-100 text-slate-700 font-display text-sm">
+                  <tr>
+                    <th class="p-3">Câu hỏi</th>
+                    <th class="p-3 text-center w-24">True (T)</th>
+                    <th class="p-3 text-center w-24">False (F)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${p.questions.map((q, qi) => {
+                    const key = `${p.id}-${qi}`;
+                    const userVal = ex2Answers[key];
+                    let rowBg = '';
+                    let statusTag = '';
+                    if (ex2Checked && userVal !== undefined) {
+                      const ok = userVal === q.ans;
+                      rowBg = ok ? 'bg-emerald-50/70' : 'bg-rose-50/70';
+                      statusTag = ok
+                        ? `<div class="mt-1 text-xs font-extrabold text-emerald-700">✓ Đúng</div>`
+                        : `<div class="mt-1 text-xs font-extrabold text-rose-700">✗ Sai</div>`;
+                    }
+                    return `
+                      <tr class="${rowBg}">
+                        <td class="p-3">
+                          <div class="font-bold text-slate-800 text-sm sm:text-base">${q.q}</div>
+                          ${statusTag}
+                        </td>
+                        <td class="p-3 text-center">
+                          <button onclick="setEx2Ans('${key}', true)" class="w-10 h-10 rounded-xl border-2 font-display font-bold text-sm transition ${userVal === true ? 'bg-emerald-600 border-emerald-600 text-white shadow' : 'bg-white border-slate-300 text-slate-500 hover:border-emerald-400'}">T</button>
+                        </td>
+                        <td class="p-3 text-center">
+                          <button onclick="setEx2Ans('${key}', false)" class="w-10 h-10 rounded-xl border-2 font-display font-bold text-sm transition ${userVal === false ? 'bg-rose-600 border-rose-600 text-white shadow' : 'bg-white border-slate-300 text-slate-500 hover:border-rose-400'}">F</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setEx2Ans(key, val) {
+      ex2Answers[key] = val;
+      ex2Checked = false;
+      renderEx2();
+      updateTotalScore();
+    }
+
+    function resetEx2() {
+      ex2Answers = {};
+      ex2Checked = false;
+      hasSubmitted = false;
+      scores.ex2 = 0;
+      document.getElementById('ex2Feedback').classList.add('hidden');
+      renderEx2();
+      updateTotalScore();
+    }
+
+    // =========================================================================
+    // TAB 5: BÀI 3 — FILL IN THE BLANKS
+    // =========================================================================
+    const EX3_ITEMS = [
+      { id: 1, prefix: 'Today is', suffix: '.', auto: false, presets: ['Monday', 'Tuesday', 'Friday'] },
+      { id: 2, prefix: 'I like', suffix: '.', auto: false, presets: ['chips', 'juice', 'milk'] },
+      { id: 3, prefix: 'My favourite subject is', suffix: '.', auto: false, presets: ['English', 'Maths'] },
+      { id: 4, prefix: 'Tony can', suffix: '.', auto: false, presets: ['swim', 'ride a bike', 'play football'] },
+      { id: 5, prefix: 'Akiko is from', suffix: '.', auto: true, ans: ['japan'], displayAns: 'Japan', svg: svgAkikoJapan() },
+      { id: 6, prefix: 'I like', suffix: '.', auto: true, ans: ['maths', 'math'], displayAns: 'Maths', svg: svgToan4Book() },
+      { id: 7, prefix: 'My birthday is in', suffix: '.', auto: true, ans: ['december'], displayAns: 'December', svg: svgDecemberCalendar() },
+      { id: 8, prefix: 'My school is in the', suffix: '.', auto: true, ans: ['village'], displayAns: 'village', svg: svgVillageSchool() },
+    ];
+
+    let ex3Inputs = {};
+    let ex3UploadedImgs = {};
+    let ex3Checked = false;
+    let focusedEx3Id = null;
+
+    function toggleWordBank() {
+      document.getElementById('ex3WordBank').classList.toggle('hidden');
+    }
+
+    function insertWordBank(word) {
+      const autoItems = EX3_ITEMS.filter(i => i.auto);
+      let targetId = focusedEx3Id;
+      if (!targetId || !autoItems.some(i => i.id === targetId)) {
+        const firstEmpty = autoItems.find(i => !(ex3Inputs[i.id] || '').trim());
+        targetId = firstEmpty ? firstEmpty.id : autoItems[0].id;
+      }
+      ex3Inputs[targetId] = word;
+      ex3Checked = false;
+      focusedEx3Id = null;
+      renderEx3();
+      updateTotalScore();
+    }
+
+    function handleEx3Upload(id, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        ex3UploadedImgs[id] = e.target.result;
+        renderEx3();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyEx3Preset(id, word) {
+      ex3Inputs[id] = word;
+      renderEx3();
+    }
+
+    function renderEx3() {
+      const container = document.getElementById('ex3Container');
+      container.innerHTML = EX3_ITEMS.map(item => {
+        const val = ex3Inputs[item.id] || '';
+        let statusClass = 'border-slate-300 bg-white';
+        let badge = '';
+        if (item.auto && ex3Checked) {
+          const ok = item.ans.includes(normalizeText(val));
+          statusClass = ok ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-rose-500 bg-rose-50 text-rose-800';
+          badge = ok
+            ? `<span class="text-xs font-extrabold text-emerald-700">✓ Đúng</span>`
+            : `<span class="text-xs font-extrabold text-rose-700">✗ Sai</span>`;
+        }
+        return `
+          <div class="rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between gap-3">
+            <!-- Image area -->
+            <div class="min-h-[144px] flex items-center justify-center">
+              ${item.auto ? item.svg : (
+                ex3UploadedImgs[item.id]
+                  ? `<img src="${ex3UploadedImgs[item.id]}" alt="Hình minh họa" class="max-h-36 rounded-xl shadow-sm border border-slate-200 mx-auto"/>`
+                  : `<div class="w-full h-36 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/70 p-3 flex flex-col items-center justify-center text-center gap-2">
+                      <span class="text-xs font-extrabold text-amber-800">⚠️ Chưa có hình trong đề gốc</span>
+                      <div class="flex flex-wrap justify-center gap-1.5 no-print">
+                        <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-800 hover:bg-amber-100">
+                          📁 Tải hình lên
+                          <input type="file" accept="image/*" class="hidden" onchange="handleEx3Upload(${item.id}, this)"/>
+                        </label>
+                      </div>
+                      <div class="flex flex-wrap justify-center gap-1 no-print">
+                        ${item.presets.map(pr => `<button onclick="applyEx3Preset(${item.id}, '${pr}')" class="px-2 py-0.5 rounded-full bg-white/80 border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-sky-50 hover:text-sky-700">+ ${pr}</button>`).join('')}
+                      </div>
+                    </div>`
+              )}
+            </div>
+
+            <!-- Sentence & input -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-display font-bold text-base sm:text-lg text-slate-800">
+                <span class="text-sky-600">${item.id}.</span>
+                <span>${item.prefix}</span>
+                <input type="text" value="${escapeAttr(val)}"
+                  onfocus="focusedEx3Id = ${item.id}"
+                  oninput="ex3Inputs[${item.id}] = this.value; ex3Checked = false; updateTotalScore();"
+                  onkeydown="if(event.key === 'Enter') handleSubmitAll();"
+                  placeholder="............"
+                  class="flex-1 min-w-[120px] px-3 py-1 rounded-xl border-2 ${statusClass} focus:outline-none focus:border-sky-500 font-bold text-base"/>
+                <span>${item.suffix}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                ${badge || `<span class="text-[11px] font-bold text-slate-400">${item.auto ? 'Câu tính điểm' : 'Câu mở tự luyện (không bắt buộc)'}</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetEx3() {
+      ex3Inputs = {};
+      ex3Checked = false;
+      hasSubmitted = false;
+      scores.ex3 = 0;
+      document.getElementById('ex3Feedback').classList.add('hidden');
+      renderEx3();
+      updateTotalScore();
+    }
+
+    // =========================================================================
+    // TAB 6: BÀI 4 — REORDER THE WORDS
+    // =========================================================================
+    const EX4_SENTENCES = [
+      { id: 1, tokens: ['sports', 'My', 'is', 'day', 'March', 'in', '.'], ans: 'My sports day is in March.' },
+      { id: 2, tokens: ['at', 'school?', 'buildings', 'How many', 'your', 'are there'], ans: 'How many buildings are there at your school?' },
+      { id: 3, tokens: ['on', 'have', 'I', 'music', 'Tuesdays', '.'], ans: 'I have music on Tuesdays.' },
+      { id: 4, tokens: ['music', 'I', 'on', 'have', 'Thursdays.'], ans: 'I have music on Thursdays.' },
+      { id: 5, tokens: ['do', 'What', 'want to', 'drink?', 'you'], ans: 'What do you want to drink?' },
+      { id: 6, tokens: ['do you', 'What', 'want', 'eat?', 'to'], ans: 'What do you want to eat?' },
+      { id: 7, tokens: ['When’s', 'your', 'day?', 'sports'], ans: 'When’s your sports day?' },
+      { id: 8, tokens: ['What', 'favourite', 'is', 'subject?'], ansWithYour: 'What is your favourite subject?', ansRaw: 'What is favourite subject?', hasYourFix: true },
+    ];
+
+    let includeYourFix = true;
+    let ex4Placed = {}; // id -> array of token indices
+    let ex4Checked = false;
+
+    function getEx4Tokens(s) {
+      if (s.hasYourFix && includeYourFix) {
+        return [...s.tokens, 'your'];
+      }
+      return s.tokens;
+    }
+
+    function getEx4Answer(s) {
+      if (s.hasYourFix) {
+        return includeYourFix ? s.ansWithYour : s.ansRaw;
+      }
+      return s.ans;
+    }
+
+    function renderEx4() {
+      const container = document.getElementById('ex4Container');
+      container.innerHTML = EX4_SENTENCES.map(s => {
+        const tokens = getEx4Tokens(s);
+        const placed = ex4Placed[s.id] || [];
+        const available = tokens.map((_, idx) => idx).filter(idx => !placed.includes(idx));
+        const builtSentence = placed.map(i => tokens[i]).join(' ').replace(/\s+([.?])/g, '$1');
+        const expected = getEx4Answer(s);
+        const isCorrect = normalizeText(builtSentence) === normalizeText(expected);
+
+        let barBorder = 'border-slate-300 bg-slate-50';
+        if (ex4Checked && placed.length > 0) {
+          barBorder = isCorrect ? 'border-emerald-500 bg-emerald-50' : 'border-rose-400 bg-rose-50';
+        }
+
+        return `
+          <div class="rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center">${s.id}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-500">Xếp đủ tất cả các thẻ từ bên dưới thành câu đúng</span>
+                ${s.hasYourFix ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">Đã bổ sung thẻ "your"</span>` : ''}
+              </div>
+              <div class="no-print flex items-center gap-1.5">
+                ${placed.length > 0 ? `<button onclick="resetSingleEx4(${s.id})" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-200" title="Đặt lại câu này">↩️ Xếp lại</button>` : ''}
+              </div>
+            </div>
+
+            <!-- Answer drop bar -->
+            <div class="min-h-[54px] rounded-xl border-2 border-dashed ${barBorder} p-2 flex flex-wrap items-center gap-2">
+              ${placed.length === 0
+                ? `<span class="text-xs sm:text-sm text-slate-400 font-semibold px-2">Nhấn vào các thẻ từ bên dưới để xếp vào đây...</span>`
+                : placed.map(tIdx => `
+                  <button onclick="removeEx4Token(${s.id}, ${tIdx})" class="word-tile px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm sm:text-base shadow-sm hover:bg-indigo-700">
+                    ${tokens[tIdx]}
+                  </button>
+                `).join('')
+              }
+            </div>
+
+            <!-- Word bank -->
+            <div class="flex flex-wrap items-center gap-2">
+              ${available.map(tIdx => `
+                <button onclick="placeEx4Token(${s.id}, ${tIdx})" class="word-tile px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 font-display font-bold text-sm sm:text-base shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-sky-800">
+                  ${tokens[tIdx]}
+                </button>
+              `).join('')}
+            </div>
+
+            ${ex4Checked ? `
+              <div class="text-xs sm:text-sm font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                ${isCorrect ? '✓ Đúng' : '✗ Sai — em hãy thử xếp lại nhé!'}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function placeEx4Token(sId, tIdx) {
+      ex4Checked = false;
+      if (!ex4Placed[sId]) ex4Placed[sId] = [];
+      ex4Placed[sId].push(tIdx);
+      renderEx4();
+      updateTotalScore();
+    }
+
+    function removeEx4Token(sId, tIdx) {
+      ex4Checked = false;
+      ex4Placed[sId] = (ex4Placed[sId] || []).filter(i => i !== tIdx);
+      renderEx4();
+      updateTotalScore();
+    }
+
+    function resetSingleEx4(sId) {
+      ex4Placed[sId] = [];
+      ex4Checked = false;
+      renderEx4();
+      updateTotalScore();
+    }
+
+    function resetEx4() {
+      ex4Placed = {};
+      ex4Checked = false;
+      hasSubmitted = false;
+      scores.ex4 = 0;
+      document.getElementById('ex4Feedback').classList.add('hidden');
+      renderEx4();
+      updateTotalScore();
+    }
+
+    function resetAllExercises() {
+      hasSubmitted = false;
+      resetEx1();
+      resetEx2();
+      resetEx3();
+      resetEx4();
+      revealAllPatternMasks(false);
+      updateTotalScore();
+    }
+
+    // =========================================================================
+    // INIT ON LOAD
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      syncHeaderOffset();
+      if (currentTab === 'ex1') drawMatchLines();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabFilterBar();
+      renderVocabContent();
+      setInteractiveClock(6, 0);
+      renderPatterns();
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+      updateTotalScore();
+      syncHeaderOffset();
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const hdr = document.getElementById('stickyHeader');
+        if (hdr) new ResizeObserver(syncHeaderOffset).observe(hdr);
+        const board = document.getElementById('matchBoard');
+        if (board) new ResizeObserver(() => {
+          if (currentTab === 'ex1') drawMatchLines();
+        }).observe(board);
+      }
+    });
+  </script>
+</body>
+</html>
