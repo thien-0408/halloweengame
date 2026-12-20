@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp quà bí mật • Đố vui Giáng sinh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#09173f,#194d89 63%,#80d9eb) fixed;color:#fffaf0;font:600 18px/1.45 "Segoe UI",sans-serif;text-align:center}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 49%,#60eaff36,transparent 44%),radial-gradient(2px 2px at 12% 37%,white,transparent) 0 0/83px 97px,radial-gradient(3px 3px at 72% 65%,#fff,transparent) 0 0/149px 131px;z-index:-2}
+#woods{position:fixed;bottom:0;left:0;width:100%;height:49vh;z-index:-1}
+header{display:flex;justify-content:space-between;align-items:center;margin:auto;max-width:1080px;padding:16px}
+button{cursor:pointer;touch-action:manipulation;font:inherit;font-weight:800;border:none;border-radius:18px;padding:15px 20px;color:#112c51;background:#fffaf0;box-shadow:0 5px #aecbde;transition:transform .15s}
+button:enabled:hover{transform:translateY(-3px)}
+button:enabled:active{transform:translateY(3px)}
+button:focus-visible{outline:4px solid #ffac26;outline-offset:5px}
+header button{border:1px solid #ffffff40;background:#0e2e5d;color:white;border-radius:50px;padding:9px 16px;box-shadow:none;font-size:16px}
+main{display:grid;align-content:center;justify-items:center;min-height:calc(100svh - 102px);padding:12px 16px 62px}
+h1,h2,p{margin:0}
+h1{font:1000 clamp(44px,8vw,92px)/1.15 "Arial Rounded MT Bold","Segoe UI",sans-serif;letter-spacing:-.045em;text-shadow:0 5px #10244e,0 10px 24px #00173e80}
+em{font-style:normal;color:#ffda66}
+.kicker{font-size:clamp(13px,2vw,18px);text-transform:uppercase;letter-spacing:.17em;color:#a8fff1;margin-bottom:10px}
+.gift{width:min(310px,68vw,37vh);filter:drop-shadow(0 12px 16px #041d4a66);animation:float 3s ease-in-out infinite;margin:10px 0}
+@keyframes float{50%{transform:translateY(-7px) rotate(2deg)}}
+.intro{font-size:clamp(17px,2.4vw,22px);text-shadow:0 2px 6px #06214d;max-width:540px}
+.actions{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+.primary,.teams{min-width:210px;font-size:21px}
+.primary{background:#ffda58;box-shadow:0 6px #e49629}
+.teams{background:#b6f8ed;box-shadow:0 6px #47bdaa}
+.card{width:min(100%,750px);border-radius:30px;background:#fffaf0;color:#142f51;padding:clamp(16px,4vw,38px);box-shadow:0 8px #b2d8e8,0 20px 45px #051b4570}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(15px,2vw,20px)}
+progress{width:100%;height:12px;accent-color:#088676;display:block;margin:16px auto 20px}
+h2{font-size:clamp(23px,3.6vw,34px);line-height:1.35;margin:14px 0}
+.turn{color:#a33539}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0 12px}
+.choices button{background:#e4efff;font-size:clamp(17px,2.5vw,23px);padding:14px 6px}
+.choices button.good{background:#aff1ce;box-shadow:0 5px #5abb91}
+.choices button.bad{background:#ffcfcb;box-shadow:0 5px #e69390}
+button:disabled{cursor:default;opacity:1}
+.hint{font-size:16px;box-shadow:none;color:#256494;text-decoration:underline}
+#result{margin-top:20px;color:#09685a}
+.icon{font-size:56px;display:block;line-height:1.2}
+details{margin-top:20px;text-align:left;font-size:16px}
+summary{cursor:pointer}
+li{margin:10px 0}
+@media(max-width:530px){.actions{gap:14px;flex-direction:column;width:min(100%,320px)}.choices{gap:12px}.bar{justify-content:center;column-gap:16px}main{padding-bottom:44px}.intro{max-width:320px}#woods{height:31vh}}
+@media(prefers-reduced-motion:reduce){.gift{animation:none}}
+</style>
+<svg id="woods" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<g id="pine"><path fill="#073452" d="M0 0l-68 136h24l-52 92h33l-63 102q126 30 252 0L63 228h33l-52-92h24Z"/>
+<path fill="#c7edfa" d="M0 0l-55 108 39-16 13 14 17-14 40 16ZM-44 136l-41 74 52-27 29 16 24-16 63 27-40-74 23 48-51-19-22 12-21-10-37 14Z"/>
+<path d="M-49 121Q0 161 50 121M-83 222Q-2 288 84 222" fill="none" stroke="#ffce51" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 26"/></g>
+</defs>
+<path fill="#316399" d="M0 42L360 260 536 155 930 310 1240 74 1440 171V460H0Z"/>
+<path fill="#99d1ed" d="M0 230Q780 492 1440 210V460H0Z"/>
+<use href="#pine" transform="translate(227 155) scale(.57)"/><use href="#pine" transform="translate(1200 134) scale(.66)"/>
+<use href="#pine" transform="translate(63 4) scale(1.12)"/><use href="#pine" transform="translate(1395 26) scale(1.1)"/>
+<path fill="#e3f5ff" d="M0 338Q200 319 490 408T1090 384Q1260 320 1440 352V460H0Z"/>
+<path fill="white" d="M0 410Q200 360 640 441Q1100 372 1440 424V460H0Z"/>
+</svg>
+<header><button onclick="home()">⌂ Trang đầu</button><button id="sound" onclick="toggle()">♫ Âm thanh bật</button></header>
+<main id="game"></main>
+<template id="cover">
+<div class="kicker">✦ Đố vui Giáng sinh ✦</div>
+<h1>Hộp quà <em>bí mật</em></h1>
+<svg class="gift" viewBox="0 0 310 260" aria-hidden="true">
+<defs><linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ff6760"/><stop offset="1" stop-color="#d42243"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#ffac19"/><stop offset=".45" stop-color="#ffef84"/><stop offset="1" stop-color="#ffb221"/></linearGradient></defs>
+<g fill="#ffe789"><path id="star" d="M30 44q2 19 16 21-14 2-16 21-2-19-16-21 14-2 16-21"/><use href="#star" x="246" y="80"/><use href="#star" transform="translate(224 -8) scale(.72)"/><use href="#star" transform="translate(5 155) scale(.65)"/></g>
+<g transform="rotate(-6 155 146)">
+<path d="M155 84C32 74 83 -42 155 84C218 -42 282 74 155 84Z" fill="#e88118" stroke="url(#gold)" stroke-width="18"/>
+<rect x="58" y="102" width="194" height="137" rx="17" fill="url(#red)"/>
+<path d="M58 134h194" stroke="#a5143c" stroke-width="12"/>
+<rect x="44" y="78" width="222" height="53" rx="12" fill="url(#red)"/>
+<path d="M134 78h42v161h-42Z" fill="url(#gold)"/>
+<circle cx="155" cy="163" r="46" fill="#fff9df" stroke="#ffbd39" stroke-width="7"/>
+<text x="155" y="189" text-anchor="middle" font-size="76" font-weight="900" fill="#d82949">?</text>
+</g></svg>
+<p class="intro">Đọc câu đố, đoán tên và mở 10 hộp quà.<br>Mỗi câu đúng, em nhận một ngôi sao!</p>
+<div class="actions"><button class="primary" onclick="start(1)">▶ Chơi một mình</button><button class="teams" onclick="start(2)">⚑ Chia hai đội</button></div>
+</template>
+<script>
+const bank=[
+['Tuần lộc','🦌','Tớ đội hai cành cây trên đầu, chạy trên tuyết và kéo xe cho ông già Noel. Tớ là ai?','Tên tớ bắt đầu bằng chữ T.'],
+['Chim cánh cụt','🐧','Tớ mặc áo đen, bụng trắng. Tớ có cánh mà chẳng bay, bơi lại rất tài!','Trên băng, tớ đi lạch bạch.'],
+['Gấu Bắc Cực','🐻‍❄️','Tớ có bộ lông trắng dày và bàn chân to bè. Tớ đi tìm hải cẩu trên biển băng.','Tớ là họ hàng của gấu nâu.'],
+['Thỏ','🐰','Hai tai dài như hai chiếc lá, đuôi tròn như cục bông. Tớ nhảy tới vườn rau. Tớ là ai?','Tớ thích gặm cỏ và có răng cửa dài.'],
+['Sóc','🐿️','Tớ chuyền cành thoăn thoắt, mang chiếc đuôi xù như chổi và giấu hạt để dành.','Khi ngồi ăn, tớ dùng hai chân trước cầm hạt.'],
+['Cú mèo','🦉','Mắt tròn xoe, đêm khuya tớ bay thật khẽ. Ai đang kêu “gụ gụ” trên cành cây?','Tên tớ có tên một bạn hay kêu meo meo.'],
+['Mèo','🐈','Tớ rình cuộn len, vờn dây gói quà rồi ngủ luôn trong hộp. Ai vuốt lưng, tớ kêu gừ gừ.','Tớ có ria mép và kêu meo meo.'],
+['Chó','🐶','Tớ giữ nhà, mũi rất thính. Thấy chủ về, đuôi tớ quẫy tít như chong chóng.','Tớ sủa gâu gâu.'],
+['Voi','🐘','Tớ dùng chiếc mũi dài cuốn lấy hộp quà. Hai tai tớ to như hai chiếc quạt.','Chiếc mũi ấy còn gọi là vòi.'],
+['Hươu cao cổ','🦒','Tớ chẳng cần thang vẫn chạm tới ngôi sao trên cây thông cao. Áo tớ có nhiều đốm nâu.','Cổ tớ dài nhất trong các bạn thú.'],
+['Người tuyết','⛄','Mũi bằng cà rốt, tay bằng cành khô. Trời càng nắng ấm, tớ càng bé đi.','Các bạn nhỏ nặn tớ từ những quả cầu tuyết.'],
+['Cây thông','🎄','Lá như những chiếc kim, mùa đông vẫn xanh. Đêm Noel, tớ khoác lên mình bao dây đèn.','Đỉnh đầu tớ thường đội một ngôi sao.'],
+['Chuông','🔔','Tớ có lưỡi mà chẳng biết nếm. Lắc nhẹ một cái, tớ hát leng keng.','Tớ thường treo trên cổ tuần lộc.'],
+['Kẹo gậy','🍭','Mình sọc đỏ trắng, đầu cong như chiếc móc. Càng ngậm lâu, tớ càng ngắn.','Tớ là món ngọt có hình chữ J.'],
+['Bít tất','🧦','Ngày thường tớ ôm bàn chân. Đêm Noel, tớ được treo lên để chờ nhận quà.','Tớ thường đi thành đôi bên trong giày.'],
+['Xe trượt tuyết','🛷','Không bánh vẫn chạy trên nền tuyết. Ông già Noel chất quà lên lưng tớ.','Tuần lộc kéo tớ đi.'],
+['Khăn quàng','🧣','Tớ dài mềm như con rắn, quấn quanh cổ em để chặn gió lạnh.','Tớ thường được đan bằng len.'],
+['Găng tay','🧤','Hai ngôi nhà nhỏ bằng len, mỗi nhà có năm phòng cho năm bạn tí hon. Tớ là gì?','Em đeo tớ vào hai bàn tay.'],
+['Ngôi sao','⭐','Ban đêm tớ lấp lánh trên trời. Dịp Noel, phiên bản năm cánh của tớ ngồi trên ngọn thông.','Em cũng nhận được một hình giống tớ khi trả lời đúng.'],
+['Bông tuyết','❄️','Nhỏ xíu, sáu cánh, bay xuống từ mây. Vừa chạm bàn tay ấm, tớ đã hóa giọt nước.','Nhiều bạn như tớ rơi xuống sẽ phủ trắng mái nhà.']
+]
+const game=document.querySelector('#game'), cover=document.querySelector('#cover')
+let audioOn=true,ctx,teams,deck,i,score,miss,locked
+function play(notes){
+ if(!audioOn||!window.AudioContext)return
+ ctx??=new AudioContext()
+ notes.forEach((n,j)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.115
+  o.frequency.value=n;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.32)
+  o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.33)
+ })
+}
+function toggle(){
+ audioOn=!audioOn
+ document.querySelector('#sound').textContent='♫ Âm thanh '+(audioOn?'bật':'tắt')
+ play([660,880])
+}
+function home(){game.replaceChildren(cover.content.cloneNode(true));window.scrollTo(0,0)}
+function shuffle(a){
+ for(let j=a.length-1;j>0;j--){
+  const k=Math.floor(Math.random()*(j+1))
+  ;[a[j],a[k]]=[a[k],a[j]]
+ }
+ return a
+}
+const names=['Thông xanh','Mũ đỏ']
+function start(n){
+ teams=n;i=0;score=[0,0];miss=[]
+ const animals=shuffle(bank.slice(0,10)),things=shuffle(bank.slice(10))
+ deck=[]
+ for(let j=0;j<5;j++)deck.push(...shuffle([animals[j],things[j]]))
+ play([523,659,784]);question()
+}
+function points(){return teams===1?'⭐ '+score[0]+' / 10':'🎄 Thông xanh '+score[0]+'  •  Mũ đỏ '+score[1]+' 🎅'}
+function question(){
+ locked=false
+ const q=deck[i],pool=bank.indexOf(q)<10?bank.slice(0,10):bank.slice(10)
+ const options=shuffle([q,...shuffle(pool.filter(x=>x!==q)).slice(0,3)])
+ game.innerHTML=`<section class="card">
+ <div class="bar"><span>🎁 Câu ${i+1} / 10</span><span id="points">${points()}</span></div>
+ <progress value="${i}" max="10"></progress>
+ <div class="turn">${teams===2?'Lượt đội '+names[i%2]:'Đố em, tớ là ai?'}</div>
+ <h2>${q[2]}</h2>
+ <div class="choices">${options.map(x=>'<button>'+x[0]+'</button>').join('')}</div>
+ <div id="result" aria-live="polite"><button class="hint">💡 Xem gợi ý</button></div></section>`
+ const result=game.querySelector('#result')
+ game.querySelector('.hint').onclick=()=>result.textContent='💡 '+q[3]
+ const buttons=game.querySelectorAll('.choices button')
+ buttons.forEach((b,k)=>b.onclick=()=>{
+  if(locked)return
+  locked=true
+  const correct=options[k]===q
+  buttons.forEach((btn,j)=>{btn.disabled=true;if(options[j]===q)btn.className='good'})
+  if(correct){score[i%teams]++;play([523,659,784,1047])}
+  else{b.className='bad';miss.push(q);play([392,330])}
+  game.querySelector('#points').textContent=points()
+  game.querySelector('progress').value=i+1
+  result.innerHTML=`<span class="icon">${q[1]}</span>${correct?'Đúng rồi! +1 ⭐':'Đáp án là '+q[0]+'.'}<div class="actions"><button class="primary">${i===9?'Xem kết quả':'Hộp quà tiếp theo →'}</button></div>`
+  result.querySelector('button').onclick=()=>++i===10?finish():question()
+  result.scrollIntoView({block:'nearest'})
+ })
+ window.scrollTo(0,0)
+}
+function finish(){
+ play([523,659,784,1047,784,1047])
+ const title=teams===1?(score[0]===10?'Mười sao trọn vẹn!':'Em đã mở đủ 10 hộp quà!'):score[0]===score[1]?'Hai đội hòa nhau!':'Đội '+names[Number(score[1]>score[0])]+' chiến thắng!'
+ game.innerHTML=`<section class="card"><span class="icon">🏆</span><h2>${title}</h2><p>${points()}</p>
+ ${miss.length?'<details><summary>Xem lại '+miss.length+' câu chưa đúng</summary><ol>'+miss.map(q=>'<li>'+q[2]+'<br>'+q[1]+' '+q[0]+'</li>').join('')+'</ol></details>':''}
+ <div class="actions"><button class="primary" onclick="start(teams)">Chơi lại</button><button class="teams" onclick="home()">Đổi cách chơi</button></div></section>`
+ window.scrollTo(0,0)
+}
+home()
+</script>
+</html>
