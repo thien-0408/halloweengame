@@ -30,7 +30,7 @@ em{font-style:normal;color:#ffda66}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(15px,2vw,20px)}
 progress{width:100%;height:12px;accent-color:#088676;display:block;margin:16px auto 20px}
 h2{font-size:clamp(23px,3.6vw,34px);line-height:1.35;margin:14px 0}
-.turn{color:#a33539}
+#points{white-space:pre-wrap;margin-bottom:6px;color:#075d55}.turn{color:#a33539}
 .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0 12px}
 .choices button{background:#e4efff;font-size:clamp(17px,2.5vw,23px);padding:14px 6px}
 .choices button.good{background:#aff1ce;box-shadow:0 5px #5abb91}
@@ -76,34 +76,57 @@ li{margin:10px 0}
 <circle cx="155" cy="163" r="46" fill="#fff9df" stroke="#ffbd39" stroke-width="7"/>
 <text x="155" y="189" text-anchor="middle" font-size="76" font-weight="900" fill="#d82949">?</text>
 </g></svg>
-<p class="intro">Đọc câu đố, đoán tên và mở 10 hộp quà.<br>Mỗi câu đúng, em nhận một ngôi sao!</p>
+<p class="intro">36 hộp quà • 3 chặng từ dễ đến khó<br>Đúng liên tiếp được 10, 15, 20, 25 rồi 30 điểm.<br>Sai thì chuỗi về 0, em vẫn giữ số điểm đã có.</p>
 <div class="actions"><button class="primary" onclick="start(1)">▶ Chơi một mình</button><button class="teams" onclick="start(2)">⚑ Chia hai đội</button></div>
 </template>
 <script>
-const bank=[
-['Tuần lộc','🦌','Tớ đội hai cành cây trên đầu, chạy trên tuyết và kéo xe cho ông già Noel. Tớ là ai?','Tên tớ bắt đầu bằng chữ T.'],
-['Chim cánh cụt','🐧','Tớ mặc áo đen, bụng trắng. Tớ có cánh mà chẳng bay, bơi lại rất tài!','Trên băng, tớ đi lạch bạch.'],
-['Gấu Bắc Cực','🐻‍❄️','Tớ có bộ lông trắng dày và bàn chân to bè. Tớ đi tìm hải cẩu trên biển băng.','Tớ là họ hàng của gấu nâu.'],
+const stages=[
+{label:'Khởi động',questions:[
 ['Thỏ','🐰','Hai tai dài như hai chiếc lá, đuôi tròn như cục bông. Tớ nhảy tới vườn rau. Tớ là ai?','Tớ thích gặm cỏ và có răng cửa dài.'],
-['Sóc','🐿️','Tớ chuyền cành thoăn thoắt, mang chiếc đuôi xù như chổi và giấu hạt để dành.','Khi ngồi ăn, tớ dùng hai chân trước cầm hạt.'],
-['Cú mèo','🦉','Mắt tròn xoe, đêm khuya tớ bay thật khẽ. Ai đang kêu “gụ gụ” trên cành cây?','Tên tớ có tên một bạn hay kêu meo meo.'],
 ['Mèo','🐈','Tớ rình cuộn len, vờn dây gói quà rồi ngủ luôn trong hộp. Ai vuốt lưng, tớ kêu gừ gừ.','Tớ có ria mép và kêu meo meo.'],
 ['Chó','🐶','Tớ giữ nhà, mũi rất thính. Thấy chủ về, đuôi tớ quẫy tít như chong chóng.','Tớ sủa gâu gâu.'],
 ['Voi','🐘','Tớ dùng chiếc mũi dài cuốn lấy hộp quà. Hai tai tớ to như hai chiếc quạt.','Chiếc mũi ấy còn gọi là vòi.'],
 ['Hươu cao cổ','🦒','Tớ chẳng cần thang vẫn chạm tới ngôi sao trên cây thông cao. Áo tớ có nhiều đốm nâu.','Cổ tớ dài nhất trong các bạn thú.'],
 ['Người tuyết','⛄','Mũi bằng cà rốt, tay bằng cành khô. Trời càng nắng ấm, tớ càng bé đi.','Các bạn nhỏ nặn tớ từ những quả cầu tuyết.'],
 ['Cây thông','🎄','Lá như những chiếc kim, mùa đông vẫn xanh. Đêm Noel, tớ khoác lên mình bao dây đèn.','Đỉnh đầu tớ thường đội một ngôi sao.'],
-['Chuông','🔔','Tớ có lưỡi mà chẳng biết nếm. Lắc nhẹ một cái, tớ hát leng keng.','Tớ thường treo trên cổ tuần lộc.'],
 ['Kẹo gậy','🍭','Mình sọc đỏ trắng, đầu cong như chiếc móc. Càng ngậm lâu, tớ càng ngắn.','Tớ là món ngọt có hình chữ J.'],
 ['Bít tất','🧦','Ngày thường tớ ôm bàn chân. Đêm Noel, tớ được treo lên để chờ nhận quà.','Tớ thường đi thành đôi bên trong giày.'],
 ['Xe trượt tuyết','🛷','Không bánh vẫn chạy trên nền tuyết. Ông già Noel chất quà lên lưng tớ.','Tuần lộc kéo tớ đi.'],
 ['Khăn quàng','🧣','Tớ dài mềm như con rắn, quấn quanh cổ em để chặn gió lạnh.','Tớ thường được đan bằng len.'],
+['Ngôi sao','⭐','Ban đêm tớ lấp lánh trên trời. Dịp Noel, phiên bản năm cánh của tớ ngồi trên ngọn thông.','Em thường vẽ tớ bằng năm nét thẳng liền nhau.']
+]},
+{label:'Tinh mắt, nhanh trí',questions:[
+['Tuần lộc','🦌','Tớ đội hai cành cây trên đầu, chạy trên tuyết và kéo xe cho ông già Noel. Tớ là ai?','Tên tớ bắt đầu bằng chữ T.'],
+['Chim cánh cụt','🐧','Tớ mặc áo đen, bụng trắng. Tớ có cánh mà chẳng bay, bơi lại rất tài!','Trên băng, tớ đi lạch bạch.'],
+['Gấu Bắc Cực','🐻‍❄️','Tớ có bộ lông trắng dày và bàn chân to bè. Tớ đi tìm hải cẩu trên biển băng.','Tớ là họ hàng của gấu nâu.'],
+['Sóc','🐿️','Tớ chuyền cành thoăn thoắt, mang chiếc đuôi xù như chổi và giấu hạt để dành.','Khi ngồi ăn, tớ dùng hai chân trước cầm hạt.'],
+['Cú mèo','🦉','Mắt tròn xoe, đêm khuya tớ bay thật khẽ. Ai đang kêu “gụ gụ” trên cành cây?','Tên tớ có tên một bạn hay kêu meo meo.'],
+['Chuông','🔔','Tớ có lưỡi mà chẳng biết nếm. Lắc nhẹ một cái, tớ hát leng keng.','Tớ thường treo trên cổ tuần lộc.'],
 ['Găng tay','🧤','Hai ngôi nhà nhỏ bằng len, mỗi nhà có năm phòng cho năm bạn tí hon. Tớ là gì?','Em đeo tớ vào hai bàn tay.'],
-['Ngôi sao','⭐','Ban đêm tớ lấp lánh trên trời. Dịp Noel, phiên bản năm cánh của tớ ngồi trên ngọn thông.','Em cũng nhận được một hình giống tớ khi trả lời đúng.'],
-['Bông tuyết','❄️','Nhỏ xíu, sáu cánh, bay xuống từ mây. Vừa chạm bàn tay ấm, tớ đã hóa giọt nước.','Nhiều bạn như tớ rơi xuống sẽ phủ trắng mái nhà.']
+['Bông tuyết','❄️','Nhỏ xíu, sáu cánh, bay xuống từ mây. Vừa chạm bàn tay ấm, tớ đã hóa giọt nước.','Nhiều bạn như tớ rơi xuống sẽ phủ trắng mái nhà.'],
+['Nến','🕯️','Trong bữa tiệc Noel, tớ đứng im mà cứ thấp dần. Trên đầu tớ có một đốm sáng, bên má có giọt sáp.','Thổi nhẹ vào ngọn lửa là tớ tắt.'],
+['Đồng hồ','🕰️','Đêm Noel tớ có hai tay, một dài một ngắn. Cả hai cứ chạy vòng quanh mà chẳng rời chỗ.','Tớ giúp em biết khi nào đến nửa đêm.'],
+['Dơi','🦇','Khi trời tối, tớ dang cánh bay. Tớ có lông mao, nuôi con bằng sữa và thích ngủ đầu chúc xuống.','Cánh tớ là một màng da.'],
+['Nhện','🕷️','Tớ tự giăng một tấm lưới trên cành thông. Đếm chân tớ được đúng bốn đôi.','Tớ dùng tơ để bẫy côn trùng.']
+]},
+{label:'Thử tài suy luận',questions:[
+['Hộp xanh','🎁','Ba hộp đỏ, xanh, vàng xếp thành hàng. Hộp đỏ ở giữa, hộp vàng ở bên phải hộp đỏ. Hộp nào ngoài cùng bên trái?','Vẽ ba ô rồi đặt hộp đỏ vào trước.',['Hộp đỏ','Hộp vàng','Chưa biết'],'Từ trái sang phải là xanh, đỏ, vàng.'],
+['Thỏ','🐰','Sóc đến cây thông trước Mèo nhưng sau Thỏ. Chó đến sau Mèo. Ai đến đầu tiên?','Tìm bạn đến trước Sóc.',['Mèo','Chó','Sóc'],'Thứ tự là Thỏ, Sóc, Mèo, Chó.'],
+['Chim cánh cụt','🐧','Tớ đẻ trứng, có xương sống và dùng cánh như mái chèo dưới nước. Tớ không có vảy như cá.','Tớ là một loài chim không biết bay.',['Hải cẩu','Cá heo','Rùa biển'],'Trong bốn bạn, chỉ chim cánh cụt có cánh và đẻ trứng.'],
+['Cái bóng','👤','Tớ đứng cạnh người tuyết trên sân vào ngày nắng. Tớ đổi độ dài dù người tuyết đứng yên. Khi mây che kín mặt trời, tớ mờ đi.','Tớ xuất hiện khi người tuyết chắn ánh sáng.',['Vết chân','Chiếc khăn','Cành cây'],'Người tuyết chắn ánh sáng tạo ra bóng trên sân.'],
+['4 con thỏ','🐇','Có 6 bạn gồm thỏ và chim cánh cụt, tổng cộng 20 chân. Có bao nhiêu con thỏ?','Nếu cả 6 đều là chim thì có 12 chân. Mỗi lần thay một chim bằng một thỏ sẽ thêm 2 chân.',['2 con thỏ','3 con thỏ','5 con thỏ'],'4 thỏ có 16 chân, 2 chim có 4 chân. Cộng lại được 20.'],
+['Đèn vàng','💡','Dây đèn lặp lại theo nhóm đỏ, xanh, vàng, tím. Bóng đèn thứ 15 có màu gì?','Sau 3 nhóm đủ 12 bóng, đếm thêm 3 bóng.',['Đèn đỏ','Đèn xanh','Đèn tím'],'Bóng thứ 15 ở vị trí thứ ba trong nhóm, nên có màu vàng.'],
+['Chiếc lược','🪮','Món quà nào có nhiều răng xếp thành hàng, không có miệng và giúp gỡ những sợi tóc rối?','Tớ thường đi cùng chiếc gương.',['Bàn chải răng','Cái cưa','Cái kéo'],'Răng lược luồn giữa các sợi tóc để gỡ rối.'],
+['Hộp tròn cam','🟠','Quà nằm trong hộp vừa không có góc vừa không màu đỏ. Em chọn hộp nào?','Loại mọi hộp có góc trước.',['Hộp vuông','Hộp tam giác','Hộp tròn đỏ'],'Chỉ hộp tròn màu cam thỏa cả hai điều kiện.'],
+['Ngày 26/12','📅','Hai ngày trước là ngày 23/12. Ngày mai ông già Noel sẽ nghỉ ngơi. Đó là ngày nào?','Tìm ngày hôm nay rồi cộng thêm một ngày.',['Ngày 24/12','Ngày 25/12','Ngày 27/12'],'Hôm nay là 25/12 nên ngày mai là 26/12.'],
+['Quả chuông','🔔','Một ngôi sao nặng bằng hai quả chuông. Một quả chuông nặng bằng ba viên kẹo. Vật nào nặng bằng nửa ngôi sao?','Đọc lại phép cân đầu tiên.',['Viên kẹo','Hai viên kẹo','Sáu viên kẹo'],'Hai quả chuông bằng một ngôi sao nên một chuông bằng nửa ngôi sao.'],
+['Con tem','✉️','Tớ đi khắp nơi cùng thư gửi ông già Noel, luôn ở một góc phía ngoài phong bì. Tớ có in giá tiền.','Em dán tớ lên phong bì trước khi gửi.',['Tờ thư','Bưu thiếp','Chữ ký'],'Tem được dán bên ngoài phong bì để trả cước gửi thư.'],
+['Gấu bông','🧸','Ba bạn nhận ba món quà khác nhau gồm sách, bóng và gấu bông. An nhận bóng. Bình không nhận sách. Bình nhận gì?','Bỏ món quà của An rồi loại món Bình không nhận.',['Sách','Bóng','Chưa biết'],'An đã nhận bóng, Bình không nhận sách nên chỉ còn gấu bông.']
+]}
 ]
+const total=stages.reduce((n,s)=>n+s.questions.length,0)
 const game=document.querySelector('#game'), cover=document.querySelector('#cover')
-let audioOn=true,ctx,teams,deck,i,score,miss,locked
+let audioOn=true,ctx,teams,deck,i,miss,locked
 function play(notes){
  if(!audioOn||!window.AudioContext)return
  ctx??=new AudioContext()
@@ -127,24 +150,29 @@ function shuffle(a){
  return a
 }
 const names=['Thông xanh','Mũ đỏ']
+const reward=run=>Math.min(30,10+run*5)
+let players
 function start(n){
- teams=n;i=0;score=[0,0];miss=[]
- const animals=shuffle(bank.slice(0,10)),things=shuffle(bank.slice(10))
- deck=[]
- for(let j=0;j<5;j++)deck.push(...shuffle([animals[j],things[j]]))
+ teams=n;i=0;miss=[]
+ players=Array.from({length:n},()=>({score:0,run:0,best:0,right:0}))
+ deck=stages.flatMap((stage,index)=>shuffle([...stage.questions]).map(q=>({q,index})))
  play([523,659,784]);question()
 }
-function points(){return teams===1?'⭐ '+score[0]+' / 10':'🎄 Thông xanh '+score[0]+'  •  Mũ đỏ '+score[1]+' 🎅'}
+function points(){
+ return players.map((p,j)=>(teams===2?names[j]+' · ':'')+p.score+' điểm 🔥'+p.run).join('　')
+}
 function question(){
  locked=false
- const q=deck[i],pool=bank.indexOf(q)<10?bank.slice(0,10):bank.slice(10)
- const options=shuffle([q,...shuffle(pool.filter(x=>x!==q)).slice(0,3)])
+ const {q,index}=deck[i],turn=i%teams,p=players[turn]
+ const distractors=q[4]||shuffle(stages[index].questions.filter(x=>x!==q).map(x=>x[0])).slice(0,3)
+ const options=shuffle([q[0],...distractors])
  game.innerHTML=`<section class="card">
- <div class="bar"><span>🎁 Câu ${i+1} / 10</span><span id="points">${points()}</span></div>
- <progress value="${i}" max="10"></progress>
- <div class="turn">${teams===2?'Lượt đội '+names[i%2]:'Đố em, tớ là ai?'}</div>
+ <div class="bar"><span>🎁 Câu ${i+1} / ${total}</span><span>Chặng ${index+1} · ${stages[index].label}</span></div>
+ <progress value="${i}" max="${total}"></progress>
+ <div id="points">${points()}</div>
+ <div class="turn">${teams===2?'Đội '+names[turn]+' • ':''}Trả lời đúng +${reward(p.run)} điểm</div>
  <h2>${q[2]}</h2>
- <div class="choices">${options.map(x=>'<button>'+x[0]+'</button>').join('')}</div>
+ <div class="choices">${options.map(x=>'<button>'+x+'</button>').join('')}</div>
  <div id="result" aria-live="polite"><button class="hint">💡 Xem gợi ý</button></div></section>`
  const result=game.querySelector('#result')
  game.querySelector('.hint').onclick=()=>result.textContent='💡 '+q[3]
@@ -152,23 +180,31 @@ function question(){
  buttons.forEach((b,k)=>b.onclick=()=>{
   if(locked)return
   locked=true
-  const correct=options[k]===q
-  buttons.forEach((btn,j)=>{btn.disabled=true;if(options[j]===q)btn.className='good'})
-  if(correct){score[i%teams]++;play([523,659,784,1047])}
-  else{b.className='bad';miss.push(q);play([392,330])}
+  const correct=options[k]===q[0],gain=reward(p.run)
+  buttons.forEach((btn,j)=>{btn.disabled=true;if(options[j]===q[0])btn.className='good'})
+  if(correct){
+   p.score+=gain;p.run++;p.right++;p.best=Math.max(p.best,p.run)
+   play([523,659,784,1047])
+  }else{
+   p.run=0;b.className='bad';miss.push({q,turn});play([392,330])
+  }
   game.querySelector('#points').textContent=points()
+  game.querySelector('.turn').textContent=(teams===2?'Đội '+names[turn]+' • ':'')+(correct?'Đúng rồi! +'+gain+' điểm':'Chuỗi về 0 • Giữ nguyên điểm')
   game.querySelector('progress').value=i+1
-  result.innerHTML=`<span class="icon">${q[1]}</span>${correct?'Đúng rồi! +1 ⭐':'Đáp án là '+q[0]+'.'}<div class="actions"><button class="primary">${i===9?'Xem kết quả':'Hộp quà tiếp theo →'}</button></div>`
-  result.querySelector('button').onclick=()=>++i===10?finish():question()
+  const next=i+1===total?'Xem kết quả':deck[i+1].index!==index?'Sang chặng '+(index+2)+' →':'Hộp quà tiếp theo →'
+  result.innerHTML=`<span class="icon">${q[1]}</span>${correct?'+'+gain+' điểm • Đúng liên tiếp '+p.run+' câu':'Đáp án là '+q[0]+'.'}${q[5]?'<p>'+q[5]+'</p>':''}<div class="actions"><button class="primary">${next}</button></div>`
+  result.querySelector('button').onclick=()=>++i===total?finish():question()
   result.scrollIntoView({block:'nearest'})
  })
  window.scrollTo(0,0)
 }
 function finish(){
  play([523,659,784,1047,784,1047])
- const title=teams===1?(score[0]===10?'Mười sao trọn vẹn!':'Em đã mở đủ 10 hộp quà!'):score[0]===score[1]?'Hai đội hòa nhau!':'Đội '+names[Number(score[1]>score[0])]+' chiến thắng!'
- game.innerHTML=`<section class="card"><span class="icon">🏆</span><h2>${title}</h2><p>${points()}</p>
- ${miss.length?'<details><summary>Xem lại '+miss.length+' câu chưa đúng</summary><ol>'+miss.map(q=>'<li>'+q[2]+'<br>'+q[1]+' '+q[0]+'</li>').join('')+'</ol></details>':''}
+ const [a,b]=players
+ const title=teams===1?(a.right===total?'Đúng hết cả '+total+' câu!':'Em đã mở đủ '+total+' hộp quà!'):a.score===b.score?'Hai đội hòa nhau!':'Đội '+names[Number(b.score>a.score)]+' chiến thắng!'
+ game.innerHTML=`<section class="card"><span class="icon">🏆</span><h2>${title}</h2>
+ ${players.map((p,j)=>'<h3>'+(teams===2?names[j]+' · ':'')+p.score+' điểm</h3><p>Đúng '+p.right+'/'+total/teams+' câu • 🔥 Chuỗi dài nhất '+p.best+' câu</p>').join('')}
+ ${miss.length?'<details><summary>Xem lại '+miss.length+' câu chưa đúng</summary><ol>'+miss.map(({q,turn})=>'<li>'+(teams===2?names[turn]+' – ':'')+q[2]+'<br>'+q[1]+' '+q[0]+'<br>'+(q[5]||'')+'</li>').join('')+'</ol></details>':''}
  <div class="actions"><button class="primary" onclick="start(teams)">Chơi lại</button><button class="teams" onclick="home()">Đổi cách chơi</button></div></section>`
  window.scrollTo(0,0)
 }
