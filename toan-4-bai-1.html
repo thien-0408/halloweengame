@@ -45,6 +45,14 @@ aside small:before{content:'';display:inline-block;background:#a2e6dc;width:13px
 section{text-align:center;max-width:600px;margin:24px auto}
 section button{margin:auto}
 #score{font-size:46px;color:#6142df;font-weight:900}
+#result{max-width:800px}
+#review{text-align:left;display:grid;gap:14px;margin:24px 0}
+.review-item{border:2px solid #e4e2fa;border-left:6px solid #d45c64;border-radius:16px;padding:16px 18px;background:#fffafa}
+.review-item.correct{border-left-color:#269c79;background:#f4fcf8}
+.review-item h3{font-size:17px;margin:0 0 8px}
+.review-item p{margin:5px 0;overflow-wrap:anywhere}
+.review-status{font-weight:800;color:#b12f42}
+.correct .review-status{color:#167153}
 [hidden]{display:none!important}
 #figure svg{display:block;margin:0 auto 20px;width:min(100%,260px)}
 @media(max-width:900px){#quiz{grid-template-columns:1fr}#map{grid-template-columns:repeat(9,1fr)}header svg{right:-60px}header div{max-width:55%}}
@@ -104,7 +112,7 @@ header svg{max-width:47%}
 <button id="submit">Nộp bài</button>
 </aside>
 </div>
-<section id="result" hidden><h2>Em đã hoàn thành chuyến đi!</h2><div id="score"></div><p>Em có thể thử lại từ đầu để luyện tập thêm.</p><button id="retry" class="primary">↻ Làm lại</button></section>
+<section id="result" hidden><h2 id="result-title" tabindex="-1">Em đã hoàn thành chuyến đi!</h2><div id="score"></div><p id="summary"></p><h2>Xem lại bài làm</h2><div id="review"></div><p>Em có thể thử lại từ đầu để luyện tập thêm.</p><button id="retry" class="primary">↻ Làm lại</button></section>
 </main>
 <script>
 const data=[
@@ -198,12 +206,29 @@ function finish(){
  const missing=answers.indexOf(null)
  if(missing!==-1)return show(missing)
  const key=['DBCBD','AB','BCD','AB','BCC','AAB','CBB','ABA','BCCC','AB','AAAA'].join('')
- const points=answers.reduce((sum,a,i)=>sum+Number(a===key[i]),0)*10/n
+ const correct=answers.reduce((sum,a,i)=>sum+Number(a===key[i]),0)
+ const points=correct*10/n
  $('score').textContent=points.toLocaleString('vi-VN',{maximumFractionDigits:2})+' / 10'
+ $('summary').textContent='Đúng '+correct+' / '+n+' câu · Sai '+(n-correct)+' câu'
+ const review=$('review')
+ review.replaceChildren()
+ data.forEach(([id,question,options],i)=>{
+  const item=document.createElement('div'),title=document.createElement('h3')
+  const status=document.createElement('p'),chosen=document.createElement('p'),right=document.createElement('p')
+  const choices=options.split('|'),isCorrect=answers[i]===key[i]
+  item.className='review-item'+(isCorrect?' correct':'')
+  title.textContent='Câu '+id+': '+question
+  status.className='review-status'
+  status.textContent=isCorrect?'✓ Đúng':'✗ Sai'
+  chosen.textContent='Em chọn: '+answers[i]+'. '+choices['ABCD'.indexOf(answers[i])]
+  right.textContent='Đáp án đúng: '+key[i]+'. '+choices['ABCD'.indexOf(key[i])]
+  item.append(title,status,chosen,right)
+  review.append(item)
+ })
  $('quiz').hidden=true
  $('choices').replaceChildren()
  $('result').hidden=false
- $('retry').focus()
+ $('result-title').focus({preventScroll:true})
  window.scrollTo(0,0)
 }
 $('next').onclick=()=>current<n-1?show(current+1):finish()
@@ -212,6 +237,8 @@ $('retry').onclick=()=>{
  answers.fill(null)
  $('result').hidden=true
  $('score').textContent=''
+ $('summary').textContent=''
+ $('review').replaceChildren()
  $('quiz').hidden=false
  show(0)
  window.scrollTo(0,0)
