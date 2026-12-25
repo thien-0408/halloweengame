@@ -597,10 +597,12 @@ function finish(){
  $('quiz').hidden=true;
  $('result').hidden=false;
  $('score').textContent=(10*score/items.length).toLocaleString('vi-VN',{maximumFractionDigits:2})+' / 10 điểm';
- $('summary').textContent='Em đã trả lời đúng '+score+' trên '+items.length+' câu.';
+ const missed=correct.flatMap((ok,i)=>ok?[]:[i+1]);
+ $('summary').textContent='Em đã trả lời đúng '+score+' trên '+items.length+' câu.'+
+  (missed.length?' Em hãy ôn lại câu '+missed.join(', ')+'.':'');
  const results=$('results');
  results.innerHTML='<h2>Xem lại bài làm</h2>';
- items.forEach(({prompt,key,passage,type},i)=>{
+ items.forEach(({prompt,passage},i)=>{
   if(passage && passage!==items[i-1]?.passage)results.insertAdjacentHTML('beforeend','<p class="note">'+passage+'</p>');
   const box=document.createElement('div');
   box.className=correct[i]?'review good':'review';
@@ -608,10 +610,7 @@ function finish(){
   status.textContent=(correct[i]?'✓ Đúng':'✗ Chưa đúng')+' · Câu '+(i+1);
   const question=document.createElement('p');
   question.textContent=prompt;
-  const response=document.createElement('p');
-  response.textContent='Bài làm của em — '+value(i);
-  box.append(status,question,response);
-  if(!correct[i] || type==='fill' || type==='order')box.insertAdjacentHTML('beforeend','<b>Đáp án — '+key+'</b>');
+  box.append(status,question);
   results.append(box);
  });
  $('resultTitle').focus({preventScroll:true});
