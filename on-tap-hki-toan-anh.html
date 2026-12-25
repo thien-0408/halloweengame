@@ -1,0 +1,284 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập học kì I · Toán và Tiếng Anh lớp 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9eb radial-gradient(#eaddc4 1px,transparent 1px) 0 0/20px 20px;color:#17344c;font:17px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(920px,94%);margin:auto;padding:24px 0 64px}
+nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a,button{font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:none}
+button{border:2px solid #17344c;border-radius:14px;background:white;padding:10px 18px;box-shadow:0 3px #17344c}
+button:hover,a:hover{color:#6242ab}
+button:active{transform:translateY(2px);box-shadow:none}
+:focus-visible{outline:4px solid #9951ce;outline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.22;letter-spacing:-.035em}
+h1{font-size:clamp(32px,5vw,54px);margin:12px 0}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:42px 4%;gap:20px}
+.hero svg{width:34%;flex:none}
+small,.label{font-weight:800;font-size:14px;letter-spacing:.06em}
+.label{background:#ffda68;padding:6px 13px;border-radius:9px;display:inline-block;transform:rotate(-2deg)}
+.grid,.choices{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card,.sheet{border:2px solid #17344c;border-radius:24px;box-shadow:0 5px #17344c;background:#fff;padding:clamp(16px,3vw,32px)}
+.card{text-align:left;display:flex;flex-direction:column;gap:12px;background:#b1ebd8}
+.card+ .card{background:#e1d8ff}
+.card:hover{transform:translateY(-3px);color:inherit}
+.card strong{font-size:34px}
+.card span{font-weight:500;margin-bottom:14px}
+.card b,.primary{background:#17344c;color:white;padding:10px 18px;border-radius:14px;margin-top:auto}
+.primary:hover{background:#365679;color:white}
+.sheet{margin:24px 0}
+progress{display:block;width:100%;height:14px;accent-color:#087869;margin:14px 0 22px}
+article{padding:24px 0;border-bottom:2px dashed #dce4eb}
+article:last-child{border:0;padding-bottom:0}
+.question{font-size:19px;font-weight:700;margin-bottom:14px}
+.choices{gap:10px}
+.choice,.tile{display:flex;align-items:center;gap:10px;border:2px solid #d7e1ea;border-radius:12px;padding:11px;cursor:pointer;font-weight:600;box-shadow:none}
+.choice:has(:checked),.choice:hover,.answer .tile{background:#e2f8ef;border-color:#12816e}
+input[type=radio]{width:19px;height:19px;accent-color:#087869;flex:none;margin:0}
+input[type=text]{font:inherit;border:2px solid #9bb1c2;border-radius:10px;padding:10px;width:min(100%,360px)}
+.note,.review{padding:16px;border-radius:12px;background:#fff4cb;margin-top:16px}
+.review{background:#fff0e7}
+.good{background:#dcf7eb}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.answer{min-height:60px;padding-bottom:10px;border-bottom:2px dashed #afbdca;margin-bottom:12px}
+.tile{padding:7px 12px}
+#status{color:#9a3615;font-weight:700;margin-bottom:12px}
+@media(max-width:620px){.grid,.choices{grid-template-columns:1fr}.hero{padding:30px 1%;position:relative}.hero svg{position:absolute;width:85px;right:0;top:0}.hero h1{margin-top:25px}.card{gap:4px}.card strong{font-size:28px}button{padding:9px 12px}body{font-size:16px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Góc học tập</a><small>LỚP 4  /  HỌC KÌ I</small></nav>
+<div id="home">
+<div class="hero">
+<div><span class="label">ÔN TẬP CUỐI KÌ</span><h1>Hôm nay học gì?</h1><p>Chọn một môn, làm 4 phần và xem lời giải sau khi nộp bài.</p></div>
+<svg viewBox="0 0 300 200" aria-hidden="true">
+<ellipse cx="154" cy="182" rx="110" ry="10" fill="#e8d9b5"/>
+<g stroke="#17344c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-7 150 100)">
+<path fill="#69cbb7" d="M36 50Q90 32 148 60Q210 32 262 50V171Q202 154 148 182Q96 155 36 171Z"/>
+<path fill="#fff" d="M47 37Q95 21 148 51Q199 21 251 37V158Q202 140 148 170Q93 140 47 158Z"/>
+<path d="M148 51V170" fill="none"/>
+<path fill="#ff8566" d="M190 35V78L202 67L214 75V30Z"/>
+<path d="M101 96v9m94-9v9m-65 9q18 24 36 0" fill="none" stroke-width="7"/>
+<path d="M81 115h14m106 0h14" stroke="#ff9785" stroke-width="10"/>
+</g>
+<path fill="#ffda68" d="M50 5l8 18 20 3-15 13 4 20-17-10-18 10 4-20-15-13 21-3Z"/>
+<path d="M265 8v26m-13-13h26M17 107v18m-9-9h18" stroke="#ef8059"/>
+</g></svg>
+</div>
+<div class="grid">
+<button class="card" onclick="start(0)"><small>01  /  20 CÂU</small><strong>📐 Toán</strong><span>Số tự nhiên, đổi đơn vị, hình học và giải toán có lời văn.</span><b>Học Toán →</b></button>
+<button class="card" onclick="start(1)"><small>02  /  20 CÂU</small><strong>📚 Tiếng Anh</strong><span>Ghép câu, đọc hiểu đúng sai, điền từ và sắp xếp câu.</span><b>Học Tiếng Anh →</b></button>
+</div>
+</div>
+<div id="work" hidden></div>
+</main>
+<script>
+// Mỗi câu gồm đề, đáp án đúng, các lựa chọn khác và lời giải.
+const math=[
+['Trong số 36 582 914, chữ số 5 thuộc hàng nào?', 'Trăm nghìn','Chục nghìn|Triệu|Nghìn','Chữ số 5 có giá trị 500 000.'],
+['Số liền sau của 49 999 999 là số nào?','50 000 000','49 999 998|50 000 001|50 999 999','Cộng thêm 1 vào 49 999 999.'],
+['Viết số “Ba trăm linh hai triệu không trăm mười lăm nghìn sáu trăm linh bốn”.','302 015 604','320 015 604|302 150 604|302 015 640','Tách thành ba lớp gồm 302 triệu, 015 nghìn và 604 đơn vị.'],
+['Làm tròn 28 764 130 đến hàng trăm nghìn.','28 800 000','28 700 000|28 760 000|29 000 000','Chữ số hàng chục nghìn là 6 nên tăng hàng trăm nghìn lên 1.'],
+['Dãy nào xếp từ bé đến lớn?','31 048 → 31 408 → 31 480','31 480 → 31 408 → 31 048|31 408 → 31 048 → 31 480|31 048 → 31 480 → 31 408','Ba số cùng có 31 nghìn. So sánh phần còn lại, ta có 48 < 408 < 480.'],
+['4 tấn 65 kg bằng bao nhiêu ki-lô-gam?','4 065 kg','465 kg|4 650 kg|40 065 kg','4 tấn = 4 000 kg. Cộng thêm 65 kg.'],
+['6 tạ 3 yến bằng bao nhiêu ki-lô-gam?','630 kg','603 kg|63 kg|6 030 kg','6 tạ = 600 kg, 3 yến = 30 kg.'],
+['3 giờ 25 phút bằng bao nhiêu phút?','205 phút','325 phút|185 phút|215 phút','3 × 60 + 25 = 205.'],
+['5 dm² 27 cm² bằng bao nhiêu xăng-ti-mét vuông?','527 cm²','77 cm²|5 027 cm²|570 cm²','1 dm² = 100 cm² nên 5 × 100 + 27 = 527.'],
+['Năm 2000 thuộc thế kỉ nào?','XX','XIX|XXI|XVIII','Thế kỉ XX kéo dài từ năm 1901 đến hết năm 2000.'],
+['Với a = 240, b = 35, c = 6, tính a + b × c.','450','1 650|410|425','Nhân trước, cộng sau. 240 + 210 = 450.'],
+['Cho m = 820, n = 360, p = 9. Tính m − n : p.','780','760|860|460','360 : 9 = 40, sau đó 820 − 40 = 780.'],
+['Góc nào là góc tù?','135°','90°|75°|180°','Góc tù lớn hơn 90° và nhỏ hơn 180°.'],
+['Sân hình chữ nhật dài 32 m, rộng 18 m. Chu vi sân là bao nhiêu?','100 m','50 m|576 m|82 m','(32 + 18) × 2 = 100 (m).'],
+['Một tờ giấy hình chữ nhật dài 24 cm, rộng 15 cm. Tính diện tích tờ giấy.','360 cm²','78 cm²|360 cm|390 cm²','24 × 15 = 360 (cm²).'],
+['Có 146 thùng, mỗi thùng chứa 8 chai nước. Có tất cả bao nhiêu chai?','1 168 chai','1 068 chai|1 186 chai|1 128 chai','146 × 8 = 1 168 (chai).'],
+['Thư viện chia đều 936 quyển sách cho 6 lớp. Mỗi lớp nhận bao nhiêu quyển?','156 quyển','146 quyển|166 quyển|150 quyển','936 : 6 = 156 (quyển).'],
+['Hai lớp trồng 84 cây. Lớp 4A trồng nhiều hơn lớp 4B 12 cây. Lớp 4B trồng bao nhiêu cây?','36 cây','48 cây|42 cây|72 cây','Số bé bằng hiệu của tổng và phần chênh lệch chia cho 2. (84 − 12) : 2 = 36.'],
+['Ba năm trước, tổng số tuổi của hai bố con là 40. Bố hơn con 26 tuổi. Hiện nay con bao nhiêu tuổi?','10 tuổi','7 tuổi|13 tuổi|33 tuổi','Ba năm trước con có (40 − 26) : 2 = 7 tuổi. Hiện nay con có 7 + 3 = 10 tuổi.'],
+['Một cửa hàng có 5 bao gạo, mỗi bao 45 kg. Sau khi bán 78 kg, cửa hàng còn lại bao nhiêu gạo?','147 kg','153 kg|225 kg|137 kg','5 × 45 − 78 = 225 − 78 = 147 (kg).']
+];
+const passage='My name is Ben. I’m nine years old. I live in a village. I can ride a bike, but I can’t roller skate. On Mondays, I play football with my brother. On Wednesdays, I help my dad clean the floor. Last summer, I was in Bangkok.';
+const english=[
+['Where’s Mai from?','She’s from Viet Nam.','','Where … from hỏi về quê hương.'],
+['What time do you go to school?','I go to school at seven o’clock.','','What time hỏi giờ. Dùng at trước giờ cụ thể.'],
+['What day is it today?','It’s Thursday.','','Thursday là thứ Năm.'],
+['What do you want to drink?','I want some milk.','','Drink là uống, milk là sữa.'],
+['When’s your birthday?','It’s in December.','','Dùng in trước tên tháng. December là tháng 12.'],
+['Ben lives in a big city.','False','','Ben sống ở làng (a village).'],
+['Ben can ride a bike.','True','','Ben nói “I can ride a bike”.'],
+['Ben plays football with his father on Mondays.','False','','Ben chơi bóng với anh hoặc em trai (my brother).'],
+['Ben cleans the floor with his dad on Wednesdays.','True','','Vào thứ Tư, Ben giúp bố lau sàn nhà.'],
+['Ben was in Bangkok last summer.','True','','Câu cuối kể về mùa hè trước ở Bangkok.'],
+['Yuki is from _____. (Nhật Bản)','Japan','','Japan là Nhật Bản.'],
+['I get _____ at six thirty. (thức dậy)','up','','Get up nghĩa là thức dậy.'],
+['There _____ two computer rooms in my school.','are','','Two computer rooms là số nhiều nên dùng there are.'],
+['We have English _____ Tuesdays.','on','','Dùng on trước các ngày trong tuần.'],
+['Our sports day is in _____. (tháng 11)','November','','November là tháng 11.'],
+...[
+['What subjects do you have today?', 'Hôm nay bạn học những môn gì?'],
+['Can she ride a horse?', 'Cô ấy có biết cưỡi ngựa không?'],
+['My favourite subject is Maths.', 'Môn học yêu thích của mình là Toán.'],
+['Where were you last weekend?', 'Cuối tuần trước bạn đã ở đâu?'],
+['I was at the campsite.', 'Mình đã ở khu cắm trại.']
+].map(([sentence,hint])=>[hint,sentence,'',hint])
+];
+const titles=[
+ ['Số tự nhiên','Đơn vị đo và thời gian','Biểu thức và hình học','Giải toán có lời văn'],
+ ['Ghép câu hỏi với câu trả lời','Đọc đoạn văn và chọn True hoặc False','Điền từ còn thiếu','Sắp xếp từ thành câu']
+];
+const home=document.querySelector('#home'), work=document.querySelector('#work');
+let subject,page,items,answers,options;
+function shuffle(list){
+ const a=[...list];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function start(s){
+ subject=s;
+ items=s?english:math;
+ page=0;
+ answers=items.map(()=>[]);
+ options=items.map(([,key,others],i)=>{
+  if(!s)return shuffle([key,...others.split('|')]);
+  if(i<5)return shuffle(english.slice(0,5).map(q=>q[1]));
+  if(i<10)return ['True','False'];
+  if(i<15)return [];
+  const words=key.split(' '), mixed=shuffle(words);
+  if(mixed.join(' ')===key)mixed.reverse();
+  return mixed;
+ });
+ home.hidden=true;
+ work.hidden=false;
+ render();
+}
+function backToMenu(){
+ if(page<4 && answers.some(a=>a.length) && !confirm('Đổi môn sẽ xóa câu trả lời của lượt này. Em muốn tiếp tục không?'))return;
+ home.hidden=false;
+ work.hidden=true;
+ window.scrollTo(0,0);
+}
+function value(i){return answers[i].join(' ').trim()}
+function complete(i){return subject && i>=15 ? answers[i].length===options[i].length : !!value(i)}
+function update(){
+ const n=items.filter((_,i)=>complete(i)).length;
+ document.querySelector('#count').textContent=n+' / 20 câu';
+ document.querySelector('progress').value=n;
+ document.querySelector('#status').textContent='';
+}
+function tiles(i){
+ const box=document.querySelector('#tiles'+i);
+ box.replaceChildren();
+ for(const placed of [true,false]){
+  const row=document.createElement('div');
+  row.className=placed?'words answer':'words';
+  const words=placed?answers[i]:options[i].filter(w=>!answers[i].includes(w));
+  for(const word of words){
+   const btn=document.createElement('button');
+   btn.className='tile';
+   btn.textContent=word;
+   btn.setAttribute('aria-label',(placed?'Gỡ ':'Thêm ')+word);
+   btn.onclick=()=>{
+    if(placed)answers[i].splice(answers[i].indexOf(word),1);
+    else answers[i].push(word);
+    tiles(i);
+    update();
+   };
+   row.append(btn);
+  }
+  box.append(row);
+ }
+}
+function render(){
+ const name=subject?'Tiếng Anh':'Toán';
+ work.innerHTML=`<section class="sheet"><div class="row"><b>${name} · Phần ${page+1}/4</b><span id="count"></span></div>
+ <progress max="20" aria-label="Số câu đã trả lời"></progress><h2 tabindex="-1">${titles[subject][page]}</h2>
+ ${subject && page===1?'<p class="note">'+passage+'</p>':''}
+ ${subject && page===3?'<p class="note">Chọn từng từ theo thứ tự. Bấm vào từ đã ghép để trả lại.</p>':''}
+ </section><div id="status" role="alert"></div>
+ <footer><button onclick="backToMenu()">Đổi môn</button>
+ ${page?'<button onclick="page--;render()">← Quay lại</button>':''}
+ <button class="primary" onclick="next()">${page===3?'Nộp bài':'Tiếp theo →'}</button></footer>`;
+ const sheet=work.querySelector('section');
+ for(let i=page*5;i<page*5+5;i++){
+  const article=document.createElement('article');
+  article.innerHTML=`<p class="question" id="q${i}">${i+1}. ${items[i][0]}</p>`;
+  sheet.append(article);
+  if(subject && i>=15){
+   article.insertAdjacentHTML('beforeend','<div id="tiles'+i+'"></div>');
+   tiles(i);
+  }else if(subject && i>=10){
+   const input=document.createElement('input');
+   input.type='text';
+   input.spellcheck=false;
+   input.autocomplete='off';
+   input.setAttribute('aria-labelledby','q'+i);
+   input.placeholder='Gõ một từ…';
+   input.value=value(i);
+   input.oninput=()=>{answers[i]=[input.value];update()};
+   article.append(input);
+  }else{
+   const group=document.createElement('div');
+   group.className='choices';
+   group.setAttribute('role','radiogroup');
+   group.setAttribute('aria-labelledby','q'+i);
+   for(const option of options[i]){
+    const label=document.createElement('label');
+    label.className='choice';
+    const input=document.createElement('input');
+    input.type='radio';
+    input.name='item'+i;
+    input.checked=value(i)===option;
+    input.onchange=()=>{answers[i]=[option];update()};
+    label.append(input,option);
+    group.append(label);
+   }
+   article.append(group);
+  }
+ }
+ update();
+ work.querySelector('h2').focus();
+ window.scrollTo(0,0);
+}
+function next(){
+ for(let i=page*5;i<page*5+5;i++){
+  if(!complete(i)){
+   document.querySelector('#status').textContent='Em hãy hoàn thành câu '+(i+1)+' nhé!';
+   const q=document.querySelector('#q'+i);
+   q.parentElement.querySelector('input,button').focus({preventScroll:true});
+   q.scrollIntoView({block:'center'});
+   return;
+  }
+ }
+ if(++page<4)return render();
+ const correct=items.map((q,i)=>value(i).toLowerCase()===q[1].toLowerCase());
+ const score=correct.filter(Boolean).length;
+ work.innerHTML=`<section class="sheet"><span class="label">${subject?'Tiếng Anh':'Toán'} · Kết quả</span>
+ <h1>${score/2} / 10 điểm</h1><p>Em đã trả lời đúng ${score} trên 20 câu.</p></section>
+ <footer><button onclick="backToMenu()">Chọn môn khác</button><button class="primary" onclick="start(subject)">Làm lại ↻</button></footer>
+ <section class="sheet" id="results"><h2>Xem lại bài làm</h2></section>`;
+ const results=document.querySelector('#results');
+ items.forEach(([prompt,key,,why],i)=>{
+  if(subject && i===5)results.insertAdjacentHTML('beforeend','<p class="note">'+passage+'</p>');
+  const box=document.createElement('div');
+  box.className=correct[i]?'review good':'review';
+  box.innerHTML=`<b>${correct[i]?'✓ Đúng':'✗ Chưa đúng'} · Câu ${i+1}</b><p>${prompt}</p>`;
+  const response=document.createElement('p');
+  response.textContent='Bài làm của em — '+value(i);
+  box.append(response);
+  if(!correct[i] || (subject && page===4 && i>=10))box.insertAdjacentHTML('beforeend','<b>Đáp án — '+key+'</b>');
+  if(!subject || i<15)box.insertAdjacentHTML('beforeend','<p>'+why+'</p>');
+  results.append(box);
+ });
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
