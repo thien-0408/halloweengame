@@ -72,6 +72,9 @@ article{display:flex;flex-direction:column;min-height:425px}
 .choice:has(:checked) b,.done,.green{background:var(--pine);border-color:var(--pine);color:white}
 input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
 input[type=text]{font:inherit;border:2px solid #9bb1c2;border-radius:14px;padding:14px;width:100%;color:inherit}
+.suggestions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.suggestions button{min-width:82px;padding:10px 18px;font-size:18px;border-color:#bcd6d1}
+.suggestions button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine);text-decoration:underline;text-underline-offset:4px}
 .note,.review{padding:16px;border-radius:15px;background:#fff0c9;margin:16px 0 0}
 .note{line-height:1.65}
 .words{display:flex;flex-wrap:wrap;gap:8px}
@@ -351,14 +354,14 @@ const english=[
 ['Lucy can swim.','True','','Lucy nói “I can swim” nghĩa là bạn ấy biết bơi.']
 ],'reading',lucy),
 ...group('Điền từ còn thiếu',[
-['Yuki is from _____. (Nhật Bản)','Japan','','Japan là Nhật Bản.'],
-['I get _____ at six thirty. (thức dậy)','up','','Get up nghĩa là thức dậy.'],
-['There _____ two computer rooms in my school.','are','','Two computer rooms là số nhiều nên dùng there are.'],
-['We have English _____ Tuesdays.','on','','Dùng on trước các ngày trong tuần.'],
-['Our sports day is in _____. (tháng 11)','November','','November là tháng 11.'],
-['My school is in a _____. (ngôi làng)','village','','Village nghĩa là ngôi làng.'],
-['I want some orange _____. (nước ép)','juice','','Orange juice là nước cam ép.'],
-['Today is _____. (thứ Sáu)','Friday','','Friday là thứ Sáu. Tên các ngày trong tuần được viết hoa chữ cái đầu.']
+['Yuki is from _____. (Nhật Bản)','Japan','Thailand|Britain','Japan là Nhật Bản.'],
+['I get _____ at six thirty. (thức dậy)','up','in|on','Get up nghĩa là thức dậy.'],
+['There _____ two computer rooms in my school.','are','is','Two computer rooms là số nhiều nên dùng there are.'],
+['We have English _____ Tuesdays.','on','in|at','Dùng on trước các ngày trong tuần.'],
+['Our sports day is in _____. (tháng 11)','November','October|December','November là tháng 11.'],
+['My school is in a _____. (ngôi làng)','village','city|town','Village nghĩa là ngôi làng.'],
+['I want some orange _____. (nước ép)','juice','milk|tea','Orange juice là nước cam ép.'],
+['Today is _____. (thứ Sáu)','Friday','Tuesday|Thursday','Friday là thứ Sáu. Tên các ngày trong tuần được viết hoa chữ cái đầu.']
 ],'fill'),
 ...group('Sắp xếp từ thành câu',[
 ['What subjects do you have today?', 'Hôm nay bạn học những môn gì?'],
@@ -420,13 +423,12 @@ function start(s){
  answers=items.map(()=>[]);
  const matches=items.filter(q=>q.type==='match').map(q=>q.key);
  options=items.map(({type,key,others})=>{
-  if(type==='choice')return shuffle([key,...others.split('|')]);
+  if(type==='choice' || type==='fill')return shuffle([key,...others.split('|')]);
   if(type==='match'){
    const distractors=shuffle(matches.filter(answer=>answer!==key)).slice(0,4);
    return shuffle([key,...distractors]);
   }
   if(type==='reading')return ['True','False'];
-  if(type==='fill')return [];
   const words=key.split(' '), mixed=shuffle(words);
   if(mixed.join(' ')===key)mixed.reverse();
   return mixed;
@@ -527,14 +529,36 @@ function show(i){
   response.innerHTML='<div id="tiles"></div><p class="hint">Bấm vào từ đã ghép để trả lại.</p>';
   tiles(i);
  }else if(type==='fill'){
+  response.innerHTML='<p class="hint" id="fillHint">Chọn một từ hoặc tự gõ vào ô bên dưới.</p><div class="suggestions" role="group" aria-label="Từ gợi ý"></div>';
+  const suggestions=response.querySelector('.suggestions');
   const input=document.createElement('input');
   input.type='text';
   input.spellcheck=false;
   input.autocomplete='off';
   input.setAttribute('aria-labelledby','question');
-  input.placeholder='Gõ một từ…';
+  input.setAttribute('aria-describedby','fillHint');
+  input.placeholder='Đáp án của em…';
   input.value=answers[i][0]||'';
-  input.oninput=()=>record(i,[input.value],input);
+  function syncSelection(){
+   for(const button of suggestions.children){
+    button.setAttribute('aria-pressed',button.textContent.toLowerCase()===value(i).toLowerCase());
+   }
+  }
+  function save(target){
+   record(i,[input.value],target);
+   syncSelection();
+  }
+  for(const word of options[i]){
+   const button=document.createElement('button');
+   button.textContent=word;
+   button.onclick=()=>{
+    input.value=word;
+    save(button);
+   };
+   suggestions.append(button);
+  }
+  syncSelection();
+  input.oninput=()=>save(input);
   response.append(input);
  }else{
   response.className='choices'+(options[i].length>4 || options[i].some(s=>s.length>22)?' long':'');
