@@ -600,7 +600,7 @@ function finish(){
  $('summary').textContent='Em đã trả lời đúng '+score+' trên '+items.length+' câu.';
  const results=$('results');
  results.innerHTML='<h2>Xem lại bài làm</h2>';
- items.forEach(({prompt,key,why,passage,type},i)=>{
+ items.forEach(({prompt,key,passage,type},i)=>{
   if(passage && passage!==items[i-1]?.passage)results.insertAdjacentHTML('beforeend','<p class="note">'+passage+'</p>');
   const box=document.createElement('div');
   box.className=correct[i]?'review good':'review';
@@ -612,11 +612,6 @@ function finish(){
   response.textContent='Bài làm của em — '+value(i);
   box.append(status,question,response);
   if(!correct[i] || type==='fill' || type==='order')box.insertAdjacentHTML('beforeend','<b>Đáp án — '+key+'</b>');
-  if(why){
-   const explanation=document.createElement('p');
-   explanation.textContent=why;
-   box.append(explanation);
-  }
   results.append(box);
  });
  $('resultTitle').focus({preventScroll:true});
