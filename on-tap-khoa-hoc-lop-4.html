@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Khoa học lớp 4 · Lớp 4A3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf7f2;color:#173b38;font:500 17px/1.55 "Segoe UI",Arial,sans-serif}.top{background:#124b48;color:#fff;padding:14px max(18px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}.top a{color:#fff;text-decoration:none;font-weight:800}.wrap{width:min(1080px,calc(100% - 28px));margin:26px auto 56px}.hero,.panel{background:#fff;border:1px solid #dcebe4;border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 24px #18443c0d}.hero{text-align:center;background:linear-gradient(135deg,#e6f8ed,#fff 65%)}.eyebrow{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#39806a}.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:8px 0}.hero p{max-width:700px;margin:0 auto;color:#536a62}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}button{border:0;border-radius:14px;padding:12px 18px;background:#e6f2eb;color:#17463b;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e6a42c;outline-offset:3px}.primary{background:#f5c85e;color:#3a3014;box-shadow:0 4px #dba83f}.secondary{background:#ccefe4}.panel{margin-top:18px}.hidden{display:none!important}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}.progress{height:10px;background:#e5eee9;border-radius:99px;overflow:hidden;margin:13px 0 22px}.progress span{height:100%;display:block;background:#43a780;transition:width .2s}.question{font-size:clamp(21px,3.4vw,30px);line-height:1.35;margin:18px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices button{text-align:left;background:#eff6f2;border:2px solid transparent;min-height:56px}.choices button:hover{background:#e1f2e9}.choices button.selected{border-color:#348e71;background:#d8f1e4}.feedback{min-height:28px;font-weight:800;color:#397966;margin-top:14px}.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}.studygrid{display:grid;gap:14px}.study{border:1px solid #dcebe4;border-radius:16px;padding:18px;background:#fbfefc}.study h3{margin:0 0 8px;color:#176558;font-size:20px}.study p{margin:7px 0}.study ul{margin:8px 0;padding-left:24px}.note{background:#fff5d9;border-left:5px solid #e8b949;padding:13px 16px;border-radius:8px;margin:14px 0}.result{text-align:center}.result strong{font-size:clamp(40px,9vw,72px);display:block;color:#14735e}.muted{color:#61776d}@media(max-width:560px){.choices{grid-template-columns:1fr}.top{padding:12px 15px}.panel{padding:18px}.footer-actions button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#on-tap">⌂ Trang chủ</a><span>Khoa học · Lớp 4A3</span></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="eyebrow">🌱 Cùng khám phá thế giới quanh em</div><h1>Ôn tập Khoa học</h1><p>Bài ôn theo đề cương học kì I lớp 4A3. Em có thể làm phần trắc nghiệm hoặc đọc, học thuộc nội dung phần tự luận.</p><div class="actions"><button class="primary" onclick="startQuiz()">📝 Làm trắc nghiệm · 26 ý</button><button class="secondary" onclick="showStudy()">📖 Ôn nội dung tự luận · 5 bài</button></div></section>
+<section class="panel hidden" id="quiz"></section>
+<section class="panel hidden" id="study"></section>
+</main>
+<script>
+const qs=[
+['Ý nào nêu đầy đủ tính chất của nước?',['Nước không màu, không mùi, không vị và có hình dạng nhất định.','Nước không màu, không mùi, có vị và chảy từ cao xuống thấp.','Nước không màu, không mùi, không vị, chảy từ cao xuống thấp, lan ra mọi phía, thấm qua một số vật và hòa tan một số chất.','Nước có màu sắc, có hình dạng nhất định và không hòa tan chất nào.'],2],
+['Vật nào dưới đây tự phát sáng?',['Tờ giấy trắng','Mặt Trời','Tấm kính','Trái Đất'],1],
+['Thực vật cần gì để sống và phát triển?',['Không khí, nước và đất','Không khí, nước, chất khoáng và ánh sáng','Chỉ cần đất và nước','Nước, không khí và ánh sáng'],1],
+['Không khí gồm những thành phần nào?',['Khí ni-tơ, hơi nước và ô-xi','Chỉ có khí các-bô-níc, bụi và vi khuẩn','Khí ô-xi, khí ni-tơ, khí các-bô-níc; ngoài ra còn có hơi nước, bụi và vi khuẩn','Chỉ có bụi và vi khuẩn'],2],
+['Để bảo vệ mắt, em nên làm gì?',['Tránh ánh sáng quá mạnh','Tránh ánh sáng quá yếu','Không nhìn quá lâu vào ti vi, máy vi tính','Thực hiện cả ba điều trên'],3],
+['Động vật ăn gì để sống?',['Tất cả đều ăn động vật','Tất cả đều ăn thực vật','Chỉ cần uống nước','Tùy loài mà có nhu cầu thức ăn khác nhau'],3],
+['Ở điều kiện thường, nước tồn tại ở thể nào?',['Thể rắn','Thể lỏng','Thể khí','Cả ba thể rắn, lỏng và khí'],1],
+['Đặc điểm nào không phải tính chất của nước?',['Không màu, không mùi, không vị','Có hình dạng nhất định','Chảy từ cao xuống thấp, lan ra mọi phía','Hòa tan được một số chất'],1],
+['Nước từ thể lỏng chuyển thành thể khí gọi là gì?',['Đông đặc','Nóng chảy','Bay hơi','Ngưng tụ'],2],
+['Giọt sương đọng trên lá vào sáng sớm hình thành do hiện tượng nào?',['Bay hơi','Nóng chảy','Ngưng tụ','Đông đặc'],2],
+['Nước ở sông, hồ, biển bay hơi lên cao gặp lạnh sẽ ngưng tụ tạo thành gì?',['Mây','Gió','Bão','Sương mù'],0],
+['Việc làm nào gây ô nhiễm nguồn nước?',['Trồng cây xanh quanh bờ sông','Xả rác và nước thải chưa xử lí xuống sông, hồ','Dùng nước tiết kiệm','Xử lí nước thải trước khi xả'],1],
+['Cách đơn giản, hiệu quả để làm sạch nước uống tại nhà là gì?',['Lọc qua cát sỏi','Phơi ngoài nắng','Đun sôi nước trước khi uống','Để lắng cặn tự nhiên'],2],
+['Việc làm nào thể hiện ý thức tiết kiệm nước?',['Mở vòi liên tục khi đánh răng','Dùng nước rửa rau để tưới cây','Tắm bồn mỗi ngày','Bỏ qua vòi nước đang rò rỉ'],1],
+['Hai thành phần chính của không khí là gì?',['Khí ô-xi và khí các-bô-níc','Khí ni-tơ và khí các-bô-níc','Khí ni-tơ và khí ô-xi','Hơi nước và khí ô-xi'],2],
+['Thành phần nào trong không khí cần thiết cho hô hấp?',['Khí ni-tơ','Khí ô-xi','Khí các-bô-níc','Khói bụi'],1],
+['Bóp nhẹ quả bóng bay rồi thả tay, bóng phồng lại. Điều này chứng tỏ gì?',['Không khí có màu sắc','Không khí có thể bị nén lại và dãn ra','Không khí không có khối lượng','Không khí có mùi thơm'],1],
+['Nguyên nhân chính sinh ra gió là gì?',['Cây cối đung đưa','Không khí chuyển động từ nơi này đến nơi khác do chênh lệch nhiệt độ','Mây bay trên bầu trời','Nước biển dâng cao'],1],
+['Theo đề cương, bão được hình thành khi nào?',['Khi có gió nhẹ trên biển','Khi áp thấp nhiệt đới mạnh lên, sức gió đạt từ cấp 8 trở lên','Khi mưa phùn kéo dài','Khi không khí đứng yên'],1],
+['Gia đình nên làm gì khi dự báo bão sắp đổ bộ?',['Ra ngoài xem gió bão','Chằng chống nhà cửa, tỉa cành cây, dự trữ lương thực và nước sạch','Đứng trú dưới gốc cây','Ra bờ biển ngắm sóng'],1],
+['Phát biểu nào sau đây là sai?',['Nhiệt kế chỉ dùng để đo nhiệt độ cơ thể người','Vật hoặc không khí nóng hơn có nhiệt độ cao hơn','Vật hoặc không khí lạnh hơn có nhiệt độ thấp hơn','Nhiệt độ trung bình cơ thể người khỏe mạnh khoảng 37°C'],0],
+['Chất nào sau đây dẫn nhiệt kém?',['Sắt','Đồng','Nhôm','Nhựa'],3],
+['Âm thanh chỉ truyền qua không khí, không truyền qua chất rắn.',['Đúng','Sai'],1],
+['Âm thanh truyền qua không khí, chất rắn và chất lỏng.',['Đúng','Sai'],0],
+['Âm thanh truyền qua không khí, chất rắn nhưng không truyền qua chất lỏng.',['Đúng','Sai'],1],
+['Âm thanh lan truyền ra xa nguồn phát thì yếu đi.',['Đúng','Sai'],0]
+];
+const essays=[
+['1. Nguyên nhân gây ô nhiễm nguồn nước',['Xả rác thải bừa bãi.','Xả nước thải chưa qua xử lí xuống sông, hồ.','Sử dụng thuốc trừ sâu trong nông nghiệp.','Lũ lụt và một số nguyên nhân khác.']],
+['2. Động vật trao đổi chất với môi trường','Động vật lấy vào khí ô-xi, nước và thức ăn. Động vật thải ra khí các-bô-níc, nước tiểu và các chất cặn bã. Hãy nhớ: môi trường → khí ô-xi, nước, thức ăn → động vật → khí các-bô-níc, nước tiểu, chất cặn bã → môi trường.'],
+['3. Vai trò của ánh sáng đối với sự sống','Ánh sáng rất cần cho sự sống của con người, động vật và thực vật. Hầu hết hoạt động của con người và động vật đều cần ánh sáng. Ánh sáng giúp thực vật quang hợp để lớn lên, ra hoa, kết trái; nhờ đó thực vật cung cấp thức ăn và khí ô-xi cho con người, động vật.'],
+['4. Ba biện pháp phòng tránh thiệt hại do bão','Theo dõi bản tin dự báo thời tiết để chủ động ứng phó. Chằng chống nhà cửa chắc chắn, tỉa bớt cành cây cao gần nhà. Dự trữ nước sạch, lương thực, thực phẩm khô, thuốc men và đèn pin; không ra ngoài đường khi bão đang đổ bộ.'],
+['5. Hai biện pháp chống ô nhiễm tiếng ồn','Đi nhẹ, nói khẽ, không la hét ở nơi công cộng như bệnh viện, trường học hoặc khu dân cư. Trồng cây xanh quanh trường học, nhà ở để giảm tiếng ồn; có thể dùng cửa kính cách âm.']
+];
+let i=0,score=0,selected=Array(qs.length).fill(-1),locked=false;const quiz=document.querySelector('#quiz'),study=document.querySelector('#study'),home=document.querySelector('#home');
+function startQuiz(){home.classList.add('hidden');study.classList.add('hidden');quiz.classList.remove('hidden');i=0;score=0;selected=Array(qs.length).fill(-1);locked=false;renderQ()}
+function renderQ(){const q=qs[i];quiz.innerHTML=`<div class="bar"><span>Trắc nghiệm Khoa học</span><span>Ý ${i+1} / ${qs.length}</span></div><div class="progress"><span style="width:${i/qs.length*100}%"></span></div><h2 class="question">${q[0]}</h2><div class="choices">${q[1].map((a,n)=>`<button class="${selected[i]===n?'selected':''}" onclick="pick(${n})">${q[1].length===2?['??ng','Sai'][n]:['A','B','C','D'][n]}. ${a}</button>`).join('')}</div><div class="feedback" id="feedback">${selected[i]>=0?'Đã chọn. Em có thể đổi lựa chọn trước khi sang ý tiếp theo.':''}</div><div class="footer-actions"><button onclick="backHome()">← Mục ôn tập</button><button class="primary" onclick="nextQ()">${i===qs.length-1?'Xem kết quả':'Ý tiếp theo →'}</button></div>`}
+function pick(n){if(locked)return;selected[i]=n;renderQ()}
+function nextQ(){if(selected[i]<0){document.querySelector('#feedback').textContent='Em chọn một phương án rồi tiếp tục nhé.';return}if(i<qs.length-1){i++;renderQ()}else finish()}
+function finish(){score=selected.reduce((n,a,k)=>n+(a===qs[k][2]?1:0),0);locked=true;quiz.innerHTML=`<div class="result"><div class="eyebrow">Em đã hoàn thành</div><strong>${score} / ${qs.length}</strong><h2>Phần trắc nghiệm</h2><p>Em có thể xem lại nội dung tự luận để học thuộc hoặc làm lại phần trắc nghiệm.</p><div class="actions"><button class="primary" onclick="startQuiz()">↻ Làm lại</button><button class="secondary" onclick="showStudy()">📖 Sang phần tự luận</button><button onclick="backHome()">⌂ Mục ôn tập</button></div></div>`}
+function showStudy(){home.classList.add('hidden');quiz.classList.add('hidden');study.classList.remove('hidden');study.innerHTML=`<div class="bar"><span>Phần II · Tự luận</span><button onclick="backHome()">← Mục ôn tập</button></div><div class="note"><b>Phần này để đọc và học thuộc.</b> Em không cần làm bài hay nộp câu trả lời.</div><div class="studygrid">${essays.map(e=>`<article class="study"><h3>${e[0]}</h3>${Array.isArray(e[1])?`<p>Em có thể học các ý chính sau:</p><ul>${e[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${e[1]}</p>`}</article>`).join('')}</div><div class="actions"><button class="primary" onclick="startQuiz()">📝 Sang phần trắc nghiệm</button></div>`}
+function backHome(){home.classList.remove('hidden');quiz.classList.add('hidden');study.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body>
+</html>
