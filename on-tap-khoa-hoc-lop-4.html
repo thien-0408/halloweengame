@@ -60,7 +60,7 @@ h1 span{color:var(--gold)}
 article{display:flex;flex-direction:column;min-height:425px}
 #tag{display:inline-block;border-radius:12px;background:#ffe4e0;color:#a32b3b;font-weight:800;padding:6px 14px}
 #topic{font-size:15px;color:#466073;font-weight:650}
-#question{font-size:clamp(21px,2.4vw,26px);line-height:1.4;margin:20px 0;outline:none}
+#question{font-size:clamp(21px,2.4vw,26px);line-height:1.4;margin:0;outline:none}
 .enter{animation:enter .25s ease-out}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .choices.long{grid-template-columns:1fr}
@@ -110,7 +110,7 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  .playing .santa{position:static;width:90px}.playing h1{font-size:25px;margin:3px 0}
  .choices{grid-template-columns:1fr;gap:9px}.choice,.long .choice{padding:9px 11px;min-height:0;font-size:16px}
  .choice b{width:31px;line-height:31px}
- #question{margin:15px 0;font-size:20px}article{min-height:0}
+ #question{font-size:20px}article{min-height:0}
  #map{grid-template-columns:repeat(5,1fr)}footer{margin-top:18px;padding-top:16px}
  button{padding:10px 12px;font-size:15px}.note{font-size:16px;padding:12px}
  #topic{font-size:14px}.row{gap:6px}
@@ -122,6 +122,16 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
 .review b{color:#a32b3b}.good b{color:var(--pine)}
 @media(max-width:900px){.card .icon{grid-row:auto}}
 @media(max-width:640px){.card .icon{grid-row:span 2;font-size:46px}.hero p{max-width:59%}.playing h1 br{display:none}}
+.picture{display:block;width:100%}
+.prompt,.study{display:grid;align-items:center;gap:20px}
+.prompt{grid-template-columns:1fr 90px;margin:10px 0 16px}
+.study{grid-template-columns:120px 1fr}
+.study ul{margin:0;padding-left:1.25em}
+@media(max-width:640px){
+ .prompt{grid-template-columns:1fr 56px;gap:8px}
+ .study{display:flow-root}
+ .study .picture{float:right;width:72px;margin-left:12px}
+}
 </style>
 </head>
 <body>
@@ -329,6 +339,72 @@ function celebrate(target,total){
  }
 }
 
+
+// Mỗi hình chỉ minh họa chủ đề, không phụ thuộc vào lựa chọn của học sinh.
+const pictures={
+ water:['#d6f4ff',`
+  <path fill="#46c6f4" d="M50 14C46 26 24 43 24 59a26 26 0 0 0 52 0C76 43 54 26 50 14Z"/>
+  <path stroke="#fff" stroke-width="6" d="M35 52q1-5 7-12"/>
+  <path d="M41 58v3m18-3v3m-14 6q5 6 10 0"/>`],
+ light:['#fff0ba',`
+  <path fill="#ffd14b" d="M39 67C39 56 27 54 27 39a23 23 0 1 1 46 0C73 54 61 56 61 67Z"/>
+  <path d="M46 65V48l-6-6m14 23V48l6-6M12 40h7m62 0h7M18 18l6 6m52 0 6-6"/>
+  <path fill="#78c9de" d="M38 67h24v10l-7 6H45l-7-6Z"/><path d="M39 74h22"/>`],
+ plant:['#dcf6df',`
+  <path fill="#48bf81" d="M50 54Q19 57 16 26Q45 22 50 54Z"/>
+  <path fill="#98df63" d="M50 43Q47 13 84 14Q82 47 50 43Z"/>
+  <path d="M50 63V43l17-15M50 54 32 39"/>
+  <path fill="#ff9063" d="M30 63h40l-6 22H36Z"/><rect x="26" y="57" width="48" height="10" rx="4" fill="#ffbd71"/>`],
+ air:['#d8f6f3',`
+  <path stroke="#157692" stroke-width="6" d="M18 39h35a11 11 0 1 0-11-11M12 51h62a10 10 0 1 0-10-10M26 63h30a10 10 0 1 1-10 10"/>
+  <path fill="#74d881" d="M67 76q5-16 22-11-5 18-22 11Z"/>`],
+ eye:['#e4e8ff',`
+  <path fill="white" d="M10 52Q50 1 90 52Q50 103 10 52Z"/>
+  <circle cx="50" cy="52" r="19" fill="#44c9c7"/><circle cx="50" cy="52" r="10" fill="#204360"/>
+  <circle cx="55" cy="47" r="5" stroke="none" fill="white"/><path d="M50 19v-7M28 25l-5-6m49 6 5-6"/>`],
+ animal:['#ffead4',`
+  <path fill="#ffb85a" d="M20 49 18 17 40 31Q50 28 60 31L82 17 80 49C98 95 2 95 20 49Z"/>
+  <path d="M50 31v10m-10-9 2 6m18-6-2 6M35 51v4m30-4v4M47 58h6l-3 3Z M50 61q-6 9-11 2m11-2q6 9 11 2M26 60l-15-3m15 9-14 4m62-10 15-3m-15 9 14 4"/>`],
+ balloon:['#ffe0e6',`
+  <path d="M50 67c-18 7 14 13-2 22"/><path fill="#fd697a" d="M50 62C22 54 16 13 50 13S78 54 50 62l6 7H44Z"/>
+  <path d="M36 34q0-8 8-10" stroke="white" stroke-width="6"/>`],
+ storm:['#e2e6ff',`
+  <path fill="#9bb7eb" d="M27 56a13 13 0 0 1-1-26 21 21 0 0 1 41 0 14 14 0 1 1 6 26Z"/>
+  <path fill="#ffda52" d="M48 46h16L53 61h9L39 87l6-20H35Z"/>
+  <path stroke="#1a86cb" d="M25 64l-5 10m54-10-5 10"/>`],
+ heat:['#ffe3d8',`
+  <path fill="#fff" d="M35 53V23a10 10 0 0 1 20 0v30a18 18 0 1 1-20 0Z"/>
+  <path stroke="#ed5051" stroke-width="8" d="M45 38v28"/><circle cx="45" cy="68" r="10" stroke="none" fill="#ed5051"/>
+  <path d="M65 25h11M65 36h6M65 47h11"/>`],
+ sound:['#ede3ff',`
+  <path fill="#ae94fb" d="M27 36 53 16v68L27 64Z"/><rect fill="#ffbf42" x="13" y="36" width="17" height="28" rx="4"/>
+  <path stroke="#7553b7" stroke-width="5" d="M63 39q10 11 0 22M72 30q18 20 0 40"/>`],
+ lab:['#d5f3fa',`
+  <path fill="#fff" d="M39 19h22v22L82 73q5 10-7 10H25q-12 0-7-10l21-32Z"/>
+  <path fill="#4cd3bf" d="M29 56Q45 49 53 56T72 58L82 73q5 10-7 10H25q-12 0-7-10Z"/>
+  <path d="M33 18h34M40 29h8M40 38h6"/><circle cx="40" cy="68" r="4" fill="white"/><circle cx="57" cy="73" r="2" fill="white"/>`],
+ book:['#ffedc9',`
+  <path fill="#2bb596" d="M10 30h80v51H10Z"/>
+  <path fill="#fff" d="M50 32Q34 20 15 24v49q19-4 35 6 16-10 35-6V24Q66 20 50 32Z"/>
+  <path d="M50 32v46M24 40l16 3M24 51l16 3M24 62l16 3M60 54l16-3M60 65l16-3"/>
+  <path fill="#f95563" d="M61 26v19l6-6 6 4V23Z"/>`]
+};
+function picture(name){
+ const [color,art]=pictures[name];
+ return `<svg class="picture" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" fill="${color}"/>
+  <g fill="none" stroke="#1c4560" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${art}</g>
+  <path fill="#ffbb28" d="M86 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM13 72l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+ </svg>`;
+}
+
+const quizArt=[
+ 'water','light','plant','air','eye','animal','lab','water','water','plant',
+ 'water','water','lab','water','air','air','balloon','air','storm','storm',
+ 'heat','heat','sound','sound','sound','sound'
+];
+const studyArt=['water','animal','light','storm','sound'];
+document.querySelectorAll('#home .icon').forEach((el,i)=>el.innerHTML=picture(i?'book':'lab'));
 let current,answers;
 function switchView(view){
  for(const id of ['home','study','quiz','result'])$(id).hidden=id!==view;
@@ -344,8 +420,8 @@ $('backLink').onclick=e=>{
  if($('home').hidden){e.preventDefault();backToMenu()}
 };
 function showStudy(){
- $('lessons').innerHTML=essays.map(([title,body])=>
-  `<section class="panel study"><h3>${title}</h3>${Array.isArray(body)?'<ul>'+body.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+body+'</p>'}</section>`
+ $('lessons').innerHTML=essays.map(([title,body],i)=>
+  `<section class="panel study">${picture(studyArt[i])}<div><h3>${title}</h3>${Array.isArray(body)?'<ul>'+body.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+body+'</p>'}</div></section>`
  ).join('');
  switchView('study');
 }
@@ -393,7 +469,8 @@ function show(i){
  const [prompt,options]=qs[i];
  $('tag').textContent='Câu '+(i+1);
  $('topic').textContent=options.length===2?'Đúng hay sai?':'Chọn một đáp án';
- $('content').innerHTML='<h2 id="question" tabindex="-1"></h2><div id="response" role="radiogroup" aria-labelledby="question"></div>';
+ $('content').innerHTML=`<div class="prompt"><h2 id="question" tabindex="-1"></h2>${picture(quizArt[i])}</div>
+  <div id="response" role="radiogroup" aria-labelledby="question"></div>`;
  $('question').textContent=prompt;
  const response=$('response');
  response.className='choices'+(options.some(s=>s.length>22)?' long':'');
