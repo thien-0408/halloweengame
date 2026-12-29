@@ -117,20 +117,68 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
 }
 
 .card .icon{grid-row:span 2;text-align:center;font-size:60px}
-.study{margin:22px 0;line-height:1.7}
-.study h3{margin:0 0 8px;color:var(--pine)}
 .review b{color:#a32b3b}.good b{color:var(--pine)}
 @media(max-width:900px){.card .icon{grid-row:auto}}
 @media(max-width:640px){.card .icon{grid-row:span 2;font-size:46px}.hero p{max-width:59%}.playing h1 br{display:none}}
 .picture{display:block;width:100%}
-.prompt,.study{display:grid;align-items:center;gap:20px}
+.prompt{display:grid;align-items:center;gap:20px}
 .prompt{grid-template-columns:1fr 90px;margin:10px 0 16px}
-.study{grid-template-columns:120px 1fr}
-.study ul{margin:0;padding-left:1.25em}
 @media(max-width:640px){
  .prompt{grid-template-columns:1fr 56px;gap:8px}
- .study{display:flow-root}
- .study .picture{float:right;width:72px;margin-left:12px}
+}
+#topics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#topics button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 2px;font-size:16px}
+#topics .picture{width:40px}
+#topics [aria-current]{color:white;background:var(--pine);border-color:var(--pine)}
+.lessonTools{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;color:var(--pine)}
+#recall{font-size:15px;padding:8px 12px;border-color:#acd6cd}
+#lessonTitle{position:relative;text-align:center;background:#153f60;color:white;padding:14px 20px;font-size:clamp(20px,2.2vw,26px);border-radius:18px;width:fit-content;margin:auto;outline:none;text-wrap:balance}
+#diagram{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:20px;position:relative;margin-top:36px;--line:#79a5ae}
+.idea{position:relative;padding:16px;border-radius:18px;background:#def5ee;color:#075c50}
+.idea:nth-child(2){background:#ffedcd;color:#874913}
+.idea:nth-child(3){background:#e3eeff;color:#224e91}
+.idea:nth-child(4){background:#f3e7ff;color:#70448f}
+.symbol{display:block;font-size:36px;line-height:1.3}
+.idea h3{font-size:19px;line-height:1.3;margin:6px 0}
+.idea p{color:#193c52;line-height:1.5}
+.branches:before,.branches:after,.branches .idea:before{content:"";position:absolute;background:var(--line)}
+.branches:before{height:3px;top:-20px;inset-inline:calc((100% + 20px) / var(--count) / 2 - 10px);border-radius:4px}
+.branches:after,.branches .idea:before{width:3px;height:20px;left:calc(50% - 1.5px);top:-20px}
+.branches:after{top:-36px}
+#diagram.steps,#diagram.exchange{gap:40px;margin-top:24px}
+#diagram.exchange{grid-template-columns:1fr 16% 1fr}
+.animal{align-self:center;text-align:center}
+.animal .picture{max-width:110px;margin:auto}
+.steps .idea+.idea:after,.exchange .idea:after{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-40px;width:40px;text-align:center;color:var(--pine);font-size:29px;font-weight:bold}
+.exchange .idea:first-child:after{left:100%}
+#study footer{margin-top:18px;padding-top:15px}
+@media(max-width:850px){
+ #topics button{flex-direction:column;font-size:14px}
+ #diagram,#diagram.exchange{grid-template-columns:1fr}
+ #diagram.branches{margin:0 0 0 16px;padding:18px 0 0 18px;gap:12px}
+ .branches:before{top:0;bottom:0;left:-1px;width:3px;height:auto}
+ .branches:after{display:none}
+ .branches .idea:before{left:-18px;top:29px;width:18px;height:3px}
+ .branches .idea:last-child:after{content:"";position:absolute;left:-20px;top:32px;bottom:0;width:5px;background:#fffdf6}
+ #lessonTitle{width:100%}
+ .idea{padding:12px;display:grid;grid-template-columns:42px 1fr;column-gap:8px;align-items:center}
+ .symbol{font-size:30px;text-align:center}
+ .idea p{grid-column:1/-1;margin-top:4px;font-size:16px}
+ .animal{display:flex;align-items:center;justify-content:center;gap:10px}
+ .animal .picture{width:62px;margin:0}
+ .steps .idea+.idea:after,.exchange .idea:after,.exchange .idea:first-child:after{content:"↓";left:50%;transform:translateX(-50%);top:-40px;line-height:40px}
+ .exchange .idea:first-child:after{top:100%}
+}
+@media(max-width:540px){
+ #topics{gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #topics button{font-size:12px;line-height:1.2;text-wrap:balance;border-radius:11px;justify-content:start;min-width:0}
+ #topics .picture{width:32px;max-width:100%}
+ .lessonTools,#recall{font-size:13px}
+ .lessonTools{margin:12px 0;gap:6px;flex-wrap:wrap}
+ #recall{padding:8px}
+ #lessonTitle{padding:12px;font-size:19px}
+ .idea h3{font-size:17px}
+ #study footer button{padding:9px;font-size:14px}
 }
 </style>
 </head>
@@ -240,12 +288,22 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  <strong>Trắc nghiệm</strong><span class="desc">26 câu chọn đáp án và đúng sai</span>
  <span class="action">Bắt đầu làm bài <b>→</b></span></button>
  <button class="card" onclick="showStudy()"><span class="icon" aria-hidden="true">📖</span>
- <strong>Tự luận</strong><span class="desc">5 bài đọc để ghi nhớ kiến thức</span>
+ <strong>Tự luận</strong><span class="desc">5 sơ đồ giúp em nhớ ý chính</span>
  <span class="action">Đọc bài ôn tập <b>→</b></span></button>
 </section>
-<section id="study" hidden>
- <div id="lessons"></div>
- <button class="primary" onclick="start()">Làm trắc nghiệm →</button>
+<section id="study" class="panel" hidden>
+ <nav id="topics" aria-label="Chọn bài tự luận"></nav>
+ <div class="lessonTools">
+  <b id="lessonCount"></b>
+  <button id="recall" aria-controls="diagram"></button>
+ </div>
+ <h2 id="lessonTitle" tabindex="-1"></h2>
+ <div id="diagram"></div>
+ <p id="stormNote" class="note" hidden></p>
+ <footer>
+  <button id="previousLesson">← Bài trước</button>
+  <button class="primary" id="nextLesson"></button>
+ </footer>
 </section>
 <div id="quiz" class="layout" hidden>
 <article class="panel">
@@ -300,11 +358,45 @@ const qs=[
 ['Âm thanh lan truyền ra xa nguồn phát thì yếu đi.',['Đúng','Sai'],0]
 ];
 const essays=[
-['1. Nguyên nhân gây ô nhiễm nguồn nước',['Xả rác thải bừa bãi.','Xả nước thải chưa qua xử lí xuống sông, hồ.','Sử dụng thuốc trừ sâu trong nông nghiệp.','Lũ lụt và một số nguyên nhân khác.']],
-['2. Động vật trao đổi chất với môi trường','Động vật lấy vào khí ô-xi, nước và thức ăn. Động vật thải ra khí các-bô-níc, nước tiểu và các chất cặn bã. Hãy nhớ: môi trường → khí ô-xi, nước, thức ăn → động vật → khí các-bô-níc, nước tiểu, chất cặn bã → môi trường.'],
-['3. Vai trò của ánh sáng đối với sự sống','Ánh sáng rất cần cho sự sống của con người, động vật và thực vật. Hầu hết hoạt động của con người và động vật đều cần ánh sáng. Ánh sáng giúp thực vật quang hợp để lớn lên, ra hoa, kết trái; nhờ đó thực vật cung cấp thức ăn và khí ô-xi cho con người, động vật.'],
-['4. Ba biện pháp phòng tránh thiệt hại do bão','Theo dõi bản tin dự báo thời tiết để chủ động ứng phó. Chằng chống nhà cửa chắc chắn, tỉa bớt cành cây cao gần nhà. Dự trữ nước sạch, lương thực, thực phẩm khô, thuốc men và đèn pin; không ra ngoài đường khi bão đang đổ bộ.'],
-['5. Hai biện pháp chống ô nhiễm tiếng ồn','Đi nhẹ, nói khẽ, không la hét ở nơi công cộng như bệnh viện, trường học hoặc khu dân cư. Trồng cây xanh quanh trường học, nhà ở để giảm tiếng ồn; có thể dùng cửa kính cách âm.']
+ {
+  name:'Nguồn nước', art:'water', question:'Vì sao nguồn nước bị ô nhiễm?',
+  ideas:[
+   ['🗑️','Rác thải','Rác vứt bừa bãi có thể trôi xuống ao, hồ và sông.'],
+   ['🏭','Nước thải','Nước thải chưa qua xử lí bị xả thẳng xuống sông, hồ.'],
+   ['🌾','Thuốc trừ sâu','Nước mưa có thể cuốn thuốc trừ sâu từ đồng ruộng vào nguồn nước.'],
+   ['🌊','Lũ lụt','Nước lũ cuốn theo rác và chất bẩn, làm ô nhiễm nguồn nước.']
+  ]
+ },
+ {
+  name:'Động vật', art:'animal', question:'Động vật trao đổi chất với môi trường như thế nào?',
+  type:'exchange', ideas:[
+   ['🌿','Lấy vào từ môi trường','Khí ô-xi, nước và thức ăn.'],
+   ['🍂','Thải ra môi trường','Khí các-bô-níc, nước tiểu và các chất cặn bã.']
+  ]
+ },
+ {
+  name:'Ánh sáng', art:'light', question:'Ánh sáng có vai trò gì đối với sự sống?',
+  ideas:[
+   ['🧒','Con người','Hầu hết hoạt động của con người, như học tập và làm việc, đều cần ánh sáng.'],
+   ['🐦','Động vật','Động vật cần ánh sáng cho phần lớn hoạt động như di chuyển và tìm thức ăn.'],
+   ['🌱','Thực vật','Nhờ ánh sáng, cây quang hợp, lớn lên, ra hoa và kết trái. Cây cung cấp thức ăn và khí ô-xi cho người và động vật.']
+  ]
+ },
+ {
+  name:'Phòng bão', art:'storm', question:'Ba việc giúp giảm thiệt hại do bão là gì?',
+  type:'steps', ideas:[
+   ['📻','Theo dõi dự báo','Nghe bản tin thời tiết để biết khi nào bão đến và chủ động ứng phó.'],
+   ['🏠','Gia cố nhà cửa','Trước khi bão đến, người lớn chằng chống nhà cửa và tỉa bớt cành cây cao gần nhà.'],
+   ['🎒','Chuẩn bị đồ dùng','Gia đình dự trữ nước sạch, lương thực, thực phẩm khô, thuốc men và đèn pin.']
+  ], note:'Khi bão đang đổ bộ, em không ra ngoài đường.'
+ },
+ {
+  name:'Tiếng ồn', art:'sound', question:'Em có thể làm gì để chống ô nhiễm tiếng ồn?',
+  ideas:[
+   ['🤫','Giảm tiếng ồn tại nguồn','Đi nhẹ, nói khẽ, không la hét ở bệnh viện, trường học và khu dân cư.'],
+   ['🌳','Ngăn tiếng ồn truyền đến','Trồng cây xanh quanh trường học, nhà ở. Có thể dùng cửa kính cách âm.']
+  ]
+ }
 ];
 const $=id=>document.getElementById(id);
 const sky=document.querySelector('.sky');
@@ -403,7 +495,6 @@ const quizArt=[
  'water','water','lab','water','air','air','balloon','air','storm','storm',
  'heat','heat','sound','sound','sound','sound'
 ];
-const studyArt=['water','animal','light','storm','sound'];
 document.querySelectorAll('#home .icon').forEach((el,i)=>el.innerHTML=picture(i?'book':'lab'));
 let current,answers;
 function switchView(view){
@@ -419,12 +510,55 @@ function backToMenu(){
 $('backLink').onclick=e=>{
  if($('home').hidden){e.preventDefault();backToMenu()}
 };
+let lessonIndex=0;
+essays.forEach(({name,art},i)=>{
+ const button=document.createElement('button');
+ button.innerHTML=picture(art)+'<span>'+name+'</span>';
+ button.onclick=()=>openLesson(i);
+ $('topics').append(button);
+});
 function showStudy(){
- $('lessons').innerHTML=essays.map(([title,body],i)=>
-  `<section class="panel study">${picture(studyArt[i])}<div><h3>${title}</h3>${Array.isArray(body)?'<ul>'+body.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+body+'</p>'}</div></section>`
- ).join('');
  switchView('study');
+ openLesson(0);
 }
+function openLesson(i){
+ lessonIndex=i;
+ const {question,ideas,type='branches',note,art}=essays[i];
+ [...$('topics').children].forEach((button,n)=>{
+  if(i===n)button.setAttribute('aria-current','step');
+  else button.removeAttribute('aria-current');
+ });
+ $('lessonCount').textContent='Tự luận · Bài '+(i+1)+' / '+essays.length;
+ $('lessonTitle').textContent=question;
+ const diagram=$('diagram');
+ diagram.className=type;
+ diagram.style.setProperty('--count',ideas.length);
+ const cards=ideas.map(([icon,key,detail],n)=>`
+  <div class="idea">
+   <span class="symbol" aria-hidden="true">${icon}</span>
+   <h3>${type==='steps'?(n+1)+'. ':''}${key}</h3>
+   <p>${detail}</p>
+  </div>`);
+ diagram.innerHTML=type==='exchange'
+  ?cards.join('<div class="animal">'+picture(art)+'<b>Động vật</b></div>')
+  :cards.join('');
+ $('stormNote').hidden=!note;
+ $('stormNote').textContent=note||'';
+ $('previousLesson').disabled=i===0;
+ $('nextLesson').textContent=i===essays.length-1?'Làm trắc nghiệm →':'Bài tiếp →';
+ setRecall(false);
+ window.scrollTo(0,0);
+ $('lessonTitle').focus({preventScroll:true});
+}
+function setRecall(active){
+ $('recall').textContent=active?'Hiện lời giải thích':'Ẩn chi tiết để tự kể';
+ $('diagram').querySelectorAll('p').forEach(p=>p.hidden=active);
+}
+$('recall').onclick=()=>setRecall(!$('diagram').querySelector('p').hidden);
+$('previousLesson').onclick=()=>openLesson(lessonIndex-1);
+$('nextLesson').onclick=()=>lessonIndex===essays.length-1?start():openLesson(lessonIndex+1);
+if(location.hash==='#tu-luan')showStudy();
+
 function start(){
  answers=qs.map(()=>-1);
  switchView('quiz');
