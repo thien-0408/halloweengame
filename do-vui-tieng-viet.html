@@ -17,6 +17,8 @@
 <div id="snow" aria-hidden="true"></div>
 <header><button onclick="location.href='index.html#tro-choi'">⌂ Trang đầu</button><button id="fx" onclick="effects()">✨ Hiệu ứng bật</button></header>
 <main id="app"></main>
+<script src="assets/vendor/animejs/anime.min.js"></script>
+<script src="assets/animations.js"></script>
 <script>
 const questions=[
 ['Con vật','🐘','Con gì tai to như cái quạt, có chiếc vòi dài và thích ăn mía?','Con voi',['Con voi','Con hươu','Con ngựa','Con gấu']],
@@ -51,17 +53,27 @@ const questions=[
 ['Đồ vật','🎒','Vật gì em đeo sau lưng để đựng sách vở đến trường?','Ba lô',['Ba lô','Cặp tóc','Túi giấy','Hộp bút']]
 ];
 let order=[],i=0,score=0,fx=false;const app=document.querySelector('#app');
-function effects(enabled=!fx){fx=enabled;document.querySelector('#fx').textContent=fx?'❄️ Tuyết đang rơi · Tắt':'❄️ Tuyết đã tắt · Bật';document.querySelector('#snow').hidden=!fx}
+function effects(enabled=!fx){fx=enabled;window.studyMotion?.enable(fx);document.querySelector('#fx').textContent=fx?'❄️ Tắt hiệu ứng':'❄️ Bật hiệu ứng';document.querySelector('#snow').hidden=!fx}
 function home(){app.innerHTML='<section class="card"><div class="eyebrow">✦ Đố vui tiếng Việt ✦</div><h1>Đuổi hình<br>bắt chữ!</h1><div class="emoji">🦊 🍓 🎒</div><p>30 câu vui về con vật, trái cây và đồ vật quen thuộc. Đọc gợi ý, chọn đáp án rồi xem mình đoán đúng bao nhiêu nhé!</p><button class="primary" onclick="start()">▶ Bắt đầu chơi</button></section>'}
 function start(){order=questions.map((_,n)=>n);for(let j=order.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}i=0;score=0;show()}
-function show(){let q=questions[order[i]],opts=[...q[4]];for(let j=opts.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[opts[j],opts[k]]=[opts[k],opts[j]]}app.innerHTML=`<section class="card"><div class="row"><span>${q[0]} ${q[1]}</span><span>Câu ${i+1} / 30</span></div><div class="progress"><span style="width:${(i/30)*100}%"></span></div><h2>${q[2]}</h2><div class="choices">${opts.map(x=>`<button onclick="answer(this)">${x}</button>`).join('')}</div><p class="hint" id="hint" aria-live="polite"></p><button id="next" class="primary" hidden onclick="advance()">Câu tiếp →</button></section>`}
+function show(){
+ window.studyMotion?.stop();
+ let q=questions[order[i]],opts=[...q[4]];for(let j=opts.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[opts[j],opts[k]]=[opts[k],opts[j]]}app.innerHTML=`<section class="card"><div class="row"><span>${q[0]} ${q[1]}</span><span>Câu ${i+1} / 30</span></div><div class="progress"><span style="width:${(i/30)*100}%"></span></div><h2>${q[2]}</h2><div class="choices">${opts.map(x=>`<button onclick="answer(this)">${x}</button>`).join('')}</div><p class="hint" id="hint" aria-live="polite"></p><button id="next" class="primary" hidden onclick="advance()">Câu tiếp →</button></section>`
+ window.studyMotion?.reveal('#app h2, #app .choices');
+}
 function answer(btn){
  if(btn.disabled)return;
  const x=btn.textContent;
  document.querySelector('.progress span').style.width=(i+1)/questions.length*100+'%';
- document.querySelectorAll('.choices button').forEach(b=>b.disabled=true);let q=questions[order[i]],ok=x===q[3];if(ok){score++;btn.classList.add('correct');document.querySelector('#hint').textContent='🎉 Chính xác! Giỏi quá!'}else{btn.classList.add('wrong');document.querySelector('#hint').textContent='🌟 Chưa đúng, mình thử câu tiếp theo nhé!'}document.querySelector('#next').hidden=false;document.querySelector('#next').textContent=i===29?'Xem kết quả →':'Câu tiếp →'}
+ document.querySelectorAll('.choices button').forEach(b=>b.disabled=true);let q=questions[order[i]],ok=x===q[3];if(ok){score++;btn.classList.add('correct');document.querySelector('#hint').textContent='🎉 Chính xác! Giỏi quá!'}else{btn.classList.add('wrong');document.querySelector('#hint').textContent='🌟 Chưa đúng, mình thử câu tiếp theo nhé!'}document.querySelector('#next').hidden=false;document.querySelector('#next').textContent=i===29?'Xem kết quả →':'Câu tiếp →'
+ window.studyMotion?.pop('#hint');
+}
 function advance(){if(i<29){i++;show()}else finish()}
-function finish(){app.innerHTML=`<section class="card"><div class="eyebrow">Hoàn thành rồi!</div><div class="emoji">${score>=24?'🏆':'🎈'}</div><h1>${score} / 30</h1><p>Em đã trả lời đúng ${score} câu. ${score>=24?'Tuyệt vời, em quan sát thật tinh mắt!':'Cảm ơn em đã chơi. Thử lại để khám phá thêm nhé!'}</p><button class="primary" onclick="start()">↻ Chơi lại</button></section>`}
+function finish(){
+ window.studyMotion?.stop();
+ app.innerHTML=`<section class="card"><div class="eyebrow">Hoàn thành rồi!</div><div class="emoji">${score>=24?'🏆':'🎈'}</div><h1>${score} / 30</h1><p>Em đã trả lời đúng ${score} câu. ${score>=24?'Tuyệt vời, em quan sát thật tinh mắt!':'Cảm ơn em đã chơi. Thử lại để khám phá thêm nhé!'}</p><button class="primary" onclick="start()">↻ Chơi lại</button></section>`
+ window.studyMotion?.pop('#app .emoji');
+}
 const snow=document.querySelector('#snow');for(let n=0;n<48;n++){let f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.setProperty('--duration',(6+Math.random()*9)+'s');f.style.setProperty('--delay',(-Math.random()*14)+'s');f.style.setProperty('--size',(3+Math.random()*5)+'px');snow.append(f)}
 effects(!matchMedia('(prefers-reduced-motion: reduce)').matches);home();
 </script>

@@ -31,4 +31,19 @@
 <a class="card" href="do-vui-tieng-viet.html"><div class="card-top"><span class="icon" aria-hidden="true">🧩</span><span class="tag">Đố vui · Tiếng Việt</span></div><h3>Đuổi hình bắt chữ</h3><p>Thử tài đoán 30 con vật, trái cây và đồ vật quen thuộc.</p><span class="go">Chơi ngay →</span></a>
 <a class="card" href="giang-sinh.html"><div class="card-top"><span class="icon" aria-hidden="true">🎁</span><span class="tag">Đố vui · Giáng sinh</span></div><h3>Hộp quà bí mật</h3><p>Cùng khám phá những câu đố vui mùa Giáng sinh.</p><span class="go">Chơi ngay →</span></a>
 </div></section></main><footer class="footer">Chúc em học vui và khám phá thật nhiều điều mới! ✨</footer>
+<script src="assets/vendor/animejs/anime.min.js"></script>
+<script src="assets/animations.js"></script>
+<script>
+window.studyMotion?.reveal('.hero h1, .hero p, .hero-art span:first-child, .hero-art span:last-child');
+if ('IntersectionObserver' in window) {
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting)continue;
+   observer.unobserve(target);
+   window.studyMotion?.pop('#'+target.id+' .icon');
+  }
+ });
+ document.querySelectorAll('.section').forEach(section=>observer.observe(section));
+}
+</script>
 </body></html>

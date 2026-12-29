@@ -328,6 +328,8 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  <div class="panel" id="results"></div>
 </section>
 </main>
+<script src="assets/vendor/animejs/anime.min.js"></script>
+<script src="assets/animations.js"></script>
 <script>
 const qs=[
 ['Ý nào nêu đầy đủ tính chất của nước?',['Nước không màu, không mùi, không vị và có hình dạng nhất định.','Nước không màu, không mùi, có vị và chảy từ cao xuống thấp.','Nước không màu, không mùi, không vị, chảy từ cao xuống thấp, lan ra mọi phía, thấm qua một số vật và hòa tan một số chất.','Nước có màu sắc, có hình dạng nhất định và không hòa tan chất nào.'],2],
@@ -409,6 +411,7 @@ for(let i=0;i<70;i++){
  sky.append(flake);
 }
 function motion(off){
+ window.studyMotion?.enable(!off);
  document.body.classList.toggle('paused',off);
  $('motion').textContent=off?'❄ Bật hiệu ứng':'❄ Tắt hiệu ứng';
 }
@@ -498,6 +501,7 @@ const quizArt=[
 document.querySelectorAll('#home .icon').forEach((el,i)=>el.innerHTML=picture(i?'book':'lab'));
 let current,answers;
 function switchView(view){
+ window.studyMotion?.stop();
  for(const id of ['home','study','quiz','result'])$(id).hidden=id!==view;
  document.body.classList.toggle('playing',view!=='home');
  $('backLink').textContent=view==='home'?'← Góc học tập':'← Chọn phần';
@@ -522,6 +526,7 @@ function showStudy(){
  openLesson(0);
 }
 function openLesson(i){
+ window.studyMotion?.stop();
  lessonIndex=i;
  const {question,ideas,type='branches',note,art}=essays[i];
  [...$('topics').children].forEach((button,n)=>{
@@ -547,6 +552,7 @@ function openLesson(i){
  $('previousLesson').disabled=i===0;
  $('nextLesson').textContent=i===essays.length-1?'Làm trắc nghiệm →':'Bài tiếp →';
  setRecall(false);
+ window.studyMotion?.reveal('#lessonTitle, #diagram > *',type==='branches'?80:140);
  window.scrollTo(0,0);
  $('lessonTitle').focus({preventScroll:true});
 }
@@ -554,10 +560,16 @@ function setRecall(active){
  $('recall').textContent=active?'Hiện lời giải thích':'Ẩn chi tiết để tự kể';
  $('diagram').querySelectorAll('p').forEach(p=>p.hidden=active);
 }
-$('recall').onclick=()=>setRecall(!$('diagram').querySelector('p').hidden);
+$('recall').onclick=()=>{
+ window.studyMotion?.stop();
+ const hide=!$('diagram').querySelector('p').hidden;
+ setRecall(hide);
+ if(!hide)window.studyMotion?.reveal('#diagram p',85);
+};
 $('previousLesson').onclick=()=>openLesson(lessonIndex-1);
 $('nextLesson').onclick=()=>lessonIndex===essays.length-1?start():openLesson(lessonIndex+1);
 if(location.hash==='#tu-luan')showStudy();
+else window.studyMotion?.pop('#home .icon');
 
 function start(){
  answers=qs.map(()=>-1);
@@ -599,6 +611,7 @@ function record(i,answer,target){
 }
 
 function show(i){
+ window.studyMotion?.stop();
  current=i;
  const [prompt,options]=qs[i];
  $('tag').textContent='Câu '+(i+1);
@@ -619,6 +632,7 @@ function show(i){
   response.append(label);
  });
  update();
+ window.studyMotion?.reveal('.prompt, #response',45);
  $('question').focus({preventScroll:true});
  const card=document.querySelector('article');
  const rect=card.getBoundingClientRect();
@@ -653,6 +667,7 @@ function finish(){
  });
  $('resultTitle').focus({preventScroll:true});
  window.scrollTo(0,0);
+ window.studyMotion?.pop('#score');
  celebrate($('score'),32);
 }
 </script>
