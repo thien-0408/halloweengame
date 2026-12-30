@@ -137,19 +137,18 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
 .idea{position:relative;padding:16px;border-radius:18px;background:#def5ee;color:#075c50}
 .idea:nth-child(2){background:#ffedcd;color:#874913}
 .idea:nth-child(3){background:#e3eeff;color:#224e91}
-.idea:nth-child(4){background:#f3e7ff;color:#70448f}
-.symbol{display:block;font-size:36px;line-height:1.3}
+.caption{grid-column:1/-1;text-align:center}
 .idea h3{font-size:19px;line-height:1.3;margin:6px 0}
 .idea p{color:#193c52;line-height:1.5}
 .branches:before,.branches:after,.branches .idea:before{content:"";position:absolute;background:var(--line)}
 .branches:before{height:3px;top:-20px;inset-inline:calc((100% + 20px) / var(--count) / 2 - 10px);border-radius:4px}
 .branches:after,.branches .idea:before{width:3px;height:20px;left:calc(50% - 1.5px);top:-20px}
 .branches:after{top:-36px}
-#diagram.steps,#diagram.exchange{gap:40px;margin-top:24px}
+#diagram.exchange{gap:40px;margin-top:24px}
 #diagram.exchange{grid-template-columns:1fr 16% 1fr}
 .animal{align-self:center;text-align:center}
 .animal .picture{max-width:110px;margin:auto}
-.steps .idea+.idea:after,.exchange .idea:after{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-40px;width:40px;text-align:center;color:var(--pine);font-size:29px;font-weight:bold}
+.exchange .idea:after{content:"→";position:absolute;top:50%;transform:translateY(-50%);left:-40px;width:40px;text-align:center;color:var(--pine);font-size:29px;font-weight:bold}
 .exchange .idea:first-child:after{left:100%}
 #study footer{margin-top:18px;padding-top:15px}
 @media(max-width:850px){
@@ -161,12 +160,11 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  .branches .idea:before{left:-18px;top:29px;width:18px;height:3px}
  .branches .idea:last-child:after{content:"";position:absolute;left:-20px;top:32px;bottom:0;width:5px;background:#fffdf6}
  #lessonTitle{width:100%}
- .idea{padding:12px;display:grid;grid-template-columns:42px 1fr;column-gap:8px;align-items:center}
- .symbol{font-size:30px;text-align:center}
+ .idea{padding:12px}
  .idea p{grid-column:1/-1;margin-top:4px;font-size:16px}
  .animal{display:flex;align-items:center;justify-content:center;gap:10px}
  .animal .picture{width:62px;margin:0}
- .steps .idea+.idea:after,.exchange .idea:after,.exchange .idea:first-child:after{content:"↓";left:50%;transform:translateX(-50%);top:-40px;line-height:40px}
+ .exchange .idea:after,.exchange .idea:first-child:after{content:"↓";left:50%;transform:translateX(-50%);top:-40px;line-height:40px}
  .exchange .idea:first-child:after{top:100%}
 }
 @media(max-width:540px){
@@ -288,7 +286,7 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  <strong>Trắc nghiệm</strong><span class="desc">26 câu chọn đáp án và đúng sai</span>
  <span class="action">Bắt đầu làm bài <b>→</b></span></button>
  <button class="card" onclick="showStudy()"><span class="icon" aria-hidden="true">📖</span>
- <strong>Tự luận</strong><span class="desc">5 sơ đồ giúp em nhớ ý chính</span>
+ <strong>Tự luận</strong><span class="desc">5 câu theo đề cương lớp 4A3</span>
  <span class="action">Đọc bài ôn tập <b>→</b></span></button>
 </section>
 <section id="study" class="panel" hidden>
@@ -299,7 +297,6 @@ progress::-webkit-progress-value{background:repeating-linear-gradient(-45deg,#07
  </div>
  <h2 id="lessonTitle" tabindex="-1"></h2>
  <div id="diagram"></div>
- <p id="stormNote" class="note" hidden></p>
  <footer>
   <button id="previousLesson">← Bài trước</button>
   <button class="primary" id="nextLesson"></button>
@@ -361,44 +358,41 @@ const qs=[
 ];
 const essays=[
  {
-  name:'Nguồn nước', art:'water', question:'Vì sao nguồn nước bị ô nhiễm?',
-  ideas:[
-   ['🗑️','Rác thải','Rác vứt bừa bãi có thể trôi xuống ao, hồ và sông.'],
-   ['🏭','Nước thải','Nước thải chưa qua xử lí bị xả thẳng xuống sông, hồ.'],
-   ['🌾','Thuốc trừ sâu','Nước mưa có thể cuốn thuốc trừ sâu từ đồng ruộng vào nguồn nước.'],
-   ['🌊','Lũ lụt','Nước lũ cuốn theo rác và chất bẩn, làm ô nhiễm nguồn nước.']
+  name:'Nguồn nước', art:'water', question:'Câu 1. Em hãy nêu những nguyên nhân gây ô nhiễm nguồn nước?',
+  answers:[
+   '- Xả rác thải bừa bãi; xả nước thải chưa qua xử lí xuống sông, hồ…; sử dụng thuốc trừ sâu trong nông nghiệp; lũ lụt, …'
   ]
  },
  {
-  name:'Động vật', art:'animal', question:'Động vật trao đổi chất với môi trường như thế nào?',
-  type:'exchange', ideas:[
-   ['🌿','Lấy vào từ môi trường','Khí ô-xi, nước và thức ăn.'],
-   ['🍂','Thải ra môi trường','Khí các-bô-níc, nước tiểu và các chất cặn bã.']
+  name:'Động vật', art:'animal', question:'Câu 2. Hoàn thành sơ đồ thể hiện sự trao đổi không khí, nước, thức ăn của động vật với môi trường:',
+  exchange:{
+   intake:['Thức ăn', 'Nước', 'Khí ô-xi'],
+   output:['Khí các-bô-níc', 'Nước tiểu', 'Các chất cặn bã'],
+   caption:'Sơ đồ: Động vật trao đổi các chất với môi trường'
+  }
+ },
+ {
+  name:'Ánh sáng', art:'light', question:'Câu 3. Ánh sáng có vai trò như thế nào đối với sự sống của con người, động vật và thực vật?',
+  answers:[
+   '- Ánh sáng rất cần cho sự sống của con người, động vật và thực vật. Hầu hết các hoạt động của động vật và con người đều cần ánh sáng.',
+   '- Ánh sáng giúp thực vật thực hiện quá trình quang hợp để lớn lên, ra hoa, kết trái, từ đó cung cấp thức ăn và khí ô-xi cho con người và động vật.'
   ]
  },
  {
-  name:'Ánh sáng', art:'light', question:'Ánh sáng có vai trò gì đối với sự sống?',
-  ideas:[
-   ['🧒','Con người','Hầu hết hoạt động của con người, như học tập và làm việc, đều cần ánh sáng.'],
-   ['🐦','Động vật','Động vật cần ánh sáng cho phần lớn hoạt động như di chuyển và tìm thức ăn.'],
-   ['🌱','Thực vật','Nhờ ánh sáng, cây quang hợp, lớn lên, ra hoa và kết trái. Cây cung cấp thức ăn và khí ô-xi cho người và động vật.']
+  name:'Phòng bão', art:'storm', question:'Câu 4. Trình bày 3 biện pháp phòng tránh thiệt hại do bão gây ra đối với gia đình em.',
+  answers:[
+   '- Thường xuyên theo dõi bản tin dự báo thời tiết để chủ động ứng phó.',
+   '- Chằng chống nhà cửa chắc chắn, cắt tỉa bớt cành cây cao gần nhà để tránh gãy đổ.',
+   '- Dự trữ đầy đủ nước sạch, lương thực, thực phẩm khô, thuốc men và đèn pin; tuyệt đối không ra ngoài đường khi bão đang đổ bộ.'
   ]
  },
  {
-  name:'Phòng bão', art:'storm', question:'Ba việc giúp giảm thiệt hại do bão là gì?',
-  type:'steps', ideas:[
-   ['📻','Theo dõi dự báo','Nghe bản tin thời tiết để biết khi nào bão đến và chủ động ứng phó.'],
-   ['🏠','Gia cố nhà cửa','Trước khi bão đến, người lớn chằng chống nhà cửa và tỉa bớt cành cây cao gần nhà.'],
-   ['🎒','Chuẩn bị đồ dùng','Gia đình dự trữ nước sạch, lương thực, thực phẩm khô, thuốc men và đèn pin.']
-  ], note:'Khi bão đang đổ bộ, em không ra ngoài đường.'
- },
- {
-  name:'Tiếng ồn', art:'sound', question:'Em có thể làm gì để chống ô nhiễm tiếng ồn?',
-  ideas:[
-   ['🤫','Giảm tiếng ồn tại nguồn','Đi nhẹ, nói khẽ, không la hét ở bệnh viện, trường học và khu dân cư.'],
-   ['🌳','Ngăn tiếng ồn truyền đến','Trồng cây xanh quanh trường học, nhà ở. Có thể dùng cửa kính cách âm.']
+  name:'Tiếng ồn', art:'sound', question:'Câu 5. Nêu 2 biện pháp chống ô nhiễm tiếng ồn ở nơi công cộng hoặc khu dân cư.',
+  answers:[
+   '- Đi nhẹ, nói khẽ, không la hét ầm ĩ ở nơi công cộng như bệnh viện, trường học hoặc khu dân cư.',
+   '- Trồng nhiều cây xanh xung quanh trường học, nhà ở để ngăn chặn và làm giảm tiếng ồn; sử dụng cửa kính để cách âm.'
   ]
- }
+ },
 ];
 const $=id=>document.getElementById(id);
 const sky=document.querySelector('.sky');
@@ -528,43 +522,41 @@ function showStudy(){
 function openLesson(i){
  window.studyMotion?.stop();
  lessonIndex=i;
- const {question,ideas,type='branches',note,art}=essays[i];
+ const {question,answers,exchange,art}=essays[i];
  [...$('topics').children].forEach((button,n)=>{
   if(i===n)button.setAttribute('aria-current','step');
   else button.removeAttribute('aria-current');
  });
- $('lessonCount').textContent='Tự luận · Bài '+(i+1)+' / '+essays.length;
+ $('lessonCount').textContent='PHẦN II: TỰ LUẬN · '+(i+1)+' / '+essays.length;
  $('lessonTitle').textContent=question;
  const diagram=$('diagram');
- diagram.className=type;
- diagram.style.setProperty('--count',ideas.length);
- const cards=ideas.map(([icon,key,detail],n)=>`
-  <div class="idea">
-   <span class="symbol" aria-hidden="true">${icon}</span>
-   <h3>${type==='steps'?(n+1)+'. ':''}${key}</h3>
-   <p>${detail}</p>
-  </div>`);
- diagram.innerHTML=type==='exchange'
-  ?cards.join('<div class="animal">'+picture(art)+'<b>Động vật</b></div>')
-  :cards.join('');
- $('stormNote').hidden=!note;
- $('stormNote').textContent=note||'';
+ diagram.className=exchange?'exchange':'branches';
+ if(exchange){
+  diagram.innerHTML=`
+   <div class="idea"><h3>Lấy vào</h3><p>${exchange.intake.join('<br>')}</p></div>
+   <div class="animal">${picture(art)}<b>Động vật</b></div>
+   <div class="idea"><h3>Thải ra</h3><p>${exchange.output.join('<br>')}</p></div>
+   <b class="caption">${exchange.caption}</b>`;
+ }else{
+  diagram.style.setProperty('--count',answers.length);
+  diagram.innerHTML=answers.map(text=>`<div class="idea"><p>${text}</p></div>`).join('');
+ }
  $('previousLesson').disabled=i===0;
  $('nextLesson').textContent=i===essays.length-1?'Làm trắc nghiệm →':'Bài tiếp →';
  setRecall(false);
- window.studyMotion?.reveal('#lessonTitle, #diagram > *',type==='branches'?80:140);
+ window.studyMotion?.reveal('#lessonTitle, #diagram > *',exchange?140:80);
  window.scrollTo(0,0);
  $('lessonTitle').focus({preventScroll:true});
 }
 function setRecall(active){
- $('recall').textContent=active?'Hiện lời giải thích':'Ẩn chi tiết để tự kể';
- $('diagram').querySelectorAll('p').forEach(p=>p.hidden=active);
+ $('recall').textContent=active?'Hiện câu trả lời':'Ẩn câu trả lời';
+ $('recall').setAttribute('aria-expanded',String(!active));
+ $('diagram').hidden=active;
 }
 $('recall').onclick=()=>{
  window.studyMotion?.stop();
- const hide=!$('diagram').querySelector('p').hidden;
- setRecall(hide);
- if(!hide)window.studyMotion?.reveal('#diagram p',85);
+ setRecall(!$('diagram').hidden);
+ if(!$('diagram').hidden)window.studyMotion?.reveal('#diagram > *',85);
 };
 $('previousLesson').onclick=()=>openLesson(lessonIndex-1);
 $('nextLesson').onclick=()=>lessonIndex===essays.length-1?start():openLesson(lessonIndex+1);
