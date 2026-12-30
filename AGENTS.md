@@ -2,6 +2,10 @@
 
 Áp dụng cho `on-tap-hki-toan-anh.html`, mục tương ứng trên `index.html` và các bài mới dựa trên mẫu này. Giữ nguyên các bài gốc khi bổ sung bài mới. Nếu yêu cầu thay đổi, làm theo chỉ dẫn mới nhất của người dùng và cập nhật tài liệu này.
 
+## Bài luyện Toán riêng
+
+`luyen-toan-tong-hieu.html` có thẻ riêng trong `#on-tap`. Bài chỉ có môn Toán, gồm 12 câu tổng và hiệu, 9 câu toán có lời văn theo dạng câu 27–34 và 4 câu tìm thế kỉ. Dùng nút **Về đầu bài** thay cho **Đổi môn**. Giữ nguyên 67 câu của bài hai môn.
+
 ## Trang chủ và chọn môn
 
 - Dùng `index.html` gốc làm trang chủ. Đặt thẻ **Ôn tập Toán và Tiếng Anh** trong mục **Ôn tập & kiểm tra** (`#on-tap`), liên kết bằng đường dẫn tương đối tới `on-tap-hki-toan-anh.html`. Kiểm tra số hoạt động nếu thêm hoặc bớt thẻ.
