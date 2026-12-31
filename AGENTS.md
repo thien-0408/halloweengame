@@ -9,6 +9,7 @@
 ## Đề cương 31-12
 
 - Ba trang Công nghệ, Tin học, Lịch sử và Địa lí dùng chung `assets/de-cuong-4.css` và `assets/de-cuong-4.js`. Giữ hai chế độ **Học bài** và **Làm bài**, ghi số câu gốc bên cạnh từng thẻ và câu luyện.
+- Ba môn này dùng cảnh tương tác trong `assets/kham-pha-4.js` thay cho chủ đề Giáng sinh. Công nghệ dùng khu vườn, Tin học dùng máy tính và rô-bốt, Lịch sử và Địa lí dùng cảnh di tích và địa hình. Giữ nút hiệu ứng và giảm chuyển động. Chỉ mở minh họa đáp án trong phần Học bài.
 - Công nghệ có 18 câu (19 ý), Tin học có 15 câu (16 ý). Lịch sử và Địa lí có 23 câu trắc nghiệm và 5 câu tự luận (33 ý). Phần học cho phép tự viết và xem câu trả lời. Phần luyện chấm từng ý, không hiện đáp án ở kết quả.
 - Giữ ảnh, tệp ZIP và ghi chú đối chiếu trong `31-12/` ở máy. Chờ người dùng duyệt ba bài trước khi triển khai.
 
