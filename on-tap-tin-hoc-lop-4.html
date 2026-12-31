@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Tin học lớp 4 · Học kì I</title>
+<link rel="stylesheet" href="assets/de-cuong-4.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="index.html#on-tap" id="backLink">← Góc học tập</a><button id="motion"></button></nav>
+<header class="hero">
+ <div><div class="kicker">Lớp 4 · Học kì I</div>
+ <h1 id="title">Tin học</h1>
+ <p>Máy tính, gõ phím, quản lí tệp và sử dụng phần mềm an toàn.</p></div>
+</header>
+<div class="grid" id="home">
+ <button class="card" id="learn">
+  <span class="icon" aria-hidden="true">💻</span>
+  <strong>Học bài</strong><span class="desc">Đề cương gồm 15 câu. Tự trả lời rồi mở thẻ để kiểm tra.</span>
+  <span class="action">Mở thẻ ôn tập<b>→</b></span>
+ </button>
+ <button class="card" id="test">
+  <span class="icon" aria-hidden="true">📝</span>
+  <strong>Làm bài</strong><span class="desc">16 câu luyện tập. Chọn đáp án và nộp bài để xem điểm.</span>
+  <span class="action">Bắt đầu làm bài<b>→</b></span>
+ </button>
+</div>
+</main>
+<script>
+const items=[
+ {"ref":"1","prompt":"Nhóm thiết bị nào thuộc phần cứng của máy tính?","key":"Màn hình, chuột, loa","distractors":["Word, chuột, loa","Bàn phím, Windows, màn hình","Màn hình, Word, Windows"]},
+ {"ref":"2","prompt":"Khi gõ hàng phím số, hai ngón trỏ có vị trí xuất phát ở những phím nào trên hàng phím cơ sở?","key":"F và J","distractors":["A và L","D và K","G và H"]},
+ {"ref":"3","prompt":"Thông tin dạng nào trên trang web giúp em chuyển nhanh sang một trang web khác khi nháy chuột vào?","key":"Siêu liên kết (Hyperlink)","distractors":["Một đoạn chữ thường không gắn liên kết","Dòng tiêu đề không gắn liên kết","Một bức ảnh không gắn liên kết"]},
+ {"ref":"4","prompt":"Việc cố tình truy cập các trang web không phù hợp với lứa tuổi có thể dẫn đến tác hại nào?","key":"Bị lừa đảo, tiếp cận thông tin lệch lạc và lãng phí thời gian.","distractors":["Chỉ làm thay đổi độ sáng của màn hình.","Chỉ làm thay đổi kiểu gõ tiếng Việt.","Chỉ khiến chuột máy tính di chuyển chậm hơn."]},
+ {"ref":"5","prompt":"Trong máy tính, các tệp và thư mục được tổ chức lưu trữ theo cấu trúc nào?","key":"Cấu trúc cây thư mục","distractors":["Một hàng phím","Một vòng tròn khép kín","Một bảng chữ cái duy nhất"]},
+ {"ref":"6","prompt":"Nếu xóa nhầm một thư mục quan trọng mà không kiểm tra kĩ, em có nguy cơ mất những gì?","key":"Toàn bộ tệp và thư mục con nằm trong thư mục đó.","distractors":["Chỉ tên thư mục, còn các tệp vẫn ở nguyên vị trí.","Chỉ tệp được tạo gần nhất trong thư mục.","Mọi thư mục khác trên máy tính."]},
+ {"ref":"7","prompt":"Đâu là ví dụ về phần mềm không miễn phí cần mua quyền sử dụng?","key":"Hệ điều hành Windows bản thương mại","distractors":["Ứng dụng vẽ được tác giả phát hành miễn phí","Phần mềm luyện gõ miễn phí của trường","Trò chơi miễn phí do tác giả tặng"]},
+ {"ref":"8","prompt":"Trong Word, nút lệnh nào dùng để thay đổi phông chữ của đoạn văn bản?","key":"Font (Phông chữ)","distractors":["Font Size (Cỡ chữ)","Bold (Chữ đậm)","Italic (Chữ nghiêng)"],"notes":"Chọn Font (Phông chữ), rồi chọn tên phông chữ, ví dụ Times New Roman."},
+ {"ref":"9","prompt":"Để di chuyển thư mục hoặc tệp, em chọn lệnh nào trước khi dán vào nơi mới?","key":"Cut","distractors":["Copy","Paste","Delete"],"notes":"✂ Cut (Cắt). Sau đó chọn Paste (Dán) ở nơi mới."},
+ {"ref":"10","prompt":"Để sao chép thư mục hoặc tệp, em chọn lệnh nào trước khi dán vào nơi mới?","key":"Copy","distractors":["Cut","Paste","Delete"],"notes":"⧉ Copy (Sao chép). Sau đó chọn Paste (Dán) ở nơi mới."},
+ {"ref":"11","prompt":"Để mở phần mềm từ biểu tượng trên màn hình nền theo cách thông thường, em nháy chuột thế nào?","key":"Nháy đúp nút trái chuột","distractors":["Nháy nút phải một lần","Nháy nút trái một lần","Chỉ trỏ chuột vào biểu tượng"]},
+ {"ref":"12","prompt":"Hai kiểu gõ tiếng Việt thường dùng là gì?","key":"VNI và Telex","distractors":["Cut và Copy","Font và Size","Word và Windows"]},
+ {"ref":"13a","prompt":"Nam tải trò chơi có bản quyền đã bị bẻ khóa từ một trang web không rõ nguồn gốc rồi rủ các bạn sao chép về cài đặt. Việc làm của Nam có đúng không? Vì sao?","key":"Không đúng vì vi phạm bản quyền và có nguy cơ nhiễm phần mềm độc hại.","distractors":["Đúng vì Nam chỉ dùng để chơi ở nhà.","Đúng vì nhiều bạn cùng cài một trò chơi.","Không đúng chỉ vì trò chơi chiếm chỗ trong máy."],"notes":"Hành vi của Nam không đúng. Tải và sử dụng phần mềm bẻ khóa vi phạm bản quyền tác giả. Tải tệp không rõ nguồn gốc còn gây nguy cơ lây nhiễm vi-rút và phần mềm độc hại cho máy tính."},
+ {"ref":"13b","prompt":"Em hãy đưa ra hai lời khuyên giúp Nam sử dụng phần mềm đúng cách và tôn trọng bản quyền.","key":"Dùng phần mềm hợp pháp từ nguồn uy tín và không chia sẻ bản bẻ khóa.","distractors":["Chỉ dùng bản bẻ khóa tại nhà và không mang đến lớp.","Tải phần mềm lạ về thử và gửi cho bạn nếu chơi được.","Nhờ bạn cài bản bẻ khóa và đổi tên tệp trước khi gửi."],"notes":"1. Chỉ tải và sử dụng phần mềm miễn phí chính thức hoặc phần mềm có bản quyền hợp pháp từ nhà cung cấp uy tín.\n2. Không tải, không cài đặt và không chia sẻ phần mềm bẻ khóa hoặc không rõ nguồn gốc để tôn trọng quyền tác giả và bảo vệ máy tính.","practice":"Nam định chia sẻ trò chơi đã bị bẻ khóa. Cặp lời khuyên nào giúp Nam tôn trọng bản quyền và dùng phần mềm an toàn?"},
+ {"ref":"14","prompt":"Sử dụng máy tính không đúng cách có thể gây ra vấn đề gì?","key":"Gây lỗi, ảnh hưởng đến hoạt động bình thường của máy.","distractors":["Giúp máy tự sửa mọi lỗi phần mềm.","Làm máy chạy nhanh hơn và ít gặp lỗi.","Chỉ làm hình nền đổi màu."]},
+ {"ref":"15","prompt":"Gõ bàn phím đúng cách giúp em được điều gì?","key":"Tiết kiệm thời gian và bảo vệ sức khỏe.","distractors":["Giúp máy tính lưu được nhiều tệp hơn.","Giúp máy tính tự sửa mọi lỗi chính tả.","Giúp màn hình sáng và rõ hơn."]}
+];
+</script>
+<script src="assets/de-cuong-4.js"></script>
+</body>
+</html>

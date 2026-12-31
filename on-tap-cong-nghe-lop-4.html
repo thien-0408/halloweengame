@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Công nghệ lớp 4 · Học kì I</title>
+<link rel="stylesheet" href="assets/de-cuong-4.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="index.html#on-tap" id="backLink">← Góc học tập</a><button id="motion"></button></nav>
+<header class="hero">
+ <div><div class="kicker">Lớp 4 · Học kì I</div>
+ <h1 id="title">Công nghệ</h1>
+ <p>Trồng hoa, gieo hạt và chăm sóc cây cảnh trong chậu.</p></div>
+</header>
+<div class="grid" id="home">
+ <button class="card" id="learn">
+  <span class="icon" aria-hidden="true">🪴</span>
+  <strong>Học bài</strong><span class="desc">Đề cương gồm 18 câu. Tự trả lời rồi mở thẻ để kiểm tra.</span>
+  <span class="action">Mở thẻ ôn tập<b>→</b></span>
+ </button>
+ <button class="card" id="test">
+  <span class="icon" aria-hidden="true">📝</span>
+  <strong>Làm bài</strong><span class="desc">19 câu luyện tập. Chọn đáp án và nộp bài để xem điểm.</span>
+  <span class="action">Bắt đầu làm bài<b>→</b></span>
+ </button>
+</div>
+</main>
+<script>
+const items=[
+ {"ref":"1","prompt":"Trồng hoa và cây cảnh có những lợi ích chủ yếu nào trong đời sống?","key":"Trang trí, làm sạch không khí và thể hiện tình cảm.","distractors":["Chỉ để trang trí nhà cửa và sân vườn.","Chỉ để lấy gỗ và làm thức ăn cho vật nuôi.","Thay thế ánh sáng và làm cho đất khô nhanh."],"notes":"Trang trí không gian sống và làm đẹp cảnh quan.\nGiúp làm sạch không khí và mang lại cảm giác thư thái.\nThể hiện tình cảm trong các dịp lễ, Tết và sự kiện quan trọng."},
+ {"ref":"2","prompt":"Tại sao trồng cây cảnh trong nhà có thể giúp làm sạch không khí?","key":"Lá cây hấp thụ một số khí độc hại và giữ lại bụi bẩn.","distractors":["Rễ cây hút hết bụi từ các đồ vật.","Hoa có hương thơm nên loại bỏ mọi khí độc.","Đất trong chậu hút hết khí độc trong phòng."]},
+ {"ref":"3","prompt":"Loài hoa nào thường nở vào mùa hè, mọc dưới nước và có hương thơm thanh khiết?","key":"Hoa sen","distractors":["Hoa hồng","Hoa cúc","Hoa đào"]},
+ {"ref":"4","prompt":"Cây cảnh nào có thân mọng nước, lá tiêu biến thành gai để thích nghi với môi trường khô hạn?","key":"Cây xương rồng","distractors":["Cây vạn niên thanh","Cây hoa hồng","Cây dương xỉ"]},
+ {"ref":"5","prompt":"Một chậu cây trong phòng khách có lá bản to, màu xanh bóng lục nhạt pha đốm trắng. Đó là cây gì?","key":"Cây vạn niên thanh","distractors":["Cây xương rồng","Cây hoa sen","Cây thông"]},
+ {"ref":"6","prompt":"Loại chậu nào nhẹ, khó vỡ, dễ di chuyển và có giá thành tương đối rẻ?","key":"Chậu nhựa","distractors":["Chậu sứ","Chậu xi măng","Chậu đất nung"]},
+ {"ref":"7","prompt":"Giá thể nào được tạo từ vỏ dừa xé nhỏ, có khả năng giữ ẩm rất tốt cho rễ cây?","key":"Xơ dừa","distractors":["Trấu hun","Sỏi nhỏ","Mùn cưa"]},
+ {"ref":"8","prompt":"Lỗ thoát nước dưới đáy chậu trồng hoa, cây cảnh có vai trò gì?","key":"Thoát nước thừa, tránh làm rễ cây bị úng và thối.","distractors":["Giữ lại toàn bộ nước tưới cho rễ.","Ngăn không cho không khí vào đất.","Giữ cho giá thể luôn ngập nước."]},
+ {"ref":"9","prompt":"Các bước gieo hạt hoa, cây cảnh trong chậu theo thứ tự nào?","key":"Chuẩn bị → Cho giá thể vào chậu → Gieo hạt → Tưới nước giữ ẩm.","distractors":["Chuẩn bị → Gieo hạt → Tưới nước → Cho giá thể vào chậu.","Cho giá thể vào chậu → Gieo hạt → Chuẩn bị → Tưới nước.","Chuẩn bị → Tưới nước → Gieo hạt → Cho giá thể vào chậu."],"notes":"Chuẩn bị vật liệu, vật dụng và dụng cụ → Cho giá thể vào chậu → Gieo hạt → Tưới nước giữ ẩm."},
+ {"ref":"10","prompt":"Sau khi đặt cây con vào giữa chậu, em cần làm gì tiếp theo?","key":"Bổ sung giá thể quanh gốc và nén nhẹ cho cây đứng thẳng.","distractors":["Lấp kín cả lá rồi nén thật chặt.","Nhổ cây lên để kiểm tra lại rễ.","Đổ nước ngập chậu trước khi thêm giá thể."]},
+ {"ref":"11","prompt":"Những công việc chủ yếu khi chăm sóc hoa, cây cảnh trong chậu là gì?","key":"Tưới đủ ẩm, bón phân, cắt tỉa và bắt sâu hại.","distractors":["Chỉ tưới thật nhiều nước và để cây ngoài nắng.","Thay chậu mỗi ngày và ngắt hết các lá non.","Chỉ bón phân khi cây đã khô héo."],"notes":"Tưới nước đảm bảo độ ẩm.\nBón phân bổ sung dinh dưỡng.\nCắt tỉa cành hỏng, vệ sinh lá và bắt sâu hại."},
+ {"ref":"12","prompt":"Thời điểm nào trong ngày thích hợp nhất để tưới nước cho hoa và cây cảnh trong chậu?","key":"Sáng sớm hoặc chiều mát","distractors":["Giữa trưa nắng gắt","Khi đất đang nóng nhất","Chỉ vào lúc nửa đêm"]},
+ {"ref":"13","prompt":"Quy trình gieo hạt hoa, cây cảnh trong chậu gồm mấy bước?","key":"4 bước","distractors":["2 bước","3 bước","5 bước"]},
+ {"ref":"14","prompt":"Giá thể được phối trộn từ nhiều thành phần khác nhau gọi là gì?","key":"Giá thể hỗn hợp","distractors":["Giá thể xơ dừa","Giá thể trấu hun","Giá thể mùn cưa"]},
+ {"ref":"15","prompt":"Chậu làm bằng xi măng có đặc điểm gì theo đề cương?","key":"Nặng, khó di chuyển, thoát nước tốt, chắc chắn.","distractors":["Nhẹ, dễ di chuyển, mềm và dễ gấp.","Nhẹ, dễ vỡ và trong suốt.","Nặng, dễ uốn cong và dễ xếp gọn."]},
+ {"ref":"16","prompt":"Em hãy trình bày các bước gieo hạt hoa, cây cảnh trong chậu đúng kĩ thuật.","key":"Cách miệng chậu 2–5 cm, lấp kín hạt rồi tưới phun sương.","distractors":["Đầy sát miệng chậu, để hở hạt rồi tưới thật mạnh.","Cách miệng chậu 10–15 cm, để hở hạt và không tưới.","Đầy tràn miệng chậu, lấp hạt rồi ngâm chậu trong nước."],"notes":"1. Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt.\n2. Cho giá thể vào chậu đến khi cách miệng chậu từ 2 cm đến 5 cm.\n3. Gieo hạt giống đã xử lí vào chậu. Sau khi gieo cần lấp giá thể kín hạt.\n4. Tưới nhẹ dạng phun sương lên bề mặt giá thể. Mỗi ngày tưới một đến hai lần vào sáng và chiều mát.","practice":"Khi gieo hạt, em nên cho giá thể vào chậu đến mức nào và chăm sóc hạt vừa gieo ra sao?"},
+ {"ref":"17a","prompt":"Sau một tuần nắng nóng, cây hoa hồng ở góc sân trường lớp 4A héo rũ, lá dưới gốc bị vàng, đất khô nứt nẻ. Nguyên nhân có thể là gì?","key":"Cây bị thiếu nước nghiêm trọng do nắng nóng kéo dài.","distractors":["Cây bị úng vì đất luôn ngập nước.","Cây bị thiếu ánh sáng vì trời mưa liên tục.","Cây đang ra hoa nên đất tự nứt nẻ."],"notes":"Do thời tiết nắng nóng kéo dài, cây bị thiếu nước nghiêm trọng dẫn đến đất bị khô nứt nẻ, lá bị mất nước héo rũ và vàng lá dưới gốc."},
+ {"ref":"17b","prompt":"Em hãy đề xuất các bước giúp chậu hoa hồng bị héo do nắng nóng, đất khô nứt nẻ trở lại tươi tốt.","key":"Đưa vào bóng mát, tưới từ từ rồi tỉa và xới khi đất đã ẩm.","distractors":["Để ngoài nắng, tưới thật mạnh rồi nén đất chặt.","Bón nhiều phân vào đất khô rồi phơi cây giữa trưa.","Đưa vào bóng mát và ngừng tưới cho đến khi rụng hết lá."],"notes":"1. Di chuyển ngay chậu hoa hồng vào nơi bóng mát, tránh ánh nắng gay gắt chiếu trực tiếp.\n2. Tưới nước nhẹ nhàng từ từ xung quanh gốc và phun sương lên lá để cây hấp thụ. Không tưới quá dồn dập ngay lúc đất đang nóng.\n3. Cắt bỏ các lá vàng, cành khô hỏng và xới nhẹ lớp đất mặt sau khi đất đã ẩm để giúp rễ thông thoáng.","practice":"Cách nào giúp phục hồi chậu hoa hồng bị héo vì thiếu nước sau một tuần nắng nóng?"},
+ {"ref":"18","prompt":"Theo đề cương, cần xử lí hạt giống như thế nào trước khi gieo vào chậu?","key":"Ngâm trong nước ấm từ 2 đến 5 giờ.","distractors":["Ngâm trong nước lạnh từ 2 đến 5 phút.","Ngâm trong nước đá suốt một ngày.","Phơi hạt trên nền nóng từ 2 đến 5 giờ."],"notes":"Ngâm hạt giống trong nước ấm từ 2 đến 5 giờ trước khi gieo. Nhờ người lớn pha nước theo tỉ lệ 2 phần nước sôi và 3 phần nước lạnh."}
+];
+</script>
+<script src="assets/de-cuong-4.js"></script>
+</body>
+</html>

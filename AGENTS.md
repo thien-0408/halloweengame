@@ -6,6 +6,12 @@
 
 `luyen-toan-tong-hieu.html` có thẻ riêng trong `#on-tap`. Bài chỉ có môn Toán, gồm 12 câu tổng và hiệu, 9 câu toán có lời văn theo dạng câu 27–34 và 4 câu tìm thế kỉ. Dùng nút **Về đầu bài** thay cho **Đổi môn**. Giữ nguyên 67 câu của bài hai môn.
 
+## Đề cương 31-12
+
+- Ba trang Công nghệ, Tin học, Lịch sử và Địa lí dùng chung `assets/de-cuong-4.css` và `assets/de-cuong-4.js`. Giữ hai chế độ **Học bài** và **Làm bài**, ghi số câu gốc bên cạnh từng thẻ và câu luyện.
+- Công nghệ có 18 câu (19 ý), Tin học có 15 câu (16 ý). Lịch sử và Địa lí có 23 câu trắc nghiệm và 5 câu tự luận (33 ý). Phần học cho phép tự viết và xem câu trả lời. Phần luyện chấm từng ý, không hiện đáp án ở kết quả.
+- Giữ ảnh, tệp ZIP và ghi chú đối chiếu trong `31-12/` ở máy. Chờ người dùng duyệt ba bài trước khi triển khai.
+
 ## Trang chủ và chọn môn
 
 - Dùng `index.html` gốc làm trang chủ. Đặt thẻ **Ôn tập Toán và Tiếng Anh** trong mục **Ôn tập & kiểm tra** (`#on-tap`), liên kết bằng đường dẫn tương đối tới `on-tap-hki-toan-anh.html`. Kiểm tra số hoạt động nếu thêm hoặc bớt thẻ.

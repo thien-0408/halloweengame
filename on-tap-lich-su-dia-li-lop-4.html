@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Lịch sử và Địa lí lớp 4 · Học kì I</title>
+<link rel="stylesheet" href="assets/de-cuong-4.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="index.html#on-tap" id="backLink">← Góc học tập</a><button id="motion"></button></nav>
+<header class="hero">
+ <div><div class="kicker">Lớp 4 · Học kì I</div>
+ <h1 id="title">Lịch sử <span>và Địa lí</span></h1>
+ <p>Từ thời Văn Lang đến Thủ đô Hà Nội, thiên nhiên và con người các vùng.</p></div>
+</header>
+<div class="grid" id="home">
+ <button class="card" id="learn">
+  <span class="icon" aria-hidden="true">🗺️</span>
+  <strong>Học bài</strong><span class="desc">Đề cương gồm 23 câu trắc nghiệm và 5 câu tự luận. Tự trả lời rồi mở thẻ để kiểm tra.</span>
+  <span class="action">Mở thẻ ôn tập<b>→</b></span>
+ </button>
+ <button class="card" id="test">
+  <span class="icon" aria-hidden="true">📝</span>
+  <strong>Làm bài</strong><span class="desc">33 câu luyện tập. Chọn đáp án và nộp bài để xem điểm.</span>
+  <span class="action">Bắt đầu làm bài<b>→</b></span>
+ </button>
+</div>
+</main>
+<script>
+const items=[
+ {"ref":"1","prompt":"Nhà nước ra đời đầu tiên ở nước ta có tên là gì?","key":"Văn Lang","distractors":["Âu Lạc","Vạn Xuân","Đại Việt"]},
+ {"ref":"2","prompt":"Tư liệu nào dưới đây là hiện vật lịch sử?","key":"Mũi tên đồng Cổ Loa","distractors":["Lược đồ khởi nghĩa Hai Bà Trưng năm 40","Trục thời gian lịch sử Việt Nam (1945–1975)","Biểu đồ diện tích một số tỉnh, thành phố"]},
+ {"ref":"3","prompt":"Những công trình kiến trúc nào thuộc khu di tích Đền Hùng ở tỉnh Phú Thọ?","key":"Đền Hạ, Đền Trung, Đền Thượng, Lăng Vua Hùng.","distractors":["Khuê Văn Các, nhà Tiền Đường, nhà Hậu Đường.","Điện Thái Hòa, Ngọ Môn, chùa Thiên Mụ.","Chùa Cầu, nhà cổ Tấn Ký, hội quán Phúc Kiến."]},
+ {"ref":"4a","prompt":"Nền văn minh sông Hồng hình thành cách đây khoảng 2 700 năm. Đúng hay sai?","key":"Đúng","distractors":["Sai"]},
+ {"ref":"4b","prompt":"Thành Cổ Loa chỉ có một vòng thành duy nhất bao bọc bên ngoài. Đúng hay sai?","key":"Sai","distractors":["Đúng"]},
+ {"ref":"5","prompt":"Khu di tích Văn Miếu – Quốc Tử Giám ở Hà Nội được bắt đầu xây dựng từ thời nhà nào?","key":"Nhà Lý","distractors":["Nhà Ngô","Nhà Đinh","Nhà Hậu Lê"]},
+ {"ref":"6","prompt":"Bác Hồ đọc Tuyên ngôn Độc lập, khai sinh ra nước Việt Nam Dân chủ Cộng hòa vào ngày nào?","key":"Ngày 2 tháng 9 năm 1945","distractors":["Ngày 9 tháng 2 năm 1945","Ngày 9 tháng 2 năm 1954","Ngày 2 tháng 9 năm 1954"]},
+ {"ref":"7","prompt":"Giỗ Tổ Hùng Vương diễn ra vào ngày nào hằng năm?","key":"10/3 âm lịch","distractors":["10/3 dương lịch","10/4 âm lịch","10/4 dương lịch"]},
+ {"ref":"8","prompt":"Chiến thắng “Điện Biên Phủ trên không” cuối tháng 12 năm 1972 có ý nghĩa gì đối với cuộc kháng chiến chống Mỹ cứu nước?","key":"Buộc Mỹ phải chấm dứt chiến tranh phá hoại miền Bắc và ký Hiệp định Pa-ri.","distractors":["Giúp quân dân ta giành thắng lợi trong Chiến dịch Hồ Chí Minh.","Đánh dấu sự kết thúc của cuộc kháng chiến chống Pháp.","Giải phóng hoàn toàn miền Nam, kết thúc chiến tranh, thống nhất đất nước."]},
+ {"ref":"9","prompt":"Đặc điểm nào phản ánh đúng đời sống vật chất của người Việt cổ?","key":"Sống trong nhà sàn, đi lại chủ yếu bằng thuyền, xuồng, ăn gạo, cá và rau.","distractors":["Sống trong nhà đất, đi lại chủ yếu bằng ngựa, dùng lúa mì làm lương thực chính.","Sống trong hang động, đi lại chủ yếu bằng xe kéo, sống bằng săn bắt, hái lượm.","Sống trong nhà xây, đi lại chủ yếu bằng ô tô, dùng bánh mì làm lương thực chính."]},
+ {"ref":"10","prompt":"Việc dựng bia ghi danh những người đỗ Tiến sĩ ở thời Hậu Lê và thời Mạc có ý nghĩa gì?","key":"Ghi danh những người đỗ đạt nhằm khuyến khích tinh thần hiếu học trong nhân dân.","distractors":["Ghi lại thành tích của các vận động viên trong các cuộc thi.","Lưu giữ các quy định về việc buôn bán trong kinh thành.","Ghi chép về những công trình thủy lợi ở địa phương."]},
+ {"ref":"11","prompt":"Phong tục gói bánh chưng, bánh tét vào dịp lễ, Tết và thờ cúng tổ tiên thể hiện nét đẹp văn hóa nào?","key":"Truyền thống uống nước nhớ nguồn, thể hiện lòng biết ơn tổ tiên.","distractors":["Truyền thống đoàn kết, tương trợ lẫn nhau trong lao động.","Tinh thần cần cù, sáng tạo trong sản xuất.","Ý thức bảo vệ thiên nhiên và môi trường sống."]},
+ {"ref":"12","prompt":"Phương tiện nào là hình vẽ thu nhỏ một khu vực hay toàn bộ bề mặt Trái Đất theo một tỉ lệ nhất định?","key":"Bản đồ","distractors":["Bảng số liệu","Trục thời gian","Hiện vật lịch sử"]},
+ {"ref":"13","prompt":"Địa hình chủ yếu của vùng Trung du và miền núi phía Bắc là gì?","key":"Đồi núi","distractors":["Các cồn cát lớn","Địa hình hoàn toàn bằng phẳng, không có sông suối","Đồng bằng"]},
+ {"ref":"14","prompt":"Tên gọi nào dưới đây không phải là tên gọi khác của sông Hồng?","key":"Sông Tiền","distractors":["Nhị Hà","Sông Cái","Sông Xích Đằng"]},
+ {"ref":"15","prompt":"Đỉnh Phan-xi-păng nằm trên dãy núi nào?","key":"Dãy Hoàng Liên Sơn","distractors":["Dãy Ngân Sơn","Dãy Trường Sơn","Dãy Bạch Mã"]},
+ {"ref":"16.1","prompt":"Chọn vế nối thích hợp với “Người dân ở vùng Đồng bằng Bắc Bộ chủ yếu là …”","key":"dân tộc Kinh.","distractors":["điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất.","vùng trồng lúa lớn thứ hai cả nước.","chạm bạc, đúc đồng, dệt lụa, làm gốm."],"notes":"Người dân ở vùng Đồng bằng Bắc Bộ chủ yếu là dân tộc Kinh."},
+ {"ref":"16.2","prompt":"Chọn vế nối thích hợp với “Dân cư tập trung đông đúc ở vùng Đồng bằng Bắc Bộ do …”","key":"điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất.","distractors":["dân tộc Kinh.","vùng trồng lúa lớn thứ hai cả nước.","chạm bạc, đúc đồng, dệt lụa, làm gốm."],"notes":"Dân cư tập trung đông đúc ở vùng Đồng bằng Bắc Bộ do điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất."},
+ {"ref":"16.3","prompt":"Chọn vế nối thích hợp với “Đồng bằng Bắc Bộ là …”","key":"vùng trồng lúa lớn thứ hai cả nước.","distractors":["dân tộc Kinh.","điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất.","chạm bạc, đúc đồng, dệt lụa, làm gốm."],"notes":"Đồng bằng Bắc Bộ là vùng trồng lúa lớn thứ hai cả nước."},
+ {"ref":"16.4","prompt":"Chọn vế nối thích hợp với “Vùng Đồng bằng Bắc Bộ có nhiều nghề thủ công truyền thống như …”","key":"chạm bạc, đúc đồng, dệt lụa, làm gốm.","distractors":["dân tộc Kinh.","điều kiện tự nhiên thuận lợi cho sinh sống và sản xuất.","vùng trồng lúa lớn thứ hai cả nước."],"notes":"Vùng Đồng bằng Bắc Bộ có nhiều nghề thủ công truyền thống như chạm bạc, đúc đồng, dệt lụa, làm gốm."},
+ {"ref":"17","prompt":"Địa hình vùng Bắc Trung Bộ và Nam Trung Bộ có đặc điểm nổi bật nào?","key":"Đa dạng, thay đổi từ tây sang đông.","distractors":["Bằng phẳng, rộng lớn nhất cả nước.","Toàn bộ là đồi núi cao trên 2 000 m.","Chỉ có đồng bằng rộng lớn, không có đồi núi."]},
+ {"ref":"18","prompt":"Vì sao ở các khu vực núi cao như Sa Pa, Mẫu Sơn, mùa đông nhiệt độ thường xuống rất thấp và đôi khi có tuyết rơi?","key":"Khí hậu chịu ảnh hưởng của độ cao địa hình, càng lên cao nhiệt độ càng hạ thấp.","distractors":["Các khu vực này nằm sát bờ biển có gió biển thổi mạnh.","Khí hậu ở vùng núi cao không chịu ảnh hưởng của gió mùa.","Vào mùa đông vùng núi cao có lượng mưa lớn nhất năm."]},
+ {"ref":"19","prompt":"Vì sao Đồng bằng Bắc Bộ thuận lợi phát triển đánh bắt và nuôi trồng hải sản, du lịch biển?","key":"Có vùng biển rộng với nhiều đảo và quần đảo.","distractors":["Có nhiều núi cao, sông suối và thác nước.","Có nhiều cao nguyên rộng lớn và đất đỏ badan.","Có khí hậu lạnh quanh năm, ít chịu ảnh hưởng của bão."]},
+ {"ref":"20a","prompt":"Lễ hội Gầu Tào là lễ hội truyền thống của người Mông, được tổ chức vào cuối năm, tại nơi bằng phẳng, rộng rãi. Đúng hay sai?","key":"Sai","distractors":["Đúng"]},
+ {"ref":"20b","prompt":"Chợ phiên ở vùng Trung du và miền núi phía Bắc thường họp vào những ngày nhất định. Đúng hay sai?","key":"Đúng","distractors":["Sai"]},
+ {"ref":"21","prompt":"Vì sao vùng Đồng bằng Bắc Bộ có dân cư tập trung đông đúc nhất cả nước?","key":"Vì vùng có điều kiện tự nhiên thuận lợi cho sinh sống, giao thông và sản xuất.","distractors":["Vì vùng có diện tích tự nhiên rộng lớn nhất trong các vùng nước ta.","Vì vùng có nhiều dãy núi cao và khoáng sản dồi dào.","Vì vùng có khí hậu mát mẻ quanh năm như các vùng núi cao."]},
+ {"ref":"22","prompt":"Việc xây dựng các nhà máy thủy điện ở vùng Trung du và miền núi phía Bắc có ý nghĩa như thế nào?","key":"Cung cấp điện phục vụ sinh hoạt, sản xuất và góp phần giảm lũ cho vùng đồng bằng.","distractors":["Cung cấp nguyên liệu cho các ngành công nghiệp chế biến và luyện kim.","Tạo điều kiện phát triển nghề trồng lúa nước trên các sườn núi.","Góp phần mở rộng diện tích rừng và thu hút khách du lịch."]},
+ {"ref":"23","prompt":"Để trồng được lúa nước trên đất dốc, người dân khu vực miền núi đã làm gì?","key":"Xẻ sườn núi thành những bậc phẳng gọi là ruộng bậc thang.","distractors":["Chỉ trồng trên đỉnh núi cao và dốc.","San toàn bộ núi thành một đồng bằng.","Đào kênh dọc sườn dốc để nước chảy đi thật nhanh."]},
+ {"ref":"TL 1","prompt":"Em hãy nêu các bước sử dụng hiện vật, tranh ảnh để học Lịch sử và Địa lí.","key":"Đọc tên → Quan sát, mô tả → Nhận xét theo yêu cầu bài học.","distractors":["Nhận xét → Mô tả → Đọc tên hiện vật, tranh ảnh.","Mô tả → Nhận xét → Đọc tên hiện vật, tranh ảnh.","Đọc tên → Nhận xét → Quan sát, mô tả."],"notes":"1. Đọc tên hiện vật, tranh ảnh.\n2. Quan sát và mô tả những đối tượng lịch sử hoặc địa lí được giới thiệu thông qua hiện vật, tranh ảnh.\n3. Nhận xét về các đối tượng lịch sử hoặc địa lí theo yêu cầu bài học.","practice":"Trình tự nào đúng khi sử dụng hiện vật, tranh ảnh để học Lịch sử và Địa lí?"},
+ {"ref":"TL 2","prompt":"Vì sao Lý Thái Tổ chọn vùng đất Đại La làm kinh đô?","key":"Vị trí trung tâm, đất rộng, bằng phẳng, cao ráo, muôn vật tốt tươi.","distractors":["Vị trí xa trung tâm, núi cao bao quanh, đi lại khó khăn.","Đất hẹp, trũng thấp và thường xuyên bị ngập lụt.","Nằm biệt lập ngoài biển, cách xa các khu dân cư."],"notes":"Đại La ở giữa khu vực trời đất, được thế rồng cuộn hổ ngồi, chính giữa nam bắc đông tây, tiện nghi núi sông sau trước.\nMặt đất rộng mà bằng phẳng, thế đất cao mà sáng sủa, dân cư không khổ thấp trũng tối tăm, muôn vật hết sức tốt tươi, phồn thịnh."},
+ {"ref":"TL 3","prompt":"Vì sao nói Hà Nội là trung tâm chính trị, kinh tế, văn hóa, giáo dục của đất nước?","key":"Có trụ sở cơ quan Trung ương, nhiều nhà máy, trường đại học và bảo tàng.","distractors":["Chỉ vì Hà Nội có nhiều làng nghề và đồng ruộng.","Chỉ vì Hà Nội nằm gần các dãy núi và có nhiều sông.","Vì mọi nhà máy và trường đại học cả nước đều đặt tại Hà Nội."],"notes":"Thủ đô Hà Nội là nơi đặt trụ sở làm việc của các cơ quan Trung ương.\nHà Nội cũng là trung tâm kinh tế quan trọng của đất nước với nhiều nhà máy, khu công nghệ cao, trung tâm thương mại, hệ thống ngân hàng.\nNơi đây tập trung nhiều trường đại học, viện nghiên cứu, bảo tàng, thư viện hàng đầu cả nước."},
+ {"ref":"TL 4","prompt":"Nêu một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai ở vùng Trung du và miền núi phía Bắc.","key":"Bảo vệ rừng, xây công trình thủy lợi và di dời dân khỏi vùng nguy hiểm.","distractors":["Chặt rừng đầu nguồn để mở rộng khu dân cư và nương rẫy.","Xây nhà sát bờ suối và ở lại nơi có nguy cơ sạt lở.","Khai thác hết tài nguyên và san lấp các hồ chứa nước."],"notes":"• Trồng rừng và bảo vệ rừng.\n• Xây dựng các công trình thủy lợi.\n• Di chuyển người dân khỏi nơi có nguy cơ xảy ra thiên tai.\n• Sử dụng tiết kiệm và hiệu quả tài nguyên thiên nhiên.\n• Giáo dục ý thức bảo vệ tài nguyên và phòng, chống thiên tai.","practice":"Nhóm biện pháp nào giúp bảo vệ thiên nhiên và phòng chống thiên tai ở Trung du và miền núi phía Bắc?"},
+ {"ref":"TL 5","prompt":"Em hãy cho biết một số biện pháp bảo vệ thiên nhiên ở vùng Đồng bằng Bắc Bộ.","key":"Sử dụng phân hữu cơ, xử lí nước thải, phân loại rác và trồng cây xanh.","distractors":["Xả nước thải ra sông, đốt rác và chặt cây ven đường.","Tăng sử dụng thuốc trừ sâu và bỏ bao bì ngay trên ruộng.","Lấp ao hồ bằng rác thải và thu hẹp khu bảo tồn thiên nhiên."],"notes":"• Sử dụng phân bón hữu cơ.\n• Xử lí nước thải.\n• Phân loại rác và bỏ rác đúng nơi quy định.\n• Trồng cây xanh.\n• Thành lập các khu bảo tồn thiên nhiên.\n• Giáo dục và tuyên truyền bảo vệ thiên nhiên.","practice":"Nhóm việc làm nào góp phần bảo vệ thiên nhiên ở vùng Đồng bằng Bắc Bộ?"}
+];
+</script>
+<script src="assets/de-cuong-4.js"></script>
+</body>
+</html>
