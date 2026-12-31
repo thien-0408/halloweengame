@@ -5,10 +5,7 @@ document.querySelector('main').insertAdjacentHTML('beforeend',`<div id="quiz" cl
  <div id="content">
   <h2 id="question" tabindex="-1"></h2>
   <div id="study" hidden>
-   <label for="draft">Em có thể trả lời miệng hoặc viết nháp ở đây.</label>
-   <textarea rows="2" id="draft" placeholder="Viết câu trả lời của em…"></textarea>
-   <button id="reveal" aria-controls="answer"></button>
-   <p id="answer" hidden></p>
+   <p id="answer"></p>
    <div id="activity" hidden></div>
   </div>
   <div id="response" role="radiogroup" aria-labelledby="question"></div>
@@ -19,7 +16,7 @@ document.querySelector('main').insertAdjacentHTML('beforeend',`<div id="quiz" cl
  <div class="row"><strong>Tiến độ của em</strong><span id="count" aria-live="polite"></span></div>
  <progress aria-label="Số câu đã trả lời"></progress>
  <nav id="map" aria-label="Chọn câu hỏi"></nav>
- <div class="legend"><b>Đang làm</b><b id="legend">Đã trả lời</b></div>
+ <div class="legend"><b id="currentState">Đang làm</b><b id="legend">Đã trả lời</b></div>
  <button id="submit" class="green"></button>
 </aside>
 </div>
@@ -68,7 +65,6 @@ function shuffle(list){
 
 let studying, current, answers, options;
 const seen=new Set();
-const drafts=items.map(()=>'');
 let lastCard=0;
 
 function reference(item){
@@ -89,6 +85,9 @@ function start(learn){
  $('quiz').hidden=false;
  $('study').hidden=!studying;
  $('response').hidden=studying;
+ $('submit').hidden=studying;
+ $('currentState').textContent=studying?'Đang đọc':'Đang làm';
+ document.querySelector('progress').setAttribute('aria-label',studying?'Số thẻ đã xem':'Số câu đã trả lời');
  $('legend').textContent=studying?'Đã xem':'Đã trả lời';
  document.body.classList.add('playing');
  $('backLink').textContent='← Chọn phần';
@@ -135,29 +134,11 @@ function update(){
   if(i===current)btn.setAttribute('aria-current','step');
   else btn.removeAttribute('aria-current');
  });
- $('submit').textContent=studying?'Làm bài →':count===items.length?'Nộp bài':'Đến câu chưa làm →';
- $('next').textContent=current<items.length-1?(studying?'Thẻ tiếp →':'Câu tiếp →'):$('submit').textContent;
+ $('submit').textContent=count===items.length?'Nộp bài':'Đến câu chưa làm →';
+ $('next').textContent=current<items.length-1?(studying?'Thẻ tiếp →':'Câu tiếp →'):(studying?'Đọc từ đầu ↻':$('submit').textContent);
  $('back').textContent=studying?'← Thẻ trước':'← Câu trước';
  $('back').disabled=current===0;
 }
-$('draft').oninput=()=>{drafts[current]=$('draft').value};
-function reveal(open){
- if(open)showActivity(items[current].ref);
- else{
-  $('activity').hidden=true;
-  $('activity').replaceChildren();
- }
- $('answer').hidden=!open;
- $('reveal').textContent=open?'Ẩn câu trả lời':'Xem câu trả lời';
- $('reveal').setAttribute('aria-expanded',String(open));
- if(open){
-  seen.add(current);
-  update();
-  $('answer').scrollIntoView({block:'nearest'});
- }
-}
-$('reveal').onclick=()=>reveal($('answer').hidden);
-
 function record(i,answer,target){
  const before=complete(i);
  answers[i]=answer;
@@ -178,12 +159,13 @@ function show(i){
  $('response').replaceChildren();
  if(studying){
   lastCard=i;
-  $('draft').value=drafts[i];
+  seen.add(i);
   $('answer').textContent=item.notes||item.key;
-  reveal(false);
+  showActivity(item.ref);
  }else{
-  reveal(false);
-  $('answer').textContent=$('draft').value='';
+  $('activity').hidden=true;
+  $('activity').replaceChildren();
+  $('answer').textContent='';
   showOptions(i);
  }
  update();
@@ -212,10 +194,10 @@ function showOptions(i){
 
 }
 $('back').onclick=()=>show(current-1);
-$('next').onclick=()=>current<items.length-1?show(current+1):finish();
+$('next').onclick=()=>current<items.length-1?show(current+1):studying?show(0):finish();
 $('submit').onclick=finish;
 function finish(){
- if(studying)return start(false);
+ if(studying)return;
  const missing=items.findIndex((_,i)=>!complete(i));
  if(missing!==-1)return show(missing);
  const correct=items.map((q,i)=>answers[i]===q.key);
